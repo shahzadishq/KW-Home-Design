@@ -500,7 +500,7 @@ const IMG=n=>'../design2/img/'+n+'.webp';
  root.style.overflow='hidden';
  addEventListener('load',()=>ready=true);
  function finish(){if(done)return;done=true;bar.style.transform='scaleX(1)';num.textContent='100%';
-  setTimeout(()=>{ld.classList.add('out');root.classList.add('ld-done');root.style.overflow='';setTimeout(()=>ld.remove(),1200)},reduce?0:250)}
+  setTimeout(()=>{ld.classList.add('out');root.classList.add('ld-done');root.style.overflow='';const tg=location.hash&&document.getElementById(location.hash.slice(1));if(tg)tg.scrollIntoView({behavior:'instant'});setTimeout(()=>ld.remove(),1200)},reduce?0:250)}
  (function tick(t){const el=t-t0,f=$('#hxPics img'),goal=(ready&&(!f||f.complete))?100:Math.min(90,el/30);v+=(goal-v)*(reduce?1:.08);
   bar.style.transform=`scaleX(${v/100})`;num.textContent=Math.round(v)+'%';
   if((v>99.4&&el>900)||el>5000)finish();else requestAnimationFrame(tick)})(t0)}
