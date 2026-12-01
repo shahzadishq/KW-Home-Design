@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KW Home Design – Echte Karten: Varianten A / B / C</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{--red:#DC0F16;--red2:#FF4A50;--dark:#34302C;--ink:#100E0C;--ink2:#1B1816;--cream:#F5F2ED;--paper:#F4F1EC;--muted:#5E5650;--sand:#CFC6BE;--ease:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--dark);font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--red);display:inline-flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.h2{font-size:clamp(38px,5vw,80px);line-height:1;font-weight:400;letter-spacing:-.02em}
+.h2 em{font-style:normal;color:var(--red)}
+.lead{color:var(--muted);line-height:1.8;font-size:17px;max-width:520px}
+.vbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(27,24,22,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.vbar a{padding:10px 18px;border-radius:999px;color:var(--sand);font-size:13px;font-weight:700;white-space:nowrap;transition:background .3s,color .3s}
+.vbar a.on,.vbar a:hover{background:#fff;color:var(--ink)}
+.vbar a.back{color:#fff;background:var(--red)}
+@media(max-width:480px){.vbar a{padding:9px 11px;font-size:12px}}
+.vlabel{display:inline-block;margin-bottom:26px;padding:8px 14px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.intro-v{padding:150px 0 80px;text-align:center}
+.intro-v .h2{margin-top:18px}
+.intro-v p{max-width:640px;margin:18px auto 0;color:var(--muted);line-height:1.75}
+section.v{position:relative;padding:120px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.map{width:100%;height:100%;background:#E8E4DE}
+.nomap{display:grid;place-items:center;height:100%;color:var(--muted);font-size:14px;text-align:center;padding:20px}
+
+/* shared markers */
+.kw-pin{position:relative;width:46px;height:58px}
+.kw-pin .b{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);box-shadow:0 10px 20px -6px rgba(220,15,22,.7);border:3px solid #fff}
+.kw-pin .t{position:absolute;left:0;top:0;width:46px;height:46px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:-.02em}
+.kw-pin .pulse{position:absolute;left:13px;bottom:-4px;width:20px;height:8px;border-radius:50%;background:rgba(220,15,22,.35);animation:pp 2s ease-out infinite}
+@keyframes pp{0%{transform:scale(.6);opacity:1}100%{transform:scale(3);opacity:0}}
+.kw-city{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--red);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.leaflet-container{font-family:'Montserrat',system-ui,sans-serif}
+.leaflet-popup-content-wrapper{border-radius:16px;box-shadow:0 20px 40px -16px rgba(0,0,0,.35)}
+.leaflet-popup-content{margin:16px 18px;font-size:13px;line-height:1.55}
+.pop b{display:block;font-size:16px;margin-bottom:2px}
+.pop a{color:var(--red);font-weight:700}
+.pop img{width:220px;height:120px;object-fit:cover;border-radius:10px;margin-bottom:10px;display:block}
+.leaflet-tooltip.ct{background:#fff;border:0;border-radius:999px;padding:4px 10px;font-weight:600;font-size:12px;box-shadow:0 6px 16px -6px rgba(0,0,0,.3)}
+.leaflet-tooltip.ct::before{display:none}
+.scrollhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:600;background:rgba(16,14,12,.78);color:#fff;padding:12px 20px;border-radius:999px;font-size:13px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .3s}
+.scrollhint.on{opacity:1}
+
+/* ============ A: Hell & klar ============ */
+.va{background:var(--paper)}
+.va-box{position:relative;height:min(78vh,760px);min-height:520px;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(52,48,44,.6);border:1px solid rgba(52,48,44,.08)}
+.va-panel{position:absolute;left:24px;top:24px;bottom:24px;width:min(380px,calc(100% - 48px));z-index:500;display:flex;flex-direction:column;gap:12px;pointer-events:none}
+.va-panel>*{pointer-events:auto}
+.va-card{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:22px;box-shadow:0 20px 40px -24px rgba(52,48,44,.5);border:1px solid rgba(255,255,255,.7);cursor:pointer;transition:transform .5s var(--ease),border-color .4s,box-shadow .4s}
+.va-card:hover{transform:translateX(4px)}
+.va-card.on{border-color:var(--red);box-shadow:0 24px 50px -24px rgba(220,15,22,.5)}
+.va-card .no{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--red)}
+.va-card h3{font-weight:500;font-size:24px;margin:6px 0 4px}
+.va-card p{font-size:14px;color:var(--muted)}
+.va-card .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.va-card .acts a{font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid #E6DED5;background:#fff;transition:background .3s,color .3s,border-color .3s}
+.va-card .acts a.r{background:var(--red);border-color:var(--red);color:#fff}
+.va-card .acts a:hover{border-color:var(--red)}
+.va-all{align-self:flex-start;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:13px;padding:11px 18px;border-radius:999px;cursor:pointer}
+@media(max-width:760px){.va-box{height:auto;min-height:0;display:flex;flex-direction:column}.va-box .map{height:440px}.va-panel{position:static;width:auto;padding:16px;background:#fff}}
+
+/* ============ B: Dark ============ */
+.vb{background:var(--ink);color:#fff}
+.vb .eyebrow{color:var(--red2)}.vb .h2 em{color:var(--red2)}.vb .lead{color:#B8AEA6}
+.vb-box{position:relative;height:min(80vh,780px);min-height:540px;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.vb-box .map{background:#0E0E0E}
+.vb-search{position:absolute;left:24px;top:24px;z-index:500;width:min(420px,calc(100% - 48px))}
+.vb-search form{position:relative}
+.vb-search input{width:100%;padding:18px 120px 18px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(16,14,12,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font-size:15px;outline:none}
+.vb-search input::placeholder{color:#8C827A}
+.vb-search input:focus{border-color:var(--red2)}
+.vb-search button{position:absolute;right:6px;top:6px;bottom:6px;padding:0 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.vb-res{margin-top:10px;background:rgba(16,14,12,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px 20px;display:none}
+.vb-res.on{display:block;animation:pop .5s var(--ease)}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.vb-res .st{font-weight:700;font-size:16px}
+.vb-res .row{display:flex;gap:22px;margin-top:10px;flex-wrap:wrap}
+.vb-res .row b{display:block;font-weight:400;font-size:24px}
+.vb-res .row span{font-size:12px;color:#8C827A}
+.vb-res a{display:inline-block;margin-top:12px;color:var(--red2);font-weight:700;font-size:14px}
+.vb-legend{position:absolute;right:24px;bottom:30px;z-index:500;display:flex;gap:16px;background:rgba(16,14,12,.8);padding:12px 16px;border-radius:999px;font-size:12px;color:#B8AEA6;border:1px solid rgba(255,255,255,.1)}
+.vb-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.glow-pin{width:22px;height:22px;border-radius:50%;background:var(--red2);box-shadow:0 0 0 6px rgba(255,74,80,.25),0 0 30px 8px rgba(255,74,80,.6);position:relative}
+.glow-pin::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--red2);animation:gp 2.2s ease-out infinite}
+@keyframes gp{from{transform:scale(1);opacity:1}to{transform:scale(3.2);opacity:0}}
+.glow-city{width:9px;height:9px;border-radius:50%;background:#FFD9A8;box-shadow:0 0 10px 2px rgba(255,217,168,.6)}
+.vb .leaflet-tooltip.ct{background:rgba(16,14,12,.9);color:#fff}
+.vb .leaflet-popup-content-wrapper,.vb .leaflet-popup-tip{background:#1B1816;color:#fff}
+.ant{stroke-dasharray:6 10;animation:ant 1.2s linear infinite}
+@keyframes ant{to{stroke-dashoffset:-16}}
+@media(max-width:600px){.vb-legend{display:none}}
+
+/* ============ C: Satellit ============ */
+.vc{background:linear-gradient(180deg,var(--cream),#EAE3DA)}
+.vc-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:stretch}
+.vc-box{position:relative;height:min(76vh,720px);min-height:500px;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(52,48,44,.6)}
+.vc-toggle{position:absolute;right:20px;top:20px;z-index:500;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.vc-toggle button{border:0;background:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}
+.vc-toggle button.on{background:var(--ink);color:#fff}
+.vc-side{display:flex;flex-direction:column;gap:16px}
+.vc-loc{flex:1;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 20px 50px -34px rgba(52,48,44,.5);display:flex;flex-direction:column;cursor:pointer;border:2px solid transparent;transition:border-color .4s,transform .5s var(--ease)}
+.vc-loc:hover{transform:translateY(-4px)}
+.vc-loc.on{border-color:var(--red)}
+.vc-loc img{width:100%;height:150px;object-fit:cover}
+.vc-loc .in{padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.vc-loc .no{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--red)}
+.vc-loc h3{font-weight:500;font-size:24px}
+.vc-loc p{font-size:14px;color:var(--muted)}
+.vc-loc .acts{display:flex;gap:14px;margin-top:6px;font-weight:700;font-size:14px;flex-wrap:wrap}
+.vc-loc .acts a{color:var(--red)}
+.vc-coord{position:absolute;left:20px;bottom:20px;z-index:500;background:rgba(16,14,12,.75);color:#fff;font-size:11px;letter-spacing:.14em;padding:8px 14px;border-radius:999px;font-variant-numeric:tabular-nums}
+@media(max-width:960px){.vc-grid{grid-template-columns:1fr}.vc-side{flex-direction:row;flex-wrap:wrap}.vc-loc{min-width:260px}}
+
+.foot{padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
+.foot a{color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+<nav class="vbar"><a class="back" href="./">← Design 4</a><a href="#a">Variante A</a><a href="#b">Variante B</a><a href="#c">Variante C</a></nav>
+
+<header class="intro-v wrap">
+  <span class="eyebrow">Einsatzgebiet</span>
+  <h2 class="h2">Drei echte <em>Karten.</em></h2>
+  <p>Drei Varianten mit einer echten, zoombaren Landkarte (OpenStreetMap) – mit Straßen, Orten und Satellitenbild. Jede zeigt beide Standorte und das Einsatzgebiet.</p>
+</header>
+
+<!-- ================= A ================= -->
+<section class="v va" id="a">
+  <div class="wrap">
+    <span class="vlabel">Variante A · Hell &amp; klar</span>
+    <div class="head">
+      <div><span class="eyebrow">Einsatzgebiet</span><h2 class="h2" style="margin-top:16px">So finden <em>Sie uns.</em></h2></div>
+      <p class="lead">Zwei Standorte in Baden-Württemberg. Klicken Sie einen Standort an – die Karte fliegt hin, und Sie können direkt die Route planen.</p>
+    </div>
+    <div class="va-box">
+      <div class="map" id="mapA"></div>
+      <div class="scrollhint" id="hintA">Zum Zoomen in die Karte klicken</div>
+      <div class="va-panel">
+        <div class="va-card" data-i="0" tabindex="0">
+          <span class="no">STANDORT 01 · SÜD</span>
+          <h3>Empfingen</h3>
+          <p>Zollernring 12, 72186 Empfingen</p>
+          <div class="acts"><a class="r" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Zollernring+12,+72186+Empfingen">Route planen</a><a href="tel:+4974852830609">07485 2830 609</a></div>
+        </div>
+        <div class="va-card" data-i="1" tabindex="0">
+          <span class="no">STANDORT 02 · NORD</span>
+          <h3>Lehrensteinsfeld</h3>
+          <p>Starenweg 3, 74251 Lehrensteinsfeld</p>
+          <div class="acts"><a class="r" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Starenweg+3,+74251+Lehrensteinsfeld">Route planen</a><a href="tel:+4971349069440">07134 9069 440</a></div>
+        </div>
+        <button class="va-all" id="allA" type="button">↺ Ganzes Einsatzgebiet</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="v vb" id="b">
+  <div class="wrap">
+    <span class="vlabel">Variante B · Dark &amp; Stadt-Check</span>
+    <div class="head">
+      <div><span class="eyebrow">Einsatzgebiet</span><h2 class="h2" style="margin-top:16px">Kommen wir <em>zu Ihnen?</em></h2></div>
+      <p class="lead">Geben Sie Ihre Stadt ein – die Karte zeigt den Weg vom nächsten Standort, mit Entfernung und ungefährer Fahrzeit.</p>
+    </div>
+    <div class="vb-box">
+      <div class="map" id="mapB"></div>
+      <div class="scrollhint" id="hintB">Zum Zoomen in die Karte klicken</div>
+      <div class="vb-search">
+        <form id="fB" autocomplete="off"><input id="iB" list="lB" placeholder="Ihre Stadt, z. B. Stuttgart" aria-label="Ihre Stadt"><datalist id="lB"></datalist><button type="submit">Prüfen</button></form>
+        <div class="vb-res" id="rB" role="status" aria-live="polite"></div>
+      </div>
+      <div class="vb-legend"><span><i style="background:#FF4A50"></i>Standort</span><span><i style="background:#FFD9A8"></i>Einsatzort</span><span><i style="border:1px dashed #FF4A50"></i>~100 km Radius</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="v vc" id="c">
+  <div class="wrap">
+    <span class="vlabel">Variante C · Satellit</span>
+    <div class="head">
+      <div><span class="eyebrow">Einsatzgebiet</span><h2 class="h2" style="margin-top:16px">Ganz nah <em>dran.</em></h2></div>
+      <p class="lead">Satellitenbild oder Straßenkarte – wählen Sie einen Standort, und die Karte zoomt bis vor unsere Tür.</p>
+    </div>
+    <div class="vc-grid">
+      <div class="vc-box">
+        <div class="map" id="mapC"></div>
+        <div class="scrollhint" id="hintC">Zum Zoomen in die Karte klicken</div>
+        <div class="vc-toggle" role="group" aria-label="Kartenansicht"><button class="on" data-l="sat" type="button">Satellit</button><button data-l="map" type="button">Karte</button></div>
+        <div class="vc-coord" id="coordC">48.75° N · 9.02° E</div>
+      </div>
+      <div class="vc-side">
+        <div class="vc-loc" data-i="0" tabindex="0">
+          <img src="../design2/img/img_0673.webp" alt="Showroom mit Hochglanz-Spanndecke" loading="lazy">
+          <div class="in"><span class="no">STANDORT 01</span><h3>Empfingen</h3><p>Zollernring 12, 72186 Empfingen</p>
+          <div class="acts"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Zollernring+12,+72186+Empfingen">Route →</a><a href="tel:+4974852830609">07485 2830 609</a></div></div>
+        </div>
+        <div class="vc-loc" data-i="1" tabindex="0">
+          <img src="../design2/img/k-gw8_7330.webp" alt="Wohnküche mit weißer Spanndecke" loading="lazy">
+          <div class="in"><span class="no">STANDORT 02</span><h3>Lehrensteinsfeld</h3><p>Starenweg 3, 74251 Lehrensteinsfeld</p>
+          <div class="acts"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Starenweg+3,+74251+Lehrensteinsfeld">Route →</a><a href="tel:+4971349069440">07134 9069 440</a></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">Auch ansehen: <a href="map-varianten.html">die drei illustrierten Karten</a> · zurück zu <a href="./#gebiet">Design 4</a></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var HQ=[{n:'Empfingen',ll:[48.3925,8.7098],tel:'07485 2830 609',href:'tel:+4974852830609',adr:'Zollernring 12, 72186 Empfingen',img:'../design2/img/img_0673.webp',route:'https://www.google.com/maps/dir/?api=1&destination=Zollernring+12,+72186+Empfingen'},
+        {n:'Lehrensteinsfeld',ll:[49.1318,9.3285],tel:'07134 9069 440',href:'tel:+4971349069440',adr:'Starenweg 3, 74251 Lehrensteinsfeld',img:'../design2/img/k-gw8_7330.webp',route:'https://www.google.com/maps/dir/?api=1&destination=Starenweg+3,+74251+Lehrensteinsfeld'}];
+var CITIES=[['Mannheim',49.4875,8.466],['Heidelberg',49.3988,8.6724],['Sinsheim',49.2526,8.8776],['Heilbronn',49.1427,9.2109],['Neckarsulm',49.1912,9.2245],['Öhringen',49.2001,9.5025],['Schwäbisch Hall',49.1123,9.7372],['Bad Mergentheim',49.4925,9.7735],['Ludwigsburg',48.8975,9.1922],['Stuttgart',48.7758,9.1829],['Sindelfingen',48.7133,9.0028],['Böblingen',48.6856,9.0153],['Herrenberg',48.5963,8.8698],['Tübingen',48.5216,9.0576],['Reutlingen',48.4914,9.2043],['Metzingen',48.5365,9.2852],['Rottenburg',48.4772,8.9344],['Horb am Neckar',48.4447,8.6914],['Oberndorf',48.2906,8.5792],['Rottweil',48.1682,8.6283],['Villingen-Schwenningen',48.0623,8.4933],['Konstanz',47.6603,9.1758],['Karlsruhe',49.0069,8.4037],['Pforzheim',48.8922,8.6946],['Freudenstadt',48.4635,8.4111]];
+function km(a,b){var R=6371,r=Math.PI/180,dLat=(b[0]-a[0])*r,dLon=(b[1]-a[1])*r,x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLon/2)*Math.sin(dLon/2);return 2*R*Math.asin(Math.sqrt(x))}
+function nearest(ll){var d0=km(ll,HQ[0].ll),d1=km(ll,HQ[1].ll);return d0<=d1?[0,d0]:[1,d1]}
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$$('.vbar a[href^="#"]').forEach(function(a){var t=$(a.getAttribute('href'));if(!('IntersectionObserver' in window)||!t)return;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('.vbar a').forEach(function(x){x.classList.remove('on')});a.classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'}).observe(t)});
+if(!window.L){['mapA','mapB','mapC'].forEach(function(id){$('#'+id).innerHTML='<div class="nomap">Die Karte konnte nicht geladen werden. Bitte Internetverbindung prüfen.</div>'});return}
+
+var BOUNDS=L.latLngBounds([[47.55,7.6],[49.75,10.4]]);
+var ATTR_OSM='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+function base(id,hint){var m=L.map(id,{zoomControl:false,scrollWheelZoom:false,attributionControl:true,zoomSnap:.25});L.control.zoom({position:'bottomright'}).addTo(m);m.fitBounds(BOUNDS,{padding:[20,20]});
+ // scroll-zoom only after click, so the page keeps scrolling
+ var h=$('#'+hint),tm;m.getContainer().addEventListener('wheel',function(){if(m.scrollWheelZoom.enabled())return;h.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){h.classList.remove('on')},1200)},{passive:true});
+ m.on('click',function(){m.scrollWheelZoom.enable()});m.getContainer().addEventListener('mouseleave',function(){m.scrollWheelZoom.disable()});return m}
+function kwPin(i){return L.divIcon({className:'',html:'<div class="kw-pin"><span class="pulse"></span><span class="b"></span><span class="t">0'+(i+1)+'</span></div>',iconSize:[46,58],iconAnchor:[23,58],popupAnchor:[0,-54]})}
+function fly(m,ll,z){if(reduce)m.setView(ll,z);else m.flyTo(ll,z,{duration:1.6})}
+
+/* ===== A: Hell & klar (CARTO Voyager) ===== */
+(function(){var m=base('mapA','hintA');var off=innerWidth>760?[-200,0]:[0,0];
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:ATTR_OSM+' &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'abcd',maxZoom:19}).addTo(m);
+HQ.forEach(function(h){L.circle(h.ll,{radius:100000,color:'#DC0F16',weight:1.5,dashArray:'6 8',fillColor:'#DC0F16',fillOpacity:.05,interactive:false}).addTo(m)});
+CITIES.forEach(function(c){L.marker([c[1],c[2]],{icon:L.divIcon({className:'',html:'<div class="kw-city"></div>',iconSize:[12,12],iconAnchor:[6,6]})}).bindTooltip(c[0],{className:'ct',direction:'top',offset:[0,-8]}).addTo(m)});
+var mk=HQ.map(function(h,i){return L.marker(h.ll,{icon:kwPin(i),zIndexOffset:1000}).bindPopup('<div class="pop"><b>'+h.n+'</b>'+h.adr+'<br><a href="'+h.route+'" target="_blank" rel="noopener">Route planen →</a></div>').addTo(m)});
+function all(){$$('.va-card').forEach(function(c){c.classList.remove('on')});var b=BOUNDS;if(innerWidth>760)m.flyToBounds(b,{paddingTopLeft:[420,30],paddingBottomRight:[30,30],duration:reduce?0:1.4});else m.flyToBounds(b,{padding:[20,20]})}
+$$('.va-card').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a'))return;var i=+c.dataset.i;$$('.va-card').forEach(function(x){x.classList.toggle('on',x===c)});
+ var p=m.project(HQ[i].ll,14).add(L.point(off));fly(m,m.unproject(p,14),14);setTimeout(function(){mk[i].openPopup()},reduce?0:1700)});c.addEventListener('keydown',function(e){if(e.key==='Enter')c.click()})});
+$('#allA').addEventListener('click',all);
+setTimeout(function(){m.invalidateSize();all()},100);
+})();
+
+/* ===== B: Dark & Stadt-Check (CARTO Dark Matter) ===== */
+(function(){var m=base('mapB','hintB');
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:ATTR_OSM+' &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'abcd',maxZoom:19}).addTo(m);
+HQ.forEach(function(h){L.circle(h.ll,{radius:100000,color:'#FF4A50',weight:1.2,dashArray:'4 8',fillColor:'#FF4A50',fillOpacity:.06,interactive:false}).addTo(m)});
+var cityM={};
+CITIES.forEach(function(c){var n=nearest([c[1],c[2]]);L.polyline([HQ[n[0]].ll,[c[1],c[2]]],{color:'#FF4A50',weight:1,opacity:.28,interactive:false}).addTo(m);
+ cityM[c[0]]=L.marker([c[1],c[2]],{icon:L.divIcon({className:'',html:'<div class="glow-city"></div>',iconSize:[9,9],iconAnchor:[4.5,4.5]})}).bindTooltip(c[0],{className:'ct',direction:'top',offset:[0,-6]}).on('click',function(){$('#iB').value=c[0];check(c[0])}).addTo(m)});
+HQ.forEach(function(h){L.marker(h.ll,{icon:L.divIcon({className:'',html:'<div class="glow-pin"></div>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:1000}).bindTooltip(h.n,{className:'ct',permanent:true,direction:'right',offset:[14,0]}).addTo(m)});
+var dl=$('#lB');CITIES.forEach(function(c){var o=document.createElement('option');o.value=c[0];dl.appendChild(o)});
+function norm(s){return s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z]/g,'')}
+var route=null,res=$('#rB');
+function check(q){q=(q||'').trim();if(!q)return;var nq=norm(q);var c=CITIES.filter(function(x){return norm(x[0])===nq})[0]||CITIES.filter(function(x){return norm(x[0]).indexOf(nq)===0})[0];
+ if(route){m.removeLayer(route);route=null}res.classList.remove('on');void res.offsetWidth;res.classList.add('on');
+ if(!c){res.innerHTML='<div class="st">„'+q.replace(/[<>&"]/g,'')+'“ – fragen Sie uns einfach!</div><p style="color:#B8AEA6;font-size:14px;margin-top:6px;line-height:1.6">Diese Stadt ist nicht in unserer Liste – wir arbeiten aber in ganz Baden-Württemberg.</p><a href="'+HQ[0].href+'">Jetzt anrufen: '+HQ[0].tel+' →</a>';return}
+ $('#iB').value=c[0];var ll=[c[1],c[2]],n=nearest(ll),h=HQ[n[0]],road=n[1]*1.3,min=Math.max(15,Math.round(road/1.15/5)*5);
+ route=L.polyline([h.ll,ll],{color:'#FF4A50',weight:4,className:'ant'}).addTo(m);
+ m.flyToBounds(L.latLngBounds([h.ll,ll]),{padding:innerWidth>700?[140,140]:[60,60],paddingTopLeft:innerWidth>700?[460,140]:[40,220],maxZoom:11,duration:reduce?0:1.4});
+ res.innerHTML='<div class="st">✓ Ja, wir kommen nach '+c[0]+'!</div><div class="row"><div><b>'+h.n+'</b><span>nächster Standort</span></div><div><b>~'+Math.round(road/5)*5+' km</b><span>Anfahrt</span></div><div><b>~'+min+' Min.</b><span>Fahrzeit</span></div></div><a href="'+h.href+'">'+h.n+' anrufen: '+h.tel+' →</a>'}
+$('#fB').addEventListener('submit',function(e){e.preventDefault();check($('#iB').value)});
+$('#iB').addEventListener('change',function(){if(CITIES.some(function(c){return c[0]===$('#iB').value}))check($('#iB').value)});
+setTimeout(function(){m.invalidateSize();m.fitBounds(BOUNDS,{padding:[20,20]})},100);
+})();
+
+/* ===== C: Satellit (Esri World Imagery + labels) / Straßenkarte (OSM) ===== */
+(function(){var m=base('mapC','hintC');
+var sat=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri, Maxar, Earthstar Geographics',maxZoom:19}),
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,opacity:.9})]);
+var osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:ATTR_OSM,maxZoom:19});
+sat.addTo(m);
+$$('.vc-toggle button').forEach(function(b){b.addEventListener('click',function(){$$('.vc-toggle button').forEach(function(x){x.classList.toggle('on',x===b)});if(b.dataset.l==='sat'){m.removeLayer(osm);sat.addTo(m)}else{m.removeLayer(sat);osm.addTo(m)}})});
+var mk=HQ.map(function(h,i){return L.marker(h.ll,{icon:kwPin(i),zIndexOffset:1000}).bindPopup('<div class="pop"><img src="'+h.img+'" alt=""><b>KW Home Design · '+h.n+'</b>'+h.adr+'<br><a href="'+h.route+'" target="_blank" rel="noopener">Route planen →</a> · <a href="'+h.href+'">'+h.tel+'</a></div>',{maxWidth:260}).addTo(m)});
+var cc=$('#coordC');m.on('move',function(){var c=m.getCenter();cc.textContent=c.lat.toFixed(4)+'° N · '+c.lng.toFixed(4)+'° E · Zoom '+Math.round(m.getZoom())});
+$$('.vc-loc').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a'))return;var i=+c.dataset.i;$$('.vc-loc').forEach(function(x){x.classList.toggle('on',x===c)});fly(m,HQ[i].ll,17);setTimeout(function(){mk[i].openPopup()},reduce?0:1700)});c.addEventListener('keydown',function(e){if(e.key==='Enter')c.click()})});
+setTimeout(function(){m.invalidateSize();m.fitBounds(BOUNDS,{padding:[20,20]})},100);
+})();
+})();
+</script>
+</body>
+</html>
