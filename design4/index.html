@@ -6,6 +6,7 @@
 <title>KW Home Design – Spanndecken, die Räume verwandeln</title>
 <meta name="description" content="KW Home Design – Spanndecken und Raumausstattung aus Empfingen und Lehrensteinsfeld. Konfigurieren Sie Ihre neue Decke live. 15 Jahre Herstellergarantie, Einbau meist an einem Tag.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <style>
 :root{--warm:#FFD9A8;--red:#DC0F16;--red2:#FF4A50;--dark:#34302C;--ink:#100E0C;--ink2:#1B1816;--cream:#F5F2ED;--muted:#5E5650;--line:rgba(255,255,255,.12)}
@@ -274,40 +275,45 @@ header nav a:hover{background:#fff;color:var(--ink)}
 .pg p{margin-top:12px;font-size:15px;line-height:1.6;opacity:.9;max-width:220px}
 @media(max-width:900px){.pgrid{grid-template-columns:1fr 1fr;gap:40px}.pg{border:0;margin:0}}
 
-/* MAP – Reichweite (Variante A) */
-.ga{position:relative;padding:150px 0 140px;overflow:hidden;color:var(--dark)}
+/* MAP – echte Karte (Leaflet, Variante A „Hell & klar“) */
+.ga{position:relative;padding:150px 0 140px;overflow:hidden;color:var(--dark);background:#F4F1EC}
 .ga .eyebrow{color:var(--red)}
-.ga .h2{font-size:clamp(40px,5.2vw,86px);line-height:1}
-.ga{background:#F4F1EC}
-.ga-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,80px);align-items:center}
-.ga-l{display:flex;flex-direction:column;gap:26px}
-.ga-l .h2 em{font-style:normal;color:var(--red)}
-.ga-l p{color:var(--muted);line-height:1.8;font-size:17px;max-width:470px}
-.ga-stats{display:flex;gap:34px;border-top:1px solid rgba(52,48,44,.14);padding-top:22px}
-.ga-stats b{display:block;font-family:'Montserrat',sans-serif;font-weight:400;font-size:52px;line-height:1;color:var(--red)}
-.ga-stats span{font-size:13px;color:var(--muted)}
-.hq{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:20px 22px;border-radius:20px;border:1px solid rgba(52,48,44,.08);background:#fff;box-shadow:0 18px 40px -28px rgba(52,48,44,.35);transition:background .4s,border-color .4s,transform .4s,box-shadow .4s;cursor:pointer}
-.hq:hover,.hq.on{background:#fff;border-color:rgba(220,15,22,.5);transform:translateX(6px);box-shadow:0 24px 50px -26px rgba(220,15,22,.45)}
-.hq .pin{color:#fff;width:46px;height:46px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;box-shadow:0 0 0 6px rgba(220,15,22,.2)}
-.hq h3{font-family:'Montserrat',sans-serif;font-weight:400;font-size:24px;color:var(--dark)}
-.hq p{font-size:14px;color:var(--muted)}
-.hq .call{font-weight:700;font-size:14px;color:var(--red);white-space:nowrap}
-.ga-map{position:relative;aspect-ratio:1/1.06}
-.ga-map svg{width:100%;height:100%;overflow:visible}
-.ga .bw{fill:#fff;stroke:rgba(220,15,22,.55);stroke-width:1.8;filter:drop-shadow(0 18px 30px rgba(52,48,44,.12))}
-.ga .gridl{stroke:rgba(52,48,44,.06);stroke-width:1}
-.ga .ring{fill:none;stroke:var(--red);stroke-width:1.4;opacity:0}
-.ga .zone{fill:rgba(220,15,22,.06);stroke:rgba(220,15,22,.35);stroke-width:1;stroke-dasharray:4 6}
-.ga .sweep{fill:url(#swG);transform-box:view-box}
-.ga .city circle{fill:#CFC6BE;transition:fill .4s,r .4s}
-.ga .city text{font-size:12px;fill:#B8AEA6;font-family:'Montserrat',sans-serif;transition:fill .4s}
-.ga .city.lit circle{fill:var(--dark)}.ga .city.lit text{fill:var(--dark)}
-.ga .city.hot circle{fill:var(--red)}.ga .city.hot text{fill:var(--red);font-weight:700}
-.ga .hqp circle.c{fill:var(--red);stroke:#fff;stroke-width:3}
-.ga .hqp text{font-size:15px;font-weight:700;fill:var(--dark);font-family:'Montserrat',sans-serif}
-.ga .link{stroke:rgba(220,15,22,0);stroke-width:1.2;fill:none;transition:stroke .4s}
-.ga .link.on{stroke:rgba(220,15,22,.65)}
-@media(max-width:960px){.ga-grid{grid-template-columns:1fr}}
+.ga .h2 em{font-style:normal;color:var(--red)}
+.ga-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.ga-head .h2{margin-top:18px}
+.ga-head p{color:var(--muted);line-height:1.8;font-size:17px;max-width:520px}
+.ga-box{position:relative;height:min(78vh,760px);min-height:520px;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(52,48,44,.6);border:1px solid rgba(52,48,44,.08);background:#E8E4DE}
+.ga-map{position:absolute;inset:0;z-index:1}
+.ga-nomap{display:grid;place-items:center;height:100%;color:var(--muted);font-size:14px;text-align:center;padding:20px}
+.ga-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:600;background:rgba(16,14,12,.78);color:#fff;padding:12px 20px;border-radius:999px;font-size:13px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .3s}
+.ga-hint.on{opacity:1}
+.ga-panel{position:absolute;left:24px;top:24px;bottom:24px;width:min(380px,calc(100% - 48px));z-index:500;display:flex;flex-direction:column;gap:12px;pointer-events:none}
+.ga-panel>*{pointer-events:auto}
+.ga-card{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:22px;box-shadow:0 20px 40px -24px rgba(52,48,44,.5);border:1px solid rgba(255,255,255,.7);cursor:pointer;transition:transform .5s cubic-bezier(.7,0,.2,1),border-color .4s,box-shadow .4s}
+.ga-card:hover{transform:translateX(4px)}
+.ga-card.on{border-color:var(--red);box-shadow:0 24px 50px -24px rgba(220,15,22,.5)}
+.ga-card .no{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--red)}
+.ga-card h3{font-weight:500;font-size:24px;margin:6px 0 4px;color:var(--dark)}
+.ga-card p{font-size:14px;color:var(--muted)}
+.ga-card .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ga-card .acts a{font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid #E6DED5;background:#fff;color:var(--dark);transition:border-color .3s}
+.ga-card .acts a.r{background:var(--red);border-color:var(--red);color:#fff}
+.ga-card .acts a:hover{border-color:var(--red)}
+.ga-all{align-self:flex-start;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:13px;padding:11px 18px;border-radius:999px;cursor:pointer}
+.kw-pin{position:relative;width:46px;height:58px}
+.kw-pin .b{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);box-shadow:0 10px 20px -6px rgba(220,15,22,.7);border:3px solid #fff}
+.kw-pin .t{position:absolute;left:0;top:0;width:46px;height:46px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:-.02em}
+.kw-pin .pulse{position:absolute;left:13px;bottom:-4px;width:20px;height:8px;border-radius:50%;background:rgba(220,15,22,.35);animation:kwpp 2s ease-out infinite}
+@keyframes kwpp{0%{transform:scale(.6);opacity:1}100%{transform:scale(3);opacity:0}}
+.kw-city{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--red);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ga .leaflet-container{font-family:'Montserrat',system-ui,sans-serif;cursor:grab}
+.ga .leaflet-popup-content-wrapper{border-radius:16px;box-shadow:0 20px 40px -16px rgba(0,0,0,.35)}
+.ga .leaflet-popup-content{margin:16px 18px;font-size:13px;line-height:1.55;color:var(--dark)}
+.ga .pop b{display:block;font-size:16px;margin-bottom:2px}
+.ga .pop a{color:var(--red);font-weight:700}
+.ga .leaflet-tooltip.ct{background:#fff;border:0;border-radius:999px;padding:4px 10px;font-weight:600;font-size:12px;box-shadow:0 6px 16px -6px rgba(0,0,0,.3);color:var(--dark)}
+.ga .leaflet-tooltip.ct::before{display:none}
+@media(max-width:760px){.ga-box{height:auto;min-height:0;display:flex;flex-direction:column}.ga-map{position:relative;height:440px;inset:auto}.ga-panel{position:static;width:auto;padding:16px;background:#fff}}
 
 
 /* FORM – redesign */
@@ -604,16 +610,30 @@ footer{background:#0A0908;padding:110px 0 36px;color:#8C827A;font-size:14px}
 
 <!-- MAP (Variante A – Reichweite) -->
 <section class="ga" id="gebiet">
-  <div class="wrap ga-grid">
-    <div class="ga-l">
-      <span class="eyebrow">Einsatzgebiet</span>
-      <h2 class="serif h2">Von Mannheim<br>bis zum <em>Bodensee.</em></h2>
-      <p>Von unseren zwei Standorten aus sind wir in ganz Baden-Württemberg für Sie im Einsatz. Fahren Sie über einen Standort, um seine Region zu sehen.</p>
-      <div class="hq" data-h="0" tabindex="0"><span class="pin">01</span><span><h3>Empfingen</h3><p class="ln"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Zollernring 12, 72186 Empfingen</p></span><a class="call" href="tel:+4974852830609"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>07485 2830 609 →</a></div>
-      <div class="hq" data-h="1" tabindex="0"><span class="pin">02</span><span><h3>Lehrensteinsfeld</h3><p class="ln"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Starenweg 3, 74251 Lehrensteinsfeld</p></span><a class="call" href="tel:+4971349069440"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>07134 9069 440 →</a></div>
-      <div class="ga-stats"><div><b>2</b><span>Standorte</span></div><div><b id="aCnt">0</b><span>Städte &amp; Regionen</span></div><div><b>1</b><span>Bundesland, ganz abgedeckt</span></div></div>
+  <div class="wrap">
+    <div class="ga-head">
+      <div><span class="eyebrow">Einsatzgebiet</span><h2 class="serif h2">So finden <em>Sie uns.</em></h2></div>
+      <p>Von unseren zwei Standorten aus sind wir in ganz Baden-Württemberg für Sie im Einsatz. Klicken Sie einen Standort an – die Karte fliegt hin, und Sie können direkt die Route planen.</p>
     </div>
-    <div class="ga-map"><svg id="aMap" viewBox="0 0 600 640" role="img" aria-label="Karte: Einsatzgebiet in Baden-Württemberg mit den Standorten Empfingen und Lehrensteinsfeld"></svg></div>
+    <div class="ga-box">
+      <div class="ga-map" id="gaMap" role="region" aria-label="Karte: Standorte Empfingen und Lehrensteinsfeld mit Einsatzgebiet"></div>
+      <div class="ga-hint" id="gaHint">Zum Zoomen in die Karte klicken</div>
+      <div class="ga-panel">
+        <div class="ga-card" data-i="0" tabindex="0">
+          <span class="no">STANDORT 01 · SÜD</span>
+          <h3>Empfingen</h3>
+          <p>Zollernring 12, 72186 Empfingen</p>
+          <div class="acts"><a class="r" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Zollernring+12,+72186+Empfingen">Route planen</a><a href="tel:+4974852830609">07485 2830 609</a></div>
+        </div>
+        <div class="ga-card" data-i="1" tabindex="0">
+          <span class="no">STANDORT 02 · NORD</span>
+          <h3>Lehrensteinsfeld</h3>
+          <p>Starenweg 3, 74251 Lehrensteinsfeld</p>
+          <div class="acts"><a class="r" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Starenweg+3,+74251+Lehrensteinsfeld">Route planen</a><a href="tel:+4971349069440">07134 9069 440</a></div>
+        </div>
+        <button class="ga-all" id="gaAll" type="button">↺ Ganzes Einsatzgebiet</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -754,56 +774,6 @@ stage.addEventListener('mouseleave',function(){tgt.x=.5;tgt.y=.62});
 (function loop(){cam.x+=(tgt.x-cam.x)*.08;cam.y+=(tgt.y-cam.y)*.08;draw();requestAnimationFrame(loop)})();
 var target=tgt;
 $('#cGo').addEventListener('click',function(){if(window.syncOb)syncOb(MATS[cur][0]+(room.classList.contains('led-on')?' + LED-Linie':'')+(room.classList.contains('spots-on')?' + Spots':''))});
-
-/* ---------- map (Variante A – Reichweite) ---------- */
-var NS='http://www.w3.org/2000/svg',G=window.gsap;if(G&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
-/* shared geo data (approximate outline of Baden-Württemberg) */
-var BW=[[8.47,49.58],[8.62,49.68],[8.95,49.52],[9.10,49.58],[9.35,49.66],[9.47,49.78],[9.65,49.72],[9.90,49.80],[10.12,49.63],[10.15,49.40],[10.30,49.15],[10.45,48.95],[10.48,48.70],[10.30,48.52],[10.15,48.45],[10.05,48.20],[10.10,47.98],[9.95,47.75],[9.75,47.58],[9.55,47.55],[9.25,47.66],[8.95,47.67],[8.70,47.72],[8.58,47.62],[8.40,47.57],[8.20,47.62],[7.95,47.55],[7.60,47.58],[7.52,47.75],[7.58,48.05],[7.70,48.30],[7.82,48.60],[8.05,48.80],[8.20,48.97],[8.33,49.10],[8.45,49.28],[8.47,49.58]];
-var HQ=[['Empfingen',8.71,48.39,'07485 2830 609'],['Lehrensteinsfeld',9.33,49.13,'07134 9069 440']];
-var CITIES=[['Mannheim',8.47,49.49],['Heidelberg',8.69,49.40],['Sinsheim',8.88,49.25],['Heilbronn',9.22,49.14],['Neckarsulm',9.22,49.19],['Öhringen',9.50,49.20],['Schwäbisch Hall',9.74,49.11],['Bad Mergentheim',9.77,49.49],['Ludwigsburg',9.19,48.90],['Stuttgart',9.18,48.78],['Sindelfingen',9.00,48.71],['Böblingen',9.01,48.68],['Herrenberg',8.87,48.60],['Tübingen',9.06,48.52],['Reutlingen',9.21,48.49],['Metzingen',9.28,48.54],['Rottenburg',8.93,48.48],['Horb am Neckar',8.69,48.44],['Oberndorf',8.58,48.29],['Rottweil',8.63,48.17],['Villingen-Schwenningen',8.46,48.06],['Konstanz',9.17,47.66]];
-function P(lon,lat){return[(lon-7.45)/(10.6-7.45)*560+20,(49.85-lat)/(49.85-47.45)*600+20]}
-function km(a,b){var R=6371,r=Math.PI/180,dLat=(b[1]-a[1])*r,dLon=(b[0]-a[0])*r,x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dLon/2)*Math.sin(dLon/2);return 2*R*Math.asin(Math.sqrt(x))}
-function nearest(c){var d0=km([c[1],c[2]],[HQ[0][1],HQ[0][2]]),d1=km([c[1],c[2]],[HQ[1][1],HQ[1][2]]);return d0<=d1?[0,d0]:[1,d1]}
-var bwPath='M'+BW.map(function(c){var p=P(c[0],c[1]);return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L')+'Z';
-function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
-
-/* =========== A: radar =========== */
-(function(){var svg=$('#aMap');
-el('defs',{},svg).innerHTML='<radialGradient id="swG" cx="0" cy="0" r="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#FF4A50" stop-opacity=".0"/></radialGradient><linearGradient id="swL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4A50" stop-opacity="0"/><stop offset="1" stop-color="#DC0F16" stop-opacity=".18"/></linearGradient><clipPath id="bwClip"><path d="'+bwPath+'"/></clipPath>';
-var g=el('g',{},svg);
-for(var x=40;x<600;x+=40)el('line',{class:'gridl',x1:x,y1:0,x2:x,y2:640},g);
-for(var y=40;y<640;y+=40)el('line',{class:'gridl',x1:0,y1:y,x2:600,y2:y},g);
-el('path',{class:'bw',d:bwPath},svg);
-var clipG=el('g',{'clip-path':'url(#bwClip)'},svg);
-var zones=HQ.map(function(h,i){var p=P(h[1],h[2]);return el('circle',{class:'zone',cx:p[0],cy:p[1],r:0},clipG)});
-var sweeps=HQ.map(function(h){var p=P(h[1],h[2]);var w=el('g',{transform:'translate('+p[0]+','+p[1]+')'},clipG);var rg=el('g',{},w);el('path',{d:'M0 0 L260 0 A260 260 0 0 0 225.2 -130 Z',fill:'url(#swL)',opacity:'.55'},rg);return rg});
-var links=el('g',{},svg),cg=el('g',{},svg);
-var cityEls=CITIES.map(function(c){var p=P(c[1],c[2]),n=nearest(c),h=P(HQ[n[0]][1],HQ[n[0]][2]);
-var l=el('line',{class:'link',x1:h[0],y1:h[1],x2:p[0],y2:p[1]},links);l.dataset.h=n[0];
-var gg=el('g',{class:'city'},cg);gg.dataset.h=n[0];el('circle',{cx:p[0],cy:p[1],r:3.5},gg);var left=p[0]>470||c[0]==='Heilbronn'||c[0]==='Tübingen';var t=el('text',{x:left?p[0]-8:p[0]+8,y:p[1]+4,'text-anchor':left?'end':'start'},gg);t.textContent=c[0];
-gg.dataset.d=Math.hypot(p[0]-h[0],p[1]-h[1]);return{g:gg,l:l,d:+gg.dataset.d,h:n[0]}});
-var rings=[];
-HQ.forEach(function(h,i){var p=P(h[1],h[2]);for(var k=0;k<3;k++)rings.push(el('circle',{class:'ring',cx:p[0],cy:p[1],r:10},svg));
-var hg=el('g',{class:'hqp'},svg);el('circle',{class:'c',cx:p[0],cy:p[1],r:10},hg);var t=el('text',{x:i===0?p[0]-18:p[0]+14,y:i===0?p[1]-14:p[1]-22,'text-anchor':i===0?'end':'start'},hg);t.textContent=h[0]});
-// labels collide a bit near Heilbronn/Neckarsulm and Böblingen/Sindelfingen: hide small duplicates
-['Neckarsulm','Sindelfingen','Metzingen','Rottenburg','Horb am Neckar','Herrenberg','Sinsheim','Öhringen'].forEach(function(n){var i=CITIES.findIndex(function(c){return c[0]===n});if(i>-1)cityEls[i].g.querySelector('text').style.display='none'});
-function focusHQ(i){$$('.hq').forEach(function(h){h.classList.toggle('on',+h.dataset.h===i)});cityEls.forEach(function(c){c.g.classList.toggle('hot',c.h===i);c.l.classList.toggle('on',c.h===i)})}
-function clearHQ(){$$('.hq').forEach(function(h){h.classList.remove('on')});cityEls.forEach(function(c){c.g.classList.remove('hot');c.l.classList.remove('on')})}
-$$('.hq').forEach(function(h){h.addEventListener('mouseenter',function(){focusHQ(+h.dataset.h)});h.addEventListener('focus',function(){focusHQ(+h.dataset.h)});h.addEventListener('mouseleave',clearHQ);h.addEventListener('blur',clearHQ)});
-function lightAll(){cityEls.forEach(function(c){c.g.classList.add('lit')});$('#aCnt').textContent=CITIES.length}
-if(!G){zones.forEach(function(z){z.setAttribute('r',210)});lightAll();return}
-// entrance: zones grow, cities light up as the wave passes
-var W={r:0};
-ScrollTrigger.create({trigger:'#aMap',start:'top 75%',once:true,onEnter:function(){
- gsap.to(W,{r:230,duration:2.4,ease:'power2.out',onUpdate:function(){zones.forEach(function(z){z.setAttribute('r',W.r)});cityEls.forEach(function(c){if(c.d<=W.r)c.g.classList.add('lit')})},onComplete:lightAll});
- var o={n:0};gsap.to(o,{n:CITIES.length,duration:2.4,ease:'power2.out',onUpdate:function(){$('#aCnt').textContent=Math.round(o.n)}});
- gsap.from('.ga .bw',{opacity:0,duration:1})}});
-// continuous radar rings + sweep
-rings.forEach(function(r,i){gsap.fromTo(r,{attr:{r:10},opacity:.9},{attr:{r:170},opacity:0,duration:3.6,repeat:-1,delay:(i%3)*1.2,ease:'power1.out'})});
-sweeps.forEach(function(s,i){gsap.to(s,{rotation:360,svgOrigin:'0 0',duration:6+i,repeat:-1,ease:'none'})});
-gsap.from('.ga-l > *',{y:40,opacity:0,duration:1,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:'.ga-l',start:'top 80%'}});
-})();
-
 
 /* ---------- form ---------- */
 var fs=$$('.fs'),fstep=0,sl=$$('.steps2 li'),qm=$('#qm'),qmo=$('#qmo'),mf=$('#mf');
@@ -994,6 +964,42 @@ if(matchMedia('(hover:hover)').matches){var cu=$('.cur'),cd=$('.cdot'),xT=gsap.q
 addEventListener('mousemove',function(e){xT(e.clientX);yT(e.clientY);gsap.set(cd,{x:e.clientX,y:e.clientY})});
 $$('a,button,[data-cursor]').forEach(function(a){a.addEventListener('mouseenter',function(){var t=a.dataset.cursor;cu.classList.add(t?'d':'h');cu.querySelector('span').textContent=t==='view'?'Ansehen':'Ziehen'});a.addEventListener('mouseleave',function(){cu.classList.remove('d','h')})});}
 addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+/* ---------- Einsatzgebiet: echte Karte (Leaflet + Esri Light Gray) ---------- */
+(function(){
+var box=document.getElementById('gaMap');if(!box)return;
+if(!window.L){box.innerHTML='<div class="ga-nomap">Die Karte konnte nicht geladen werden.</div>';return}
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var HQ=[{n:'Empfingen',ll:[48.3925,8.7098],adr:'Zollernring 12, 72186 Empfingen',route:'https://www.google.com/maps/dir/?api=1&destination=Zollernring+12,+72186+Empfingen'},
+        {n:'Lehrensteinsfeld',ll:[49.1318,9.3285],adr:'Starenweg 3, 74251 Lehrensteinsfeld',route:'https://www.google.com/maps/dir/?api=1&destination=Starenweg+3,+74251+Lehrensteinsfeld'}];
+var CITIES=[['Mannheim',49.4875,8.466],['Heidelberg',49.3988,8.6724],['Sinsheim',49.2526,8.8776],['Heilbronn',49.1427,9.2109],['Neckarsulm',49.1912,9.2245],['Öhringen',49.2001,9.5025],['Schwäbisch Hall',49.1123,9.7372],['Bad Mergentheim',49.4925,9.7735],['Ludwigsburg',48.8975,9.1922],['Stuttgart',48.7758,9.1829],['Sindelfingen',48.7133,9.0028],['Böblingen',48.6856,9.0153],['Herrenberg',48.5963,8.8698],['Tübingen',48.5216,9.0576],['Reutlingen',48.4914,9.2043],['Metzingen',48.5365,9.2852],['Rottenburg',48.4772,8.9344],['Horb am Neckar',48.4447,8.6914],['Oberndorf',48.2906,8.5792],['Rottweil',48.1682,8.6283],['Villingen-Schwenningen',48.0623,8.4933],['Konstanz',47.6603,9.1758],['Karlsruhe',49.0069,8.4037],['Pforzheim',48.8922,8.6946],['Freudenstadt',48.4635,8.4111]];
+var BOUNDS=L.latLngBounds([[47.55,7.6],[49.75,10.4]]);
+var m=L.map(box,{zoomControl:false,scrollWheelZoom:false,zoomSnap:.25});
+L.control.zoom({position:'bottomright'}).addTo(m);
+var E='https://server.arcgisonline.com/ArcGIS/rest/services/';
+L.tileLayer(E+'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',maxZoom:16}).addTo(m);
+L.tileLayer(E+'Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16}).addTo(m);
+// wheel zoom only after a click (page keeps scrolling); tell Lenis to leave the wheel to the map while zooming
+var hint=document.getElementById('gaHint'),ht;
+box.addEventListener('wheel',function(){if(m.scrollWheelZoom.enabled())return;hint.classList.add('on');clearTimeout(ht);ht=setTimeout(function(){hint.classList.remove('on')},1200)},{passive:true});
+m.on('click',function(){m.scrollWheelZoom.enable();box.setAttribute('data-lenis-prevent','')});
+box.addEventListener('mouseleave',function(){m.scrollWheelZoom.disable();box.removeAttribute('data-lenis-prevent')});
+HQ.forEach(function(h){L.circle(h.ll,{radius:100000,color:'#DC0F16',weight:1.5,dashArray:'6 8',fillColor:'#DC0F16',fillOpacity:.05,interactive:false}).addTo(m)});
+CITIES.forEach(function(c){L.marker([c[1],c[2]],{icon:L.divIcon({className:'',html:'<div class="kw-city"></div>',iconSize:[12,12],iconAnchor:[6,6]})}).bindTooltip(c[0],{className:'ct',direction:'top',offset:[0,-8]}).addTo(m)});
+var mk=HQ.map(function(h,i){return L.marker(h.ll,{zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="kw-pin"><span class="pulse"></span><span class="b"></span><span class="t">0'+(i+1)+'</span></div>',iconSize:[46,58],iconAnchor:[23,58],popupAnchor:[0,-54]})}).bindPopup('<div class="pop"><b>'+h.n+'</b>'+h.adr+'<br><a href="'+h.route+'" target="_blank" rel="noopener">Route planen →</a></div>').addTo(m)});
+function wide(){return innerWidth>760}
+function all(){$$('.ga-card').forEach(function(c){c.classList.remove('on')});if(wide())m.flyToBounds(BOUNDS,{paddingTopLeft:[420,30],paddingBottomRight:[30,30],duration:reduce?0:1.4});else m.flyToBounds(BOUNDS,{padding:[20,20],duration:reduce?0:1.4})}
+$$('.ga-card').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a'))return;var i=+c.dataset.i;$$('.ga-card').forEach(function(x){x.classList.toggle('on',x===c)});
+ var z=14,p=m.project(HQ[i].ll,z).add(L.point(wide()?[-200,0]:[0,0])),t=m.unproject(p,z);if(reduce)m.setView(t,z);else m.flyTo(t,z,{duration:1.6});setTimeout(function(){mk[i].openPopup()},reduce?0:1700)});
+ c.addEventListener('keydown',function(e){if(e.key==='Enter')c.click()})});
+document.getElementById('gaAll').addEventListener('click',all);
+m.fitBounds(BOUNDS,{padding:[20,20]});
+setTimeout(function(){m.invalidateSize();if(wide())m.fitBounds(BOUNDS,{paddingTopLeft:[420,30],paddingBottomRight:[30,30]})},150);
+if('ResizeObserver' in window)new ResizeObserver(function(){m.invalidateSize()}).observe(box);
 })();
 </script>
 </body>
