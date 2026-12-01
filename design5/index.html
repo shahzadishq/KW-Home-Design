@@ -67,28 +67,39 @@ section{position:relative}
 .menu .ct{display:flex;gap:30px;flex-wrap:wrap;font-size:14px;color:#BDBDBD}
 .menu .ct b{display:block;color:#fff;font-size:15px}
 
-/* HERO – ceiling band */
-.hero{padding-top:78px;min-height:100vh;display:flex;flex-direction:column}
-.ceil{position:relative;height:clamp(200px,34vh,360px);perspective:1100px;overflow:hidden;margin-top:10px}
-.ceil-t{position:absolute;top:0;left:0;display:flex;gap:14px;height:100%;transform-origin:50% 0;transform:rotateX(-28deg) scale(1.15);will-change:transform}
-.ceil-t figure{position:relative;flex:0 0 clamp(240px,26vw,420px);height:100%;border-radius:0 0 26px 26px;overflow:hidden;background:var(--mist)}
-.ceil-t img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.ceil-t figcaption{position:absolute;left:14px;bottom:12px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(21,21,21,.45);backdrop-filter:blur(6px);padding:6px 10px;border-radius:999px}
-.ceil::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-.up{position:absolute;right:clamp(20px,4vw,56px);bottom:18px;z-index:2;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-.up i{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-style:normal;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px)}}
-.hero-b{flex:1;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(30px,5vw,80px);align-items:end;padding-top:clamp(30px,5vh,60px);padding-bottom:clamp(40px,7vh,80px)}
-.hero-b .l{display:flex;flex-direction:column;gap:26px}
-.hero-b .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.facts div{padding:22px 18px 4px 0;border-right:1px solid var(--line)}
-.facts div+div{padding-left:18px}
-.facts div:last-child{border-right:0}
-.facts b{display:block;font-size:clamp(34px,3.4vw,52px);font-weight:300;line-height:1;letter-spacing:-.03em}
-.facts span{font-size:13px;color:var(--mute)}
-.hero-b .r{display:flex;flex-direction:column;gap:22px}
-@media(max-width:900px){.hero-b{grid-template-columns:1fr}.facts b{font-size:34px}}
+/* HERO – „Räume neu erleben“: cream panel left, rotating room photos right */
+.hx{--sand:#F6F0E8;--bronze:#A8713F;--brown:#2A2420;position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;background:var(--sand);overflow:hidden;isolation:isolate}
+.hx-pics{position:absolute;top:0;bottom:0;right:0;left:28%;z-index:-1}
+.hx-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 7s linear}
+.hx-pics img.on{opacity:1;transform:scale(1)}
+.hx-pics::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sand) 0%,rgba(246,240,232,.94) 10%,rgba(246,240,232,.55) 28%,rgba(246,240,232,0) 52%),linear-gradient(180deg,rgba(246,240,232,.8) 0%,rgba(246,240,232,0) 22%)}
+.hx-in{width:100%;padding-top:130px;padding-bottom:70px}
+.hx-txt{max-width:600px;display:flex;flex-direction:column;gap:26px}
+.hx h1{font-weight:600;font-size:clamp(46px,6.2vw,96px);line-height:1;letter-spacing:-.035em;color:var(--brown)}
+.hx .sub{font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:#5A524B;max-width:460px}
+.hx-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hx-b1{background:var(--bronze);color:#fff}.hx-b1:hover{background:#8F5E33;box-shadow:0 18px 30px -16px rgba(168,113,63,.7)}
+.hx-b2{color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown);background:rgba(255,255,255,.35)}.hx-b2:hover{background:var(--brown);color:#fff}
+.hx-feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:22px;max-width:620px;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;border:1px solid rgba(42,36,32,.08)}
+.hx-feat div{display:flex;align-items:center;gap:12px;padding:16px 16px;font-size:13px;line-height:1.35;color:#5A524B}
+.hx-feat div+div{border-left:1px solid rgba(42,36,32,.1)}
+.hx-feat b{display:block;color:var(--brown);font-size:14px;font-weight:700}
+.hx-feat svg{flex:none;width:38px;height:38px;padding:8px;border-radius:50%;border:1.5px solid var(--bronze);stroke:var(--bronze);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hx-dots{position:absolute;right:clamp(20px,4vw,56px);bottom:34px;display:flex;gap:8px;z-index:2}
+.hx-dots button{width:34px;height:4px;border-radius:4px;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer;overflow:hidden;position:relative}
+.hx-dots button i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.hx-dots button.on i{animation:hxbar 5.5s linear forwards}
+@keyframes hxbar{to{transform:scaleX(1)}}
+.hx-cap{position:absolute;right:clamp(20px,4vw,56px);bottom:52px;z-index:2;color:#fff;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+@media(max-width:820px){
+ .hx{display:block;min-height:0}
+ .hx-pics{position:relative;left:auto;height:52vh;min-height:320px}
+ .hx-pics::after{background:linear-gradient(180deg,rgba(246,240,232,.7) 0%,rgba(246,240,232,0) 30%,rgba(246,240,232,0) 70%,var(--sand) 100%)}
+ .hx-in{padding-top:10px;padding-bottom:50px}
+ .hx-dots{top:calc(52vh - 30px);bottom:auto}.hx-cap{top:calc(52vh - 52px);bottom:auto}
+ .hx-feat{grid-template-columns:1fr}.hx-feat div+div{border-left:0;border-top:1px solid rgba(42,36,32,.1)}
+}
+@media(max-height:760px) and (min-width:821px){.hx-in{padding-top:110px}.hx-txt{gap:18px}}
 
 /* marquee of surfaces */
 .surf{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0;background:var(--paper)}
@@ -104,11 +115,11 @@ section{position:relative}
 .intro .big b{font-weight:600}
 .intro .big .w{color:#C9C9C9;transition:color .5s}
 .intro .big .w.on{color:var(--ink)}
-.intro-pic{position:relative;border-radius:200px 200px 28px 28px;overflow:hidden;aspect-ratio:4/5;max-width:440px}
+.intro-pic{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-width:440px;margin:0 22px 22px 0;box-shadow:22px 22px 0 -1.5px var(--bg),22px 22px 0 0 var(--red)}
 .intro-pic img{width:100%;height:120%;object-fit:cover;will-change:transform}
 .intro-pic .tag{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:16px;padding:12px 16px;font-size:13px;font-weight:600;box-shadow:0 16px 30px -18px rgba(0,0,0,.5)}
 .intro-pic .tag b{display:block;font-size:22px;font-weight:700;color:var(--red)}
-@media(max-width:900px){.intro-g{grid-template-columns:1fr}.intro-pic{max-width:none;aspect-ratio:4/3;border-radius:28px}}
+@media(max-width:900px){.intro-g{grid-template-columns:1fr}.intro-pic{max-width:none;aspect-ratio:4/3;box-shadow:14px 14px 0 -1.5px var(--bg),14px 14px 0 0 var(--red);margin:0 14px 14px 0}}
 
 /* ABLAUF – Zeitstrahl (Variante A) */
 .pa{padding:110px 0;background:var(--ink);color:#fff}
@@ -280,25 +291,22 @@ section{position:relative}
 
 <main id="top">
 <!-- HERO -->
-<section class="hero">
-  <div class="ceil" aria-hidden="true">
-    <div class="ceil-t" id="ceil"></div>
-  </div>
-  <div class="wrap hero-b">
-    <div class="l">
-      <span class="kick"><i></i>Spanndecken &amp; Raumausstattung</span>
-      <h1 class="h1">Alles beginnt mit einem <b>Blick nach oben<span class="dot">.</span></b></h1>
-    </div>
-    <div class="r">
-      <p class="lead">Wir spannen Ihre neue Decke einfach unter die alte – matt, satin oder hochglänzend, mit Licht, Farbe oder Sternenhimmel. Ohne Abriss, ohne Schmutz, meist an einem Tag.</p>
-      <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn b-ink" href="#kontakt">Beratung anfragen <span class="ar">→</span></a><a class="btn b-line" href="#referenzen">Referenzen</a></div>
-      <div class="facts">
-        <div><b data-n="15">15</b><span>Jahre Hersteller­garantie</span></div>
-        <div><b data-n="1">1</b><span>Tag Einbau, meist</span></div>
-        <div><b data-n="2">2</b><span>Standorte in BW</span></div>
+<section class="hx" aria-label="Willkommen">
+  <div class="hx-pics" id="hxPics" aria-hidden="true"></div>
+  <div class="wrap hx-in">
+    <div class="hx-txt">
+      <h1>Räume neu<br>erleben.</h1>
+      <p class="sub">Spanndecken und Raumausstattung – stilvoll geplant, präzise umgesetzt.</p>
+      <div class="hx-ctas"><a class="btn hx-b1" href="#kontakt">Beratung anfragen <span class="ar">→</span></a><a class="btn hx-b2" href="#referenzen">Unsere Referenzen</a></div>
+      <div class="hx-feat">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>15 Jahre</b>Herstellergarantie</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><b>Montage</b>meist an einem Tag</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span><b>Saubere Montage</b>ohne Schmutz</span></div>
       </div>
     </div>
   </div>
+  <span class="hx-cap" id="hxCap"></span>
+  <div class="hx-dots" id="hxDots" role="group" aria-label="Bild wählen"></div>
 </section>
 
 <div class="surf" aria-label="Oberflächen"><div class="surf-t"><span>Matt</span><span>Satin</span><span>Hochglanz</span><span>Schwarz Lack</span><span>Sternenhimmel</span><span>Leuchtdecken</span><span>Digitaldruck</span><span>Akustik</span><span>Perforiert</span><span>Double Vision</span><span>Matt</span><span>Satin</span><span>Hochglanz</span><span>Schwarz Lack</span><span>Sternenhimmel</span><span>Leuchtdecken</span><span>Digitaldruck</span><span>Akustik</span><span>Perforiert</span><span>Double Vision</span></div></div>
@@ -442,14 +450,17 @@ const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelecto
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IMG=n=>'../design2/img/'+n+'.webp';
 
-/* ceiling band: photos cropped to their ceiling, drifting slowly; tilt follows scroll */
-const CEIL=[['7','LED-Linie Rot'],['img_0664','Hochglanz'],['img_0642','Farbe'],['img_20191220_124021','LED auf Schwarz'],['img_0668','Marmor-Druck'],['img_0635','Matt mit Spots'],['spanndecke-schwarz','Schwarz Lack'],['img_0640','Zweifarbig'],['ref-20181110_110153','Weiß matt'],['k-gw8_7330','Wohnküche']];
-const ct=$('#ceil');
-ct.innerHTML=[...CEIL,...CEIL].map(c=>`<figure><img src="${IMG(c[0])}" alt="" loading="eager" decoding="async"><figcaption>${c[1]}</figcaption></figure>`).join('');
-let cx=0,cv=.35;
-function ceilLoop(){const half=ct.scrollWidth/2;cx-=cv;if(-cx>=half)cx+=half;const y=Math.min(1,scrollY/innerHeight);ct.style.transform=`translateX(${cx}px) rotateX(${-28+y*18}deg) scale(${1.15-y*.08})`;requestAnimationFrame(ceilLoop)}
-if(!reduce)ceilLoop();
-ct.parentElement.addEventListener('mouseenter',()=>cv=.08);ct.parentElement.addEventListener('mouseleave',()=>cv=.35);
+/* hero: room photos cross-fade every few seconds (slow zoom), dots to pick one */
+const HX=[['k-gw8_7330','Wohnküche · Weiß Hochglanz'],['img_0673','Gastraum · Hochglanz'],['ref-gw8_7328','Wohnraum · Glanz mit LED'],['img_0642','Wohnraum · Farbige Spanndecke'],['spanndecke-schwarz','Wohnraum · Schwarz mit Spots'],['img_0664','Büro · Hochglanz mit Spots']];
+const hxP=$('#hxPics'),hxD=$('#hxDots'),hxC=$('#hxCap');
+hxP.innerHTML=HX.map((h,k)=>`<img src="${IMG(h[0])}" alt="" ${k?'loading="lazy"':'fetchpriority="high"'} decoding="async">`).join('');
+hxD.innerHTML=HX.map((h,k)=>`<button aria-label="Bild ${k+1}: ${h[1]}"><i></i></button>`).join('');
+const hxI=$$('img',hxP),hxB=$$('button',hxD);let hx=0,hxT;
+function hxGo(k){hx=(k+HX.length)%HX.length;hxI.forEach((im,j)=>im.classList.toggle('on',j===hx));hxB.forEach((b,j)=>{b.classList.remove('on');if(j===hx){void b.offsetWidth;b.classList.add('on')}});hxC.textContent=HX[hx][1];hxRun()}
+function hxRun(){clearTimeout(hxT);if(!reduce)hxT=setTimeout(()=>hxGo(hx+1),5500)}
+hxB.forEach((b,k)=>b.addEventListener('click',()=>hxGo(k)));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(hxT);else hxRun()});
+hxGo(0);
 
 /* header: solid on scroll, hide when scrolling down, progress line */
 const hdr=$('#hdr'),prog=$('#prog');let lastY=0;
@@ -466,7 +477,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.cont
 /* reveal + count up */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv').forEach(el=>io.observe(el));
-if(!reduce)$$('.facts b').forEach(b=>{const n=+b.dataset.n,t0=performance.now()+600;b.textContent='0';(function s(t){const k=Math.max(0,Math.min(1,(t-t0)/1400));b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)})(t0)});
 
 /* intro: words light up as you read; photo parallax */
 const big=$('#big');
