@@ -80,43 +80,53 @@ section{position:relative}
 .hdr.s .bar{background:rgba(31,28,26,.82);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
 .logo img{height:36px;width:auto}
 .hdr nav{display:flex;gap:4px}
-.hdr nav a{position:relative;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;color:#CFCAC2;transition:color .3s,background .3s}
+.hdr nav a{position:relative;padding:10px 14px;border-radius:999px;font-size:14px;font-weight:500;color:#CFCAC2;transition:color .3s,background .3s}
 .hdr nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
 .hdr .btn{padding:12px 18px 12px 22px;font-size:14px}
 .hdr .btn .ar{width:24px;height:24px}
 .mb{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;place-items:center}
 .mb i{display:block;width:18px;height:1.5px;background:#fff;box-shadow:0 -6px 0 #fff,0 6px 0 #fff}
-@media(max-width:1180px){.hdr nav{display:none}.mb{display:grid}.hdr .btn{display:none}}
+@media(max-width:1240px){.hdr nav{display:none}.mb{display:grid}.hdr .btn{display:none}}
 .mnu{position:fixed;inset:0;z-index:200;background:rgba(24,22,20,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:40px clamp(24px,6vw,60px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
 .mnu.on{opacity:1;visibility:visible}
 .mnu .x{position:absolute;right:24px;top:24px;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:none;color:#fff;font-size:22px;cursor:pointer}
 .mnu a.l{display:block;font-size:clamp(38px,9vw,70px);font-weight:200;letter-spacing:-.03em;line-height:1.2;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .7s var(--out),color .3s}
 .mnu.on a.l{opacity:1;transform:none}
 .mnu a.l:hover{color:var(--gold2)}
-.mnu a.l:nth-child(2){transition-delay:.05s}.mnu a.l:nth-child(3){transition-delay:.1s}.mnu a.l:nth-child(4){transition-delay:.15s}.mnu a.l:nth-child(5){transition-delay:.2s}.mnu a.l:nth-child(6){transition-delay:.25s}.mnu a.l:nth-child(7){transition-delay:.3s}
+.mnu a.l:nth-child(2){transition-delay:.05s}.mnu a.l:nth-child(3){transition-delay:.1s}.mnu a.l:nth-child(4){transition-delay:.15s}.mnu a.l:nth-child(5){transition-delay:.2s}.mnu a.l:nth-child(6){transition-delay:.25s}.mnu a.l:nth-child(7){transition-delay:.3s}.mnu a.l:nth-child(8){transition-delay:.35s}
+.mnu a.l{font-size:clamp(32px,7vw,62px)}
 .mnu .ct{margin-top:40px;display:flex;gap:30px;flex-wrap:wrap;color:var(--mute);font-size:14px}
 .mnu .ct a{color:var(--gold2)}
 
-/* HERO – Sternenhimmel */
-.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:130px 0 60px}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 50% 0%,rgba(220,15,22,.16),transparent 70%),radial-gradient(40% 40% at 85% 90%,rgba(220,15,22,.08),transparent 70%)}
-.hero-c{text-align:center;display:flex;flex-direction:column;align-items:center;gap:30px}
-.hero h1{font-weight:200;font-size:clamp(46px,8.4vw,138px);line-height:.98;letter-spacing:-.045em}
-.hero h1 em{font-style:normal;font-weight:600;background:linear-gradient(100deg,#fff 0%,var(--gold2) 35%,var(--gold) 70%,#A30A10);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lead{text-align:center;max-width:600px}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.hero-f{margin-top:40px;display:flex;justify-content:center;gap:clamp(20px,5vw,70px);flex-wrap:wrap}
-.hero-f div{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mute);text-align:left}
-.hero-f b{font-size:30px;font-weight:200;color:var(--tx);letter-spacing:-.03em}
-.scr{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
-.scr i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);position:relative;overflow:hidden}
-.scr i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:sc 2.2s var(--ease) infinite}
-@keyframes sc{to{top:110%}}
+/* HERO – photo background (library image), centered title, feature bar, star dots kept */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;padding:150px 0 170px;isolation:isolate;color:#fff}
+.hero .bg{position:absolute;inset:0;z-index:-3;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.18) translate(-1.5%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(24,21,19,.72) 0%,rgba(24,21,19,.38) 38%,rgba(24,21,19,.45) 62%,rgba(24,21,19,.9) 100%),radial-gradient(60% 50% at 50% 45%,transparent 30%,rgba(24,21,19,.35))}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.75;pointer-events:none}
+.hero-c{display:flex;flex-direction:column;align-items:center;gap:26px;max-width:980px}
+.hero .eye{color:#fff}.hero .eye::before{background:linear-gradient(90deg,transparent,var(--red))}
+.hero h1{font-weight:700;white-space:nowrap;font-size:clamp(40px,7.6vw,118px);line-height:1;letter-spacing:-.035em;text-shadow:0 10px 40px rgba(0,0,0,.35)}
+.hero .sub{font-size:clamp(17px,1.7vw,23px);line-height:1.5;color:#EEE8E2;max-width:720px;font-weight:400}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.hero .b-ghost{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.hero .b-ghost:hover{background:#fff;color:var(--ink)}
+.hero .b-ghost:hover .ar{background:var(--ink);color:#fff}
+.hero-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(24,21,19,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.12)}
+.hero-bar .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero-bar div.it{display:flex;align-items:center;justify-content:center;gap:14px;padding:24px 16px;font-size:15px;font-weight:500;color:#F2EEEA}
+.hero-bar div.it+div.it{border-left:1px solid rgba(255,255,255,.18)}
+.hero-bar svg{flex:none;width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .js .hero-c>*{opacity:0;transform:translateY(30px);transition:opacity 1.2s var(--out),transform 1.3s var(--out)}
 .ready .hero-c>*{opacity:1;transform:none}
-.ready .hero-c>*:nth-child(2){transition-delay:.1s}.ready .hero-c>*:nth-child(3){transition-delay:.25s}.ready .hero-c>*:nth-child(4){transition-delay:.35s}.ready .hero-c>*:nth-child(5){transition-delay:.45s}
-@media(max-height:720px){.hero-f{display:none}}
+.ready .hero-c>*:nth-child(2){transition-delay:.1s}.ready .hero-c>*:nth-child(3){transition-delay:.22s}.ready .hero-c>*:nth-child(4){transition-delay:.34s}
+.js .hero-bar{transform:translateY(100%);transition:transform 1.2s .5s var(--out)}.ready .hero-bar{transform:none}
+@media(max-width:760px){.hero{padding:130px 0 0}.hero-bar{position:relative;margin-top:60px}.hero-bar .wrap{grid-template-columns:1fr;padding:0}.hero-bar div.it{justify-content:flex-start;padding:16px 24px}.hero-bar div.it+div.it{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
+/* nav: active link underline like the sample */
+.hdr nav a.on{color:#fff}
+.hdr nav a::after{content:"";position:absolute;left:16px;right:16px;bottom:5px;height:2px;border-radius:2px;background:var(--red);transform:scaleX(0);transition:transform .4s var(--out)}
+.hdr nav a.on::after,.hdr nav a:hover::after{transform:scaleX(1)}
 
 /* EXPAND – photo grows from card to full screen */
 .xp{height:260vh}
@@ -130,27 +140,30 @@ section{position:relative}
 .xp-tx span.g{font-weight:600;color:var(--gold2)}
 @media(max-width:760px){.xp{height:200vh}}
 
-/* OBERFLÄCHEN – draggable 3D cards */
-.sf{padding:clamp(110px,15vh,180px) 0 120px;overflow:hidden}
-.sec-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:60px}
-.sec-hd>div{display:flex;flex-direction:column;gap:20px}
-.sf-tr{display:flex;gap:22px;padding:0 clamp(20px,4vw,56px) 30px;will-change:transform}
-.sf-tr.dragging{cursor:grabbing}
-.card{flex:0 0 clamp(260px,26vw,380px);perspective:900px}
-.card-in{position:relative;aspect-ratio:3/4;border-radius:26px;overflow:hidden;transform-style:preserve-3d;transition:transform .6s var(--out),box-shadow .6s;background:var(--bg3);box-shadow:0 30px 60px -40px rgba(0,0,0,.8)}
-.card-in img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;pointer-events:none;transition:transform .8s var(--out)}
-.card-in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(24,22,20,.9))}
-.card-in .gl{position:absolute;inset:0;z-index:2;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .4s;mix-blend-mode:overlay}
-.card:hover .gl{opacity:1}
-.card-tx{position:absolute;left:24px;right:24px;bottom:24px;z-index:3;transform:translateZ(40px)}
-.card-tx .n{font-size:11px;font-weight:600;letter-spacing:.24em;color:var(--gold)}
-.card-tx h3{font-size:28px;font-weight:400;letter-spacing:-.02em;margin:4px 0}
-.card-tx p{font-size:14px;color:#B9B6B0;line-height:1.55}
-.sf-ctl{display:flex;align-items:center;gap:16px}
-.sf-ctl button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#fff;cursor:pointer;font-size:18px;transition:border-color .3s,background .3s}
-.sf-ctl button:hover{border-color:var(--gold);background:rgba(220,15,22,.1)}
-.sf-prog{width:220px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
-.sf-prog i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(.1)}
+/* OBERFLÄCHEN – like design3 „Spanndecken-Arten“ (light paper, numbered photo cards, arrows, progress) */
+.sf{padding:clamp(110px,15vh,170px) 0 clamp(90px,12vh,140px);overflow:hidden;background:#EDE7E0;color:var(--ink)}
+.sf::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(52,48,44,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(52,48,44,.05) 1px,transparent 1px);background-size:88px 88px;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.sf .sec-hd{margin-bottom:0;position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.sf .h2{color:var(--ink)}
+.sf .h2 em{font-style:italic;font-weight:300;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--red)}
+.sf .eye{color:var(--red)}
+.sf .lead{color:var(--mute2)}
+.sf-ctl{display:flex;gap:10px}
+.rnd{width:58px;height:58px;border-radius:50%;border:0;background:transparent;box-shadow:inset 0 0 0 1px rgba(52,48,44,.25);display:grid;place-items:center;color:var(--ink);cursor:pointer;font-size:18px;transition:background .3s,color .3s,box-shadow .3s}
+.rnd:hover{background:var(--ink);color:#fff;box-shadow:none}
+.sf-tr{display:flex;gap:22px;padding:clamp(40px,6vh,64px) clamp(20px,4vw,56px) 20px;will-change:transform}
+.tc{flex:0 0 clamp(270px,26vw,400px);position:relative}
+.tc .im{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:#CFC6BE}
+.tc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--out)}
+.tc:hover .im img{transform:scale(1.12)}
+.tc .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(26,23,21,.72))}
+.tc .no{position:absolute;left:18px;top:18px;z-index:2;color:#fff;font-size:15px;padding:7px 13px;border-radius:999px;background:rgba(26,23,21,.45);backdrop-filter:blur(8px)}
+.tc .ttl{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;color:#fff;font-size:clamp(26px,2.2vw,34px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.tc p{margin-top:16px;color:#5E5650;font-size:15px;line-height:1.65;padding-right:10px}
+.tc .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tc .chips span{font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:#FFFDFB;box-shadow:inset 0 0 0 1px #E3DBD2;color:var(--ink)}
+.tbar{margin:22px auto 0;height:2px;background:rgba(52,48,44,.12);border-radius:2px;position:relative;max-width:calc(1320px - 2*clamp(20px,4vw,56px));width:calc(100% - 2*clamp(20px,4vw,56px))}
+.tbar i{position:absolute;left:0;top:0;bottom:0;width:20%;background:var(--red);border-radius:2px}
 
 /* LEISTUNGEN – spotlight bento */
 .lt{padding:clamp(110px,15vh,180px) 0;background:linear-gradient(180deg,var(--bg),var(--bg2))}
@@ -229,43 +242,104 @@ section{position:relative}
 .lb button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:none;color:#fff;font-size:20px;cursor:pointer;justify-self:center}
 .lb .x{position:absolute;right:20px;top:20px}
 
-/* STANDORTE + KONTAKT */
-.kt{padding:clamp(110px,15vh,180px) 0}
-.kt-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
-.kt-l{display:flex;flex-direction:column;gap:24px}
-.loc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
-.lc{position:relative;border-radius:22px;background:var(--bg2);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
-.lc::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(220,15,22,.25),transparent 70%)}
-.lc .pin{width:12px;height:12px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 6px rgba(220,15,22,.15);animation:pp 2.4s ease-out infinite}
-@keyframes pp{0%{box-shadow:0 0 0 0 rgba(255,90,95,.5)}100%{box-shadow:0 0 0 16px rgba(255,90,95,0)}}
-.lc h3{font-size:22px;font-weight:400}
-.ic2{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);line-height:1.55}
-.ic2 svg{flex:none;width:18px;height:18px;margin-top:2px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-a.ic2{color:var(--tx);font-weight:600}
-a.ic2:hover{color:var(--gold2)}
-.frm{position:relative;border-radius:30px;padding:clamp(28px,3.4vw,48px);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:18px;overflow:hidden}
-.frm::before{content:"";position:absolute;left:-30%;top:-60%;width:80%;height:120%;background:radial-gradient(circle,rgba(220,15,22,.18),transparent 60%);pointer-events:none}
-.frm h3{font-size:30px;font-weight:200;letter-spacing:-.02em}
-.frm h3 b{font-weight:600;color:var(--gold2)}
-.fl{position:relative}
-.fl input,.fl textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:16px;padding:24px 18px 10px;font-size:16px;outline:none;transition:border-color .3s,background .3s}
-.fl textarea{min-height:120px;resize:vertical}
-.fl label{position:absolute;left:18px;top:17px;font-size:15px;color:var(--mute);pointer-events:none;transition:transform .3s var(--out),font-size .3s,color .3s;transform-origin:left}
-.fl input:focus,.fl textarea:focus{border-color:var(--gold);background:rgba(0,0,0,.35)}
-.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{transform:translateY(-10px);font-size:11px;color:var(--gold);letter-spacing:.08em}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips label{cursor:pointer;position:relative}
-.chips input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
-.chips span{display:inline-block;padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:#C9C4BB;transition:background .3s,color .3s,border-color .3s}
-.chips input:checked+span{background:var(--red);color:#fff;border-color:var(--gold);font-weight:600}
-.chips input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
-.note{font-size:12px;color:var(--mute)}
-.ok{display:none;font-size:14px;color:var(--gold2)}
-.ok.on{display:block}
-@media(max-width:900px){.kt-g{grid-template-columns:1fr}}
-@media(max-width:520px){.loc,.two{grid-template-columns:1fr}}
+/* KONTAKT – design3 style: info links left, multi-step funnel right */
+.kt{--coal:#272421;--paper:#EDE7E0;--cream:#F5F2ED;--white:#FFFDFB;--line3:#E3DBD2;--stone:#5E5650;--muted:#A89E96;--red2:#FF4A50;padding:clamp(110px,15vh,180px) 0;overflow:hidden;background:var(--bg)}
+.kt::before{content:"";position:absolute;width:700px;height:700px;right:-200px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(220,15,22,.22),transparent 65%);pointer-events:none}
+.k-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,5vw,90px);align-items:center;position:relative;z-index:1}
+.k-left .h2{margin:22px 0 18px;color:#fff;font-size:clamp(34px,3.8vw,58px)}
+.k-left .sub{color:#CFC6BE;line-height:1.75;max-width:440px}
+.cinfo{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.cinfo a{display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .4s var(--ease),box-shadow .4s}
+.cinfo a:hover{transform:translateX(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 20px 40px -20px rgba(0,0,0,.6)}
+.cinfo .ic{width:44px;height:44px;flex-shrink:0;border-radius:12px;background:rgba(220,15,22,.18);color:var(--red2);display:grid;place-items:center;transition:background .4s,color .4s}
+.cinfo a:hover .ic{background:var(--red);color:#fff}
+.cinfo .ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cinfo small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}
+.cinfo b{font-size:15px;font-weight:600;color:#fff}
+.cinfo span.ad{display:block;font-size:13px;color:var(--muted)}
+.k-right{display:flex;flex-direction:column;gap:14px;min-width:0}
+.fcard{background:var(--white);color:var(--coal);border-radius:30px;padding:clamp(24px,3.2vw,46px);box-shadow:0 60px 120px -50px rgba(0,0,0,.8);position:relative}
+.ftrack{position:relative;height:50px;margin-bottom:4px}
+.frail{position:absolute;left:0;right:0;bottom:8px;height:8px;border-radius:4px;background:var(--paper);overflow:hidden}
+.frail i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--red2) 10px 20px);transition:width .8s var(--ease)}
+.froof{position:absolute;bottom:14px;left:0;width:44px;transition:left .8s var(--ease)}
+.froof svg{width:44px;height:auto;display:block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.fmeta{display:flex;justify-content:space-between;font-weight:600;font-size:14px;color:var(--stone);margin-bottom:22px}
+.fmeta b{color:var(--red)}
+.fs{border:0;margin:0;padding:0;min-width:0;animation:fin .5s var(--ease)}
+.fs[hidden]{display:none}
+@keyframes fin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.fq2{font-size:clamp(24px,2.4vw,34px);line-height:1.15;padding:0;margin-bottom:6px;outline:none;color:var(--coal);font-weight:400}
+.fh{color:var(--stone);margin-bottom:20px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+.opt{display:flex;position:relative}.opt label{flex:1}
+.opt input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.opt label{display:flex;align-items:center;gap:12px;min-height:74px;padding:12px 14px;border:2px solid var(--line3);border-radius:16px;cursor:pointer;background:var(--white);transition:border-color .25s,background-color .25s,transform .25s var(--ease),box-shadow .25s}
+.opt label:hover{border-color:var(--red2);transform:translateY(-2px)}
+.opt input:focus-visible+label{outline:3px solid var(--red2);outline-offset:2px}
+.opt input:checked+label{border-color:var(--red);background:#fff4f3;box-shadow:0 12px 24px -16px rgba(220,15,22,.8)}
+.oic{width:46px;height:46px;border-radius:12px;background:var(--paper);display:grid;place-items:center;flex:none;color:var(--coal);transition:background .25s,color .25s}
+.opt input:checked+label .oic{background:var(--red);color:#fff}
+.oic svg{width:24px;height:24px}
+.ot{font-weight:700;line-height:1.25;font-size:15px;color:var(--coal);min-width:0}.ot small{display:block;font-weight:500;color:var(--stone);font-size:12.5px;margin-top:2px}
+.ock{margin-left:auto;width:26px;height:26px;border-radius:50%;background:var(--red);display:grid;place-items:center;transform:scale(0);transition:transform .35s var(--ease);flex:none}
+.ock svg{width:14px;height:14px}
+.opt input:checked+label .ock{transform:scale(1)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid .full{grid-column:1/-1}
+.fld2{position:relative}
+.fld2 input,.fld2 textarea{width:100%;background:var(--cream);border:2px solid var(--line3);border-radius:14px;padding:24px 16px 10px;font-size:15.5px;color:var(--coal);outline:none;transition:border-color .3s,background .3s;-moz-appearance:textfield;appearance:textfield}
+.fld2 input::-webkit-outer-spin-button,.fld2 input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.fld2 textarea{min-height:110px;resize:vertical}
+.fld2 label{position:absolute;left:18px;top:18px;font-size:15px;color:var(--muted);pointer-events:none;transition:all .25s var(--ease)}
+.fld2 input:focus,.fld2 textarea:focus{border-color:var(--red2);background:#fff}
+.fld2 input:focus+label,.fld2 input:not(:placeholder-shown)+label,.fld2 textarea:focus+label,.fld2 textarea:not(:placeholder-shown)+label{top:8px;font-size:11px;letter-spacing:.06em;color:var(--red)}
+.fld2 .unit{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted);pointer-events:none}
+.fcard [aria-invalid="true"]{border-color:var(--red)!important;background:#fff4f3!important}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--stone);line-height:1.55;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--red);flex-shrink:0;margin-top:1px}
+.hp{position:absolute;left:-9999px}
+.ferr{margin-top:14px;padding:12px 16px;border-radius:12px;background:#fff4f3;border:1px solid #f3c7c4;color:#a3121a;font-weight:600;font-size:14px}
+.ferr[hidden]{display:none}
+.fnav{display:flex;gap:12px;justify-content:space-between;margin-top:24px}
+.fnav [hidden]{display:none}
+.fnav .fnext{margin-left:auto;min-width:200px;justify-content:center}
+.fback{background:transparent;color:var(--coal);box-shadow:inset 0 0 0 1px rgba(52,48,44,.28)}
+.fback:hover{background:var(--coal);color:#fff}
+.fdone{text-align:center;display:grid;gap:14px;justify-items:center;padding:30px 0;animation:fin .6s var(--ease)}
+.fdone[hidden]{display:none}
+.fdone .tick{width:80px;height:80px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.fdone .tick svg{width:38px;height:38px}
+.fdone h3{font-weight:400;font-size:32px;color:var(--coal)}
+.fdone p{color:var(--stone);max-width:420px;line-height:1.65}
+.fdone a{color:var(--red)}
+.sum{border-radius:22px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;padding:22px 24px 18px;position:relative;overflow:hidden}
+.sum::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:repeating-linear-gradient(-45deg,var(--red) 0 12px,transparent 12px 24px)}
+.sum-h{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#FFB3B5;margin-top:4px}
+.sum-h .dot{width:8px;height:8px;border-radius:50%;background:var(--red2);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,74,80,.7)}70%{box-shadow:0 0 0 12px rgba(255,74,80,0)}100%{box-shadow:0 0 0 0 rgba(255,74,80,0)}}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.si{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);min-width:0}
+.sl{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sv{display:block;font-size:14.5px;font-weight:600;color:rgba(255,255,255,.35);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv.set{color:#fff;animation:pop .6s var(--ease)}
+@keyframes pop{0%{transform:translateX(10px);opacity:0}100%{transform:none;opacity:1}}
+@media(max-width:980px){.k-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.sgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.opt label{min-height:64px}.fgrid{grid-template-columns:1fr}.fnav .fnext{min-width:0;flex:1}}
 
+/* EINSATZGEBIET – cities band (from the original site's list) */
+.eg{padding:clamp(80px,11vh,120px) 0;background:var(--bg2);overflow:hidden}
+.eg-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.eg-hd>div{display:flex;flex-direction:column;gap:18px}
+.cities{display:flex;gap:12px;width:max-content;animation:mq 70s linear infinite}
+.cities.rev{animation-direction:reverse;margin-top:12px}
+.eg:hover .cities{animation-play-state:paused}
+.cities span{flex:none;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);font-size:16px;color:#E8E3DD;white-space:nowrap}
+.cities span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.cities span.hq{background:var(--red);color:#fff;box-shadow:none;font-weight:600}
+.cities span.hq::before{background:#fff}
 
 /* LIGHT sections (brand off-white, not pure white) */
 .lite{background:var(--sand);color:var(--ink)}
@@ -372,29 +446,33 @@ a.ic2:hover{color:var(--gold2)}
 <header class="hdr" id="hdr">
   <div class="bar">
     <a class="logo" href="#top" aria-label="KW Home Design – Startseite"><img src="../design2/img/logo-light.webp" alt="KW Home Design" width="73" height="36"></a>
-    <nav aria-label="Hauptnavigation"><a href="#ueber-uns">Über uns</a><a href="#oberflaechen">Oberflächen</a><a href="#leistungen">Leistungen</a><a href="#referenzen">Referenzen</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a></nav>
+    <nav aria-label="Hauptnavigation" id="nav"><a href="#hero">Startseite</a><a href="#ueber-uns">Über uns</a><a href="#leistungen">Leistungen</a><a href="#oberflaechen">Spanndecken</a><a href="#referenzen">Referenzen</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a></nav>
     <a class="btn b-gold mag" href="#kontakt">Anfrage <span class="ar">→</span></a>
     <button class="mb" id="mOpen" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mnu"><i></i></button>
   </div>
 </header>
 <div class="mnu" id="mnu" role="dialog" aria-modal="true" aria-label="Menü">
   <button class="x" id="mClose" aria-label="Menü schließen">×</button>
-  <nav><a class="l" href="#ueber-uns">Über uns</a><a class="l" href="#oberflaechen">Oberflächen</a><a class="l" href="#leistungen">Leistungen</a><a class="l" href="#ablauf">Ablauf</a><a class="l" href="#referenzen">Referenzen</a><a class="l" href="#faq">FAQ</a><a class="l" href="#kontakt">Kontakt</a></nav>
+  <nav><a class="l" href="#ueber-uns">Über uns</a><a class="l" href="#leistungen">Leistungen</a><a class="l" href="#oberflaechen">Spanndecken</a><a class="l" href="#referenzen">Referenzen</a><a class="l" href="#ablauf">Ablauf</a><a class="l" href="#faq">FAQ</a><a class="l" href="#einsatzgebiet">Einsatzgebiet</a><a class="l" href="#kontakt">Kontakt</a></nav>
   <div class="ct"><span>Empfingen · <a href="tel:+4974852830609">07485 2830 609</a></span><span>Lehrensteinsfeld · <a href="tel:+4971349069440">07134 9069 440</a></span><a href="mailto:info@kw-homedesign.de">info@kw-homedesign.de</a></div>
 </div>
 
 <main id="top">
 <!-- HERO -->
 <section class="hero" id="hero">
+  <div class="bg" aria-hidden="true"><img src="../design2/img/k-interior-3012218_1920.webp" alt="" fetchpriority="high"></div>
   <canvas id="stars" aria-hidden="true"></canvas>
   <div class="wrap hero-c">
-    <span class="eye">Spanndecken · Baden-Württemberg</span>
-    <h1>Die Decke, die<br>den Raum <em>verändert.</em></h1>
-    <p class="lead">Hochglanz, Sternenhimmel oder Licht, das schwebt – montiert unter Ihrer alten Decke. Ohne Abriss, ohne Staub, meist an einem Tag.</p>
-    <div class="hero-ctas"><a class="btn b-gold mag" href="#kontakt">Kostenlose Beratung <span class="ar">→</span></a><a class="btn b-ghost mag" href="#oberflaechen">Oberflächen entdecken <span class="ar">↓</span></a></div>
-    <div class="hero-f"><div><b>15</b><span>Jahre<br>Herstellergarantie</span></div><div><b>1</b><span>Tag Einbau,<br>meist</span></div><div><b>2</b><span>Standorte in<br>Baden-Württemberg</span></div></div>
+    <span class="eye">Spanndecken · Raumausstattung</span>
+    <h1>KW Home Design</h1>
+    <p class="sub">Ihr starker Partner für Spanndecken und Raumausstattung.</p>
+    <div class="hero-ctas"><a class="btn b-gold mag" href="#kontakt">Kontakt aufnehmen <span class="ar">→</span></a><a class="btn b-ghost mag" href="#referenzen">Unsere Referenzen <span class="ar">→</span></a></div>
   </div>
-  <span class="scr" aria-hidden="true"><i></i>Scroll</span>
+  <div class="hero-bar"><div class="wrap">
+    <div class="it"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>15 Jahre Herstellergarantie</div>
+    <div class="it"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M8 17h2"/></svg>Einbau innerhalb eines Tages</div>
+    <div class="it"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Keine Verschmutzung der Baustelle</div>
+  </div></div>
 </section>
 
 <!-- EXPAND -->
@@ -429,15 +507,6 @@ a.ic2:hover{color:var(--gold2)}
   </div>
 </section>
 
-<!-- OBERFLÄCHEN -->
-<section class="sf" id="oberflaechen">
-  <div class="wrap sec-hd">
-    <div><span class="eye rv">Oberflächen</span><h2 class="h2 rv"><span class="ln"><span>Acht Wege,</span></span><span class="ln"><span>nach oben zu <em>staunen.</em></span></span></h2></div>
-    <div style="gap:22px"><p class="lead rv">Scrollen Sie weiter – die Karten ziehen von links nach rechts vorbei. Jede Oberfläche gibt Ihrem Raum einen eigenen Charakter.</p><div class="sf-ctl rv"><span class="sf-prog"><i id="sfBar"></i></span></div></div>
-  </div>
-  <div class="sf-tr" id="sfTr"></div>
-</section>
-
 <!-- LEISTUNGEN -->
 <section class="lt" id="leistungen">
   <div class="wrap">
@@ -452,6 +521,24 @@ a.ic2:hover{color:var(--gold2)}
     </div>
   </div>
 </section>
+
+<!-- OBERFLÄCHEN -->
+<section class="sf" id="oberflaechen">
+  <div class="wrap sec-hd">
+    <div><span class="eye rv">Spanndecken-Arten</span><h2 class="h2 rv"><span class="ln"><span>Neun Wege zur <em>perfekten Decke.</em></span></span></h2></div>
+    <div class="sf-ctl rv"><button class="rnd" id="sfP" aria-label="Zurück">←</button><button class="rnd" id="sfN" aria-label="Weiter">→</button></div>
+  </div>
+  <div class="sf-tr" id="sfTr"></div>
+  <div class="tbar"><i id="sfBar"></i></div>
+</section>
+
+<!-- REFERENZEN -->
+<section class="rf" id="referenzen">
+  <div class="wrap sec-hd"><div><span class="eye rv">Referenzen</span><h2 class="h2 rv"><span class="ln"><span>Räume, die wir</span></span><span class="ln"><span><em>verwandelt</em> haben.</span></span></h2></div><p class="lead rv">Fahren Sie über die Bilder zum Anhalten – klicken Sie zum Vergrößern.</p></div>
+  <div class="mq" id="mq1"></div>
+  <div class="mq rev" id="mq2"></div>
+</section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Bildansicht"><button class="x" id="lbX" aria-label="Schließen">×</button><button id="lbP" aria-label="Vorheriges Bild">←</button><figure><img id="lbI" src="" alt=""><figcaption id="lbC"></figcaption></figure><button id="lbN" aria-label="Nächstes Bild">→</button></div>
 
 <!-- ABLAUF -->
 <section class="ab lite" id="ablauf">
@@ -471,13 +558,10 @@ a.ic2:hover{color:var(--gold2)}
   </div>
 </section>
 
-<!-- REFERENZEN -->
-<section class="rf" id="referenzen">
-  <div class="wrap sec-hd"><div><span class="eye rv">Referenzen</span><h2 class="h2 rv"><span class="ln"><span>Räume, die wir</span></span><span class="ln"><span><em>verwandelt</em> haben.</span></span></h2></div><p class="lead rv">Fahren Sie über die Bilder zum Anhalten – klicken Sie zum Vergrößern.</p></div>
-  <div class="mq" id="mq1"></div>
-  <div class="mq rev" id="mq2"></div>
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap"><p class="big rv"><span class="ln"><span>Bereit für Ihre</span></span><span class="ln"><span><em>neue Decke?</em></span></span></p><a class="btn b-gold mag rv" href="#kontakt">Jetzt kostenlos anfragen <span class="ar">→</span></a></div>
 </section>
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Bildansicht"><button class="x" id="lbX" aria-label="Schließen">×</button><button id="lbP" aria-label="Vorheriges Bild">←</button><figure><img id="lbI" src="" alt=""><figcaption id="lbC"></figcaption></figure><button id="lbN" aria-label="Nächstes Bild">→</button></div>
 
 <!-- FAQ -->
 <section class="fq lite" id="faq">
@@ -500,39 +584,64 @@ a.ic2:hover{color:var(--gold2)}
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta">
-  <div class="wrap"><p class="big rv"><span class="ln"><span>Bereit für Ihre</span></span><span class="ln"><span><em>neue Decke?</em></span></span></p><a class="btn b-gold mag rv" href="#kontakt">Jetzt kostenlos anfragen <span class="ar">→</span></a></div>
+<!-- EINSATZGEBIET -->
+<section class="eg" id="einsatzgebiet">
+  <div class="wrap eg-hd"><div><span class="eye rv">Einsatzgebiet</span><h2 class="h2 rv"><span class="ln"><span>Von Mannheim</span></span><span class="ln"><span>bis zum <em>Bodensee.</em></span></span></h2></div><p class="lead rv">Von unseren Standorten in Empfingen und Lehrensteinsfeld aus sind wir für unsere Kunden in der ganzen Umgebung im Einsatz – bis in die Schweiz.</p></div>
+  <div class="cities" aria-label="Einsatzorte"><span class="hq">Empfingen</span><span>Böblingen</span><span>Sindelfingen</span><span>Stuttgart</span><span>Rottenburg am Neckar</span><span>Herrenberg</span><span>Tübingen</span><span>Reutlingen</span><span>Metzingen</span><span>Horb am Neckar</span><span>Rottweil</span><span>Sulz am Neckar</span><span>Oberndorf am Neckar</span><span>Trossingen</span><span>Villingen-Schwenningen</span><span>Konstanz</span><span>Heilbronn</span><span>Neckarsulm</span><span>Lauffen</span><span>Ilsfeld</span><span>Abstatt</span><span class="hq">Empfingen</span><span>Böblingen</span><span>Sindelfingen</span><span>Stuttgart</span><span>Rottenburg am Neckar</span><span>Herrenberg</span><span>Tübingen</span><span>Reutlingen</span><span>Metzingen</span><span>Horb am Neckar</span><span>Rottweil</span><span>Sulz am Neckar</span><span>Oberndorf am Neckar</span><span>Trossingen</span><span>Villingen-Schwenningen</span><span>Konstanz</span><span>Heilbronn</span><span>Neckarsulm</span><span>Lauffen</span><span>Ilsfeld</span><span>Abstatt</span></div>
+  <div class="cities rev" aria-hidden="true"><span class="hq">Lehrensteinsfeld</span><span>Mundelsheim</span><span>Brackenheim</span><span>Fellbach</span><span>Ludwigsburg</span><span>Heidelberg</span><span>Sinsheim</span><span>Hoffenheim</span><span>Mannheim</span><span>Bad Rappenau</span><span>Bad Friedrichshall</span><span>Gundelsheim</span><span>Mosbach</span><span>Tauberbischofsheim</span><span>Boxberg</span><span>Bad Mergentheim</span><span>Künzelsau</span><span>Kupferzell</span><span>Crailsheim</span><span>Schwäbisch Hall</span><span>Öhringen</span><span class="hq">Lehrensteinsfeld</span><span>Mundelsheim</span><span>Brackenheim</span><span>Fellbach</span><span>Ludwigsburg</span><span>Heidelberg</span><span>Sinsheim</span><span>Hoffenheim</span><span>Mannheim</span><span>Bad Rappenau</span><span>Bad Friedrichshall</span><span>Gundelsheim</span><span>Mosbach</span><span>Tauberbischofsheim</span><span>Boxberg</span><span>Bad Mergentheim</span><span>Künzelsau</span><span>Kupferzell</span><span>Crailsheim</span><span>Schwäbisch Hall</span><span>Öhringen</span></div>
 </section>
 
 <!-- KONTAKT -->
 <section class="kt" id="kontakt">
-  <div class="wrap kt-g">
-    <div class="kt-l">
+  <div class="wrap k-grid">
+    <aside class="k-left">
       <span class="eye rv">Kontakt</span>
-      <h2 class="h2 rv"><span class="ln"><span>Zwei Standorte.</span></span><span class="ln"><span><em>Ein Anspruch.</em></span></span></h2>
-      <p class="lead rv">Von Empfingen und Lehrensteinsfeld aus sind wir in ganz Baden-Württemberg für Sie im Einsatz. Die Beratung ist kostenlos und unverbindlich.</p>
-      <div class="loc rv">
-        <div class="lc"><span class="pin"></span><h3>Empfingen</h3><span class="ic2"><svg><use href="#i-pin"/></svg><span>Zollernring 12<br>72186 Empfingen</span></span><a class="ic2" href="tel:+4974852830609"><svg><use href="#i-tel"/></svg>07485 2830 609</a><a class="ic2" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Zollernring+12,+72186+Empfingen"><svg><use href="#i-route"/></svg>Route planen</a></div>
-        <div class="lc"><span class="pin"></span><h3>Lehrensteinsfeld</h3><span class="ic2"><svg><use href="#i-pin"/></svg><span>Starenweg 3<br>74251 Lehrensteinsfeld</span></span><a class="ic2" href="tel:+4971349069440"><svg><use href="#i-tel"/></svg>07134 9069 440</a><a class="ic2" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Starenweg+3,+74251+Lehrensteinsfeld"><svg><use href="#i-route"/></svg>Route planen</a></div>
+      <h2 class="h2 rv"><span class="ln"><span>Erfüllen Sie sich Ihren Traum von einer <em>schönen Decke.</em></span></span></h2>
+      <p class="sub rv">In fünf kurzen Schritten zu Ihrer Anfrage – oder rufen Sie uns direkt an.</p>
+      <ul class="cinfo rv">
+        <li><a href="tel:+4974852830609"><span class="ic"><svg><use href="#i-tel"/></svg></span><span><small>Empfingen</small><b>+49 (0) 7485 2830 609</b><span class="ad">Zollernring 12, 72186 Empfingen</span></span></a></li>
+        <li><a href="tel:+4971349069440"><span class="ic"><svg><use href="#i-tel"/></svg></span><span><small>Lehrensteinsfeld</small><b>+49 (0) 7134 9069 440</b><span class="ad">Starenweg 3, 74251 Lehrensteinsfeld</span></span></a></li>
+        <li><a href="mailto:info@kw-homedesign.de"><span class="ic"><svg><use href="#i-mail"/></svg></span><span><small>E-Mail</small><b>info@kw-homedesign.de</b></span></a></li>
+      </ul>
+    </aside>
+    <div class="k-right rv">
+      <div class="fcard" id="fcard">
+      <form id="funnel" novalidate>
+        <div class="fbody">
+          <div class="ftrack" aria-hidden="true">
+            <div class="froof" id="froof"><svg viewBox="0 0 64 40"><path d="M2 38 32 4l30 34" fill="none" stroke="#DC0F16" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="24" y="22" width="16" height="16" rx="2" fill="#2A2420"/></svg></div>
+            <div class="frail"><i id="frail"></i></div>
+          </div>
+          <div class="fmeta"><span id="flabel" aria-live="polite">Schritt 1 von 5</span><b id="fpct">0 %</b></div>
+          <fieldset class="fs" data-key="bereich"><legend class="fq2" tabindex="-1">Was möchten Sie neu gestalten?</legend><p class="fh">Wählen Sie einen Bereich aus.</p><div class="opts" id="o-bereich"></div></fieldset>
+          <fieldset class="fs" data-key="leistung" hidden><legend class="fq2" tabindex="-1">Welche Lösung interessiert Sie?</legend><p class="fh">Sie sind sich noch unsicher? Kein Problem – wir beraten Sie.</p><div class="opts" id="o-leistung"></div></fieldset>
+          <fieldset class="fs" data-key="raum" hidden><legend class="fq2" tabindex="-1">Um welchen Raum geht es?</legend><p class="fh">Eine grobe Einordnung genügt.</p><div class="opts" id="o-raum"></div></fieldset>
+          <fieldset class="fs" data-key="ort" hidden><legend class="fq2" tabindex="-1">Wie groß ist die Fläche – und wo?</legend><p class="fh">Ein Schätzwert reicht völlig aus.</p>
+            <div class="fgrid"><div class="fld2"><input id="f-flaeche" name="flaeche" type="number" inputmode="numeric" min="1" max="100000" placeholder=" " required><label for="f-flaeche">Fläche in m² *</label><span class="unit" aria-hidden="true">m²</span></div><div class="fld2"><input id="f-plz" name="ort" type="text" autocomplete="postal-code" placeholder=" " required><label for="f-plz">PLZ und Ort *</label></div></div></fieldset>
+          <fieldset class="fs" data-key="kontakt" hidden><legend class="fq2" tabindex="-1">Fast geschafft – wie erreichen wir Sie?</legend><p class="fh">Wir melden uns schnellstmöglich bei Ihnen.</p>
+            <div class="fgrid">
+              <div class="fld2 full"><input id="f-name" name="name" placeholder=" " required autocomplete="name"><label for="f-name">Name *</label></div>
+              <div class="fld2"><input id="f-mail" name="email" type="email" placeholder=" " required autocomplete="email"><label for="f-mail">E-Mail *</label></div>
+              <div class="fld2"><input id="f-tel" name="telefon" type="tel" placeholder=" " autocomplete="tel"><label for="f-tel">Telefon</label></div>
+              <div class="fld2 full"><textarea id="f-msg" name="nachricht" placeholder=" "></textarea><label for="f-msg">Nachricht (optional)</label></div>
+              <label class="chk full"><input type="checkbox" id="f-ok" name="dsgvo" required><span>Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden (Datenschutzerklärung). *</span></label>
+              <div class="hp" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            </div></fieldset>
+          <p class="ferr" id="ferr" role="alert" hidden></p>
+          <div class="fnav"><button type="button" class="btn fback" id="fback" hidden>← Zurück</button><button type="submit" class="btn b-gold fnext" id="fnext"><span>Weiter</span><span class="ar">→</span></button></div>
+        </div>
+        <div class="fdone" id="fdone" tabindex="-1" hidden>
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+          <h3 id="fdone-t">Vielen Dank für Ihre Anfrage!</h3>
+          <p>Ihr E-Mail-Programm öffnet sich mit Ihrer vorbereiteten Anfrage – bitte dort absenden. Falls sich nichts öffnet, rufen Sie uns an: <a href="tel:+4974852830609"><b>07485 2830 609</b></a>.</p>
+          <button type="button" class="btn fback" id="frestart">Neue Anfrage</button>
+        </div>
+      </form>
       </div>
-      <a class="ic2 rv" href="mailto:info@kw-homedesign.de" style="font-size:16px"><svg><use href="#i-mail"/></svg>info@kw-homedesign.de</a>
+      <div class="sum"><div class="sum-h"><span class="dot"></span>Ihre Auswahl</div>
+        <div class="sgrid"><div class="si"><span class="sl">Bereich</span><span class="sv" id="s-bereich">—</span></div><div class="si"><span class="sl">Leistung</span><span class="sv" id="s-leistung">—</span></div><div class="si"><span class="sl">Raum</span><span class="sv" id="s-raum">—</span></div><div class="si"><span class="sl">Fläche &amp; Ort</span><span class="sv" id="s-ort">—</span></div></div>
+      </div>
     </div>
-    <form class="frm rv" id="frm" novalidate>
-      <h3>Kostenlose <b>Anfrage</b></h3>
-      <div class="chips" role="radiogroup" aria-label="Welcher Raum?">
-        <label><input type="radio" name="raum" value="Wohnzimmer" checked><span>Wohnzimmer</span></label>
-        <label><input type="radio" name="raum" value="Küche"><span>Küche</span></label>
-        <label><input type="radio" name="raum" value="Bad"><span>Bad</span></label>
-        <label><input type="radio" name="raum" value="Schlafzimmer"><span>Schlafzimmer</span></label>
-        <label><input type="radio" name="raum" value="Gewerbe"><span>Gewerbe</span></label>
-      </div>
-      <div class="two"><div class="fl"><input id="fN" name="name" placeholder=" " autocomplete="name"><label for="fN">Name</label></div><div class="fl"><input id="fK" name="kontakt" placeholder=" " autocomplete="email"><label for="fK">Telefon oder E-Mail</label></div></div>
-      <div class="fl"><textarea id="fM" name="nachricht" placeholder=" "></textarea><label for="fM">Ihre Nachricht (z. B. Fläche, Wunsch-Oberfläche)</label></div>
-      <button class="btn b-gold mag" type="submit" style="align-self:flex-start">Anfrage senden <span class="ar">→</span></button>
-      <p class="note">Beim Senden öffnet sich Ihr E-Mail-Programm mit der fertigen Anfrage an info@kw-homedesign.de.</p>
-      <p class="ok" id="ok" role="status"></p>
-    </form>
   </div>
 </section>
 </main>
@@ -597,6 +706,11 @@ if(fine&&!reduce){const c1=$('#cur'),c2=$('#cur2');let x=innerWidth/2,y=innerHei
   requestAnimationFrame(draw)}
  draw()}
 
+/* ---------- nav: underline on the section in view ---------- */
+{const links=$$('#nav a'),map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const a=map.get(e.target.id);if(a){links.forEach(l=>l.classList.remove('on'));a.classList.add('on')}}}),{rootMargin:'-45% 0px -50% 0px'});
+ map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el)})}
+
 /* ---------- reveals ---------- */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});$$('.rv').forEach(el=>io.observe(el))}
 
@@ -626,19 +740,26 @@ function frame(){
 }
 addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',frame);frame();
 
-/* ---------- oberflächen: drag carousel with 3D tilt ---------- */
-{const SURF=[['img_0664','Hochglanz','Spiegelt Licht – Räume wirken höher.'],['img_0635','Matt','Ruhig und klassisch, wie frisch gestrichen.'],['spanndecke-schwarz','Schwarz Lack','Tief und elegant, mit Spots ein Blickfang.'],['img_0642','Farbe','Akzente in Ihrer Wunschfarbe.'],['img_0668','Digitaldruck','Marmor, Motive oder Ihr eigenes Bild.'],['img_20191220_124021','Leuchtdecke','Indirektes Licht mit LED-Linien.'],['7','LED-Linie','Lichtakzente, die den Raum führen.'],['img_0640','Double Vision','Zwei Farben, eine fließende Form.']];
- const tr=$('#sfTr'),bar=$('#sfBar');
- tr.innerHTML=SURF.map((s,k)=>`<article class="card"><div class="card-in"><img src="${IMG(s[0])}" alt="Spanndecke ${s[1]}" loading="lazy" draggable="false"><span class="gl"></span><div class="card-tx"><span class="n">0${k+1} / 0${SURF.length}</span><h3>${s[1]}</h3><p>${s[2]}</p></div></div></article>`).join('');
- let x=null,down=false;const sec=$('#oberflaechen');
+/* ---------- spanndecken-arten: design3 cards; scroll moves them left → right, arrows nudge ---------- */
+{const T=[['Satin','img_0635','Seidiger, dezenter Schimmer – das Licht verteilt sich weich im Raum.',['Dezent','Seidenglanz']],
+  ['Lack','img_0664','Hochglanz mit Spiegeleffekt – lässt Räume optisch höher wirken.',['Hochglanz','Spiegeleffekt']],
+  ['Matt','img_0645','Klassisch ruhig – wie eine perfekt verputzte Decke, nur fugenlos.',['Klassisch','Fugenlos']],
+  ['Akustik','ref-20190202_150039','Spezielle Oberfläche für eine angenehmere Raumakustik.',['Raumakustik','Büro & Gastro']],
+  ['Double Vision','img_0642','Zwei Optiken in einer Fläche – Decken mit Wow-Effekt.',['Zweifarbig','Individuell']],
+  ['Perforiert','spanndecke-schwarz','Feine Perforation – eindrucksvoll in Kombination mit Licht.',['Perforation','Lichteffekte']],
+  ['Leuchtdecke','img_20191220_124021','Licht direkt aus der Decke – mit LED-Lichtbändern und Leuchtflächen.',['LED','Stimmungslicht']],
+  ['Digital bedruckt','img_0668','Ihr Motiv auf der Decke – von Marmoroptik bis Himmel.',['Motivdruck','Marmor']],
+  ['Holzdecke','img_0632','Natürliche Wärme und Charakter über Kopf.',['Natürlich','Warm']]];
+ const tr=$('#sfTr'),bar=$('#sfBar'),sec=$('#oberflaechen');
+ tr.innerHTML=T.map((t,i)=>`<article class="tc"><div class="im"><img src="${IMG(t[1])}" alt="Spanndecke ${t[0]}" loading="lazy" draggable="false"><span class="no">${String(i+1).padStart(2,'0')}</span><h3 class="ttl">${t[0]}</h3></div><p>${t[2]}</p><div class="chips">${t[3].map(c=>`<span>${c}</span>`).join('')}</div></article>`).join('');
  const max=()=>Math.max(0,tr.scrollWidth-tr.parentElement.clientWidth);
- // scroll progress through the section drives the track: starts shifted left, slides to the right
- (function lp(){const r=sec.getBoundingClientRect(),p=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1),m=max(),tx=-m*(1-p);
-  if(x===null)x=tx;const dx=tx-x;x+=dx*(reduce?1:.1);tr.style.transform=`translateX(${x.toFixed(1)}px)`;bar.style.transform=`scaleX(${.08+.92*p})`;
-  const sk=clamp(dx*.03,-6,6);$$('.card-in',tr).forEach(c=>{if(!c.matches(':hover'))c.style.transform=`rotateY(${sk}deg)`});requestAnimationFrame(lp)})();
- if(fine&&!reduce)$$('.card',tr).forEach(c=>{const i=$('.card-in',c),im=$('img',c);c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-  i.style.transform=`rotateY(${(px-.5)*14}deg) rotateX(${(.5-py)*12}deg) scale(1.02)`;im.style.transform=`translate(${(px-.5)*-14}px,${(py-.5)*-14}px)`;i.style.setProperty('--gx',px*100+'%');i.style.setProperty('--gy',py*100+'%')});
-  c.addEventListener('mouseleave',()=>{i.style.transform='';im.style.transform=''})})}
+ const step=()=>{const c=$('.tc',tr);return c?c.getBoundingClientRect().width+22:300};
+ let x=null,off=0;
+ $('#sfN').addEventListener('click',()=>{off-=step()});$('#sfP').addEventListener('click',()=>{off+=step()});
+ (function lp(){const r=sec.getBoundingClientRect(),p=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1),m=max();
+  let tx=-m*(1-p)+off;if(tx>0){off-=tx;tx=0}if(tx<-m){off+=(-m-tx);tx=-m}
+  if(x===null)x=tx;x+=(tx-x)*(reduce?1:.1);tr.style.transform=`translateX(${x.toFixed(1)}px)`;
+  const vis=m?tr.parentElement.clientWidth/tr.scrollWidth:1;bar.style.width=(vis*100)+'%';bar.style.left=(m?(-x/m)*(1-vis)*100:0)+'%';requestAnimationFrame(lp)})();}
 
 /* ---------- leistungen: spotlight follows the mouse ---------- */
 $$('.bx').forEach(b=>b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')}));
@@ -662,12 +783,43 @@ const parImgs=$$('[data-par]');
 function par(){parImgs.forEach(im=>{const r=im.parentElement.getBoundingClientRect(),k=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${k*+im.dataset.par}%)`})}
 if(!reduce){addEventListener('scroll',()=>requestAnimationFrame(par),{passive:true});par()}
 
-/* ---------- form: opens the visitor's mail program ---------- */
-$('#frm').addEventListener('submit',e=>{e.preventDefault();const f=e.target.elements,ok=$('#ok'),n=f['name'].value.trim(),k=f['kontakt'].value.trim();
- if(!n||!k){ok.textContent='Bitte Name und Telefon oder E-Mail angeben.';ok.classList.add('on');(n?f['kontakt']:f['name']).focus();return}
- const raum=e.target.querySelector('input[name=raum]:checked').value;
- location.href='mailto:info@kw-homedesign.de?subject='+encodeURIComponent('Anfrage Spanndecke – '+raum)+'&body='+encodeURIComponent(`Raum: ${raum}\nName: ${n}\nKontakt: ${k}\n\n${f['nachricht'].value.trim()}`);
- ok.textContent='Ihr E-Mail-Programm wurde geöffnet. Falls nicht, schreiben Sie direkt an info@kw-homedesign.de.';ok.classList.add('on')});
+/* ---------- kontakt: multi-step funnel (as in design3) ---------- */
+{const ICON={decke:'<path d="M3 9 12 3l9 6"/><path d="M5 9v11h14V9"/><path d="M5 12h14" stroke-dasharray="2 2"/>',boden:'<path d="M3 20h18"/><path d="M4 16h4v4M10 16h4v4M16 16h4v4"/><path d="M6 12l6-8 6 8"/>',wand:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 4v5M15 9v5M9 14v6"/>',mehr:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',spann:'<path d="M3 7h18"/><path d="M5 7c2 3 12 3 14 0"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/>',holz:'<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M8 5v5M15 10v4.5M10 14.5V19"/>',licht:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>',laminat:'<path d="M3 18 12 4l9 14z"/><path d="M7.5 11h9M5.5 14.5h13"/>',vinyl:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 6v12M13 6v12"/><path d="M17 10c1 1 1 3 0 4"/>',tapete:'<path d="M5 3h10a3 3 0 0 1 0 6H5z"/><path d="M5 9v12M15 9v12M5 15h10"/>',klinker:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.3h18M3 14.6h18M10 4v5.3M16 9.3v5.3M8 14.6V20"/>',frage:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17.5h.01"/>',wohn:'<path d="M4 18v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"/><path d="M2 18h20M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/>',kueche:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 10h16M8 6.5h.01M12 6.5h.01M9 14h6"/>',bad:'<path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/>',schlaf:'<path d="M3 19v-8h18v8M3 15h18"/><path d="M6 11V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>',buero:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',gastro:'<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 2-2 6 0 8v10"/>'};
+ const BEREICH=[['decke','Decke','Spanndecken, Holzdecken, Licht'],['boden','Boden','Laminat, Vinylboden'],['wand','Wand','Tapeten, Wandklinker'],['mehr','Mehrere Bereiche','Decke, Boden und/oder Wand']];
+ const LEIST={decke:[['spann','Spanndecke'],['holz','Holzdecke'],['licht','Leuchtdecke / Licht'],['frage','Noch unsicher – Beratung']],boden:[['laminat','Laminat'],['vinyl','Vinylboden'],['frage','Noch unsicher – Beratung']],wand:[['tapete','Tapetengestaltung'],['klinker','Wandklinker'],['frage','Noch unsicher – Beratung']],mehr:[['spann','Spanndecke'],['holz','Holzdecke'],['laminat','Laminat'],['vinyl','Vinylboden'],['tapete','Tapete'],['klinker','Wandklinker']]};
+ const RAUM=[['wohn','Wohnzimmer'],['kueche','Küche'],['bad','Bad'],['schlaf','Schlafzimmer'],['buero','Büro / Gewerbe'],['gastro','Gastronomie']];
+ const CK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>';
+ const opt=(k,o,i)=>`<div class="opt"><input type="radio" name="${k}" id="f-${k}-${i}" value="${o[0]}" data-text="${o[1]}"><label for="f-${k}-${i}"><span class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[o[0]]||ICON.frage}</svg></span><span class="ot">${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</span><span class="ock">${CK}</span></label></div>`;
+ $('#o-bereich').innerHTML=BEREICH.map((o,i)=>opt('bereich',o,i)).join('');
+ $('#o-raum').innerHTML=RAUM.map((o,i)=>opt('raum',o,i)).join('')+opt('raum',['mehr','Mehrere Räume'],6);
+ const fillLeist=b=>{$('#o-leistung').innerHTML=(LEIST[b]||LEIST.mehr).map((o,i)=>opt('leistung',o,i)).join('')};fillLeist('decke');
+ const f=$('#funnel'),fs=$$('.fs',f),N=fs.length,err=$('#ferr'),back=$('#fback'),next=$('#fnext');let cur=0;
+ const sum={bereich:$('#s-bereich'),leistung:$('#s-leistung'),raum:$('#s-raum'),ort:$('#s-ort')};
+ const setSum=(k,v)=>{const el=sum[k];if(!el)return;el.textContent=v||'—';el.classList.remove('set');if(v){void el.offsetWidth;el.classList.add('set')}};
+ const checked=st=>st.querySelector('input[type=radio]:checked');
+ function show(focus){fs.forEach((x,i)=>x.hidden=i!==cur);const p=cur/N;$('#frail').style.width=(p*100)+'%';$('#fpct').textContent=Math.round(p*100)+' %';
+  const tw=$('.ftrack').clientWidth-44;$('#froof').style.left=Math.max(0,p*tw)+'px';$('#flabel').textContent='Schritt '+(cur+1)+' von '+N;back.hidden=cur===0;
+  $('span',next).textContent=cur===N-1?'Anfrage senden':'Weiter';err.hidden=true;
+  if(focus){const q=$('.fq2',fs[cur]);q&&q.focus({preventScroll:true});const c=$('#fcard'),top=c.getBoundingClientRect().top;if(top<0||top>innerHeight*.6)c.scrollIntoView({behavior:'smooth',block:'start'})}}
+ const fail=(m,el)=>{err.textContent=m;err.hidden=false;if(el){el.setAttribute('aria-invalid','true');el.focus()}};
+ function valid(){const st=fs[cur],k=st.dataset.key;
+  if(['bereich','leistung','raum'].includes(k)&&!checked(st)){fail('Bitte wählen Sie eine Antwort aus.');return false}
+  if(k==='ort'){const fl=$('#f-flaeche'),v=parseFloat(String(fl.value).replace(',','.'));if(!(v>0)){fail('Bitte geben Sie die ungefähre Fläche in m² an.',fl);return false}const o=$('#f-plz');if(o.value.trim().length<3){fail('Bitte geben Sie PLZ und Ort an.',o);return false}}
+  if(k==='kontakt'){const n=$('#f-name'),m=$('#f-mail'),ok=$('#f-ok');if(n.value.trim().length<2){fail('Bitte geben Sie Ihren Namen an.',n);return false}
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim())){fail('Bitte geben Sie eine gültige E-Mail-Adresse an.',m);return false}if(!ok.checked){fail('Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.',ok);return false}}
+  return true}
+ f.addEventListener('change',e=>{const t=e.target;if(t.type!=='radio')return;setSum(t.name,t.dataset.text);err.hidden=true;if(t.name==='bereich'){fillLeist(t.value);setSum('leistung','')}
+  const st=fs[cur];if(st.contains(t)&&cur<N-1)setTimeout(()=>{if(fs[cur]===st&&checked(st)){cur++;show(true)}},380)});
+ f.addEventListener('input',e=>{const t=e.target;t.removeAttribute('aria-invalid');if(t.id==='f-flaeche'||t.id==='f-plz'){const a=$('#f-flaeche').value.trim(),b=$('#f-plz').value.trim();setSum('ort',[a?a+' m²':'',b].filter(Boolean).join(' · '))}});
+ back.addEventListener('click',()=>{if(cur>0){cur--;show(true)}});
+ f.addEventListener('submit',e=>{e.preventDefault();if(!valid())return;if(cur<N-1){cur++;show(true)}else send()});
+ function send(){const v=f.elements;if(v.website.value.trim())return;const d={};fs.forEach(x=>{const r=checked(x);if(r)d[x.dataset.key]=r.dataset.text});
+  const body=['Name: '+v.name.value.trim(),'E-Mail: '+v.email.value.trim(),'Telefon: '+(v.telefon.value.trim()||'nicht angegeben'),'','Bereich: '+(d.bereich||'-'),'Leistung: '+(d.leistung||'-'),'Raum: '+(d.raum||'-'),'Fläche: '+v.flaeche.value.trim()+' m²','Ort: '+v.ort.value.trim(),'','Nachricht:',v.nachricht.value.trim()||'-'].join('\n');
+  const first=v.name.value.trim().split(' ')[0];if(first)$('#fdone-t').textContent='Vielen Dank, '+first+'!';
+  $('#frail').style.width='100%';$('#fpct').textContent='100 %';$('.fbody',f).hidden=true;const dn=$('#fdone');dn.hidden=false;dn.focus({preventScroll:true});
+  location.href='mailto:info@kw-homedesign.de?subject='+encodeURIComponent('Anfrage über die Website – '+(d.leistung||d.bereich||'KW Home Design'))+'&body='+encodeURIComponent(body)}
+ $('#frestart').addEventListener('click',()=>{f.reset();Object.keys(sum).forEach(k=>setSum(k,''));fillLeist('decke');cur=0;$('.fbody',f).hidden=false;$('#fdone').hidden=true;show(false)});
+ show(false);addEventListener('resize',()=>show(false))}
 }
 </script>
 </body>
