@@ -101,13 +101,14 @@ section{position:relative}
 /* HERO – photo background (library image), centered title, feature bar, star dots kept */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;padding:150px 0 170px;isolation:isolate;color:#fff}
 .hero .bg{position:absolute;inset:0;z-index:-3;overflow:hidden}
-.hero .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 22s ease-in-out infinite alternate}
-@keyframes kb{to{transform:scale(1.18) translate(-1.5%,-1%)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(24,21,19,.72) 0%,rgba(24,21,19,.38) 38%,rgba(24,21,19,.45) 62%,rgba(24,21,19,.9) 100%),radial-gradient(60% 50% at 50% 45%,transparent 30%,rgba(24,21,19,.35))}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.02);animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(24,21,19,.7) 0%,rgba(24,21,19,.45) 35%,rgba(24,21,19,.55) 65%,rgba(24,21,19,.9) 100%),radial-gradient(60% 50% at 50% 45%,transparent 30%,rgba(24,21,19,.35))}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.75;pointer-events:none}
 .hero-c{display:flex;flex-direction:column;align-items:center;gap:26px;max-width:980px}
 .hero .eye{color:#fff}.hero .eye::before{background:linear-gradient(90deg,transparent,var(--red))}
-.hero h1{font-weight:700;white-space:nowrap;font-size:clamp(40px,7.6vw,118px);line-height:1;letter-spacing:-.035em;text-shadow:0 10px 40px rgba(0,0,0,.35)}
+.hero h1{font-weight:200;font-size:clamp(44px,7.4vw,120px);line-height:.98;letter-spacing:-.045em;text-shadow:0 10px 40px rgba(0,0,0,.35)}
+.hero h1 em{font-style:normal;font-weight:700;color:var(--red);text-shadow:none;background:linear-gradient(100deg,#fff 0%,#FF5A5F 35%,var(--red) 70%,#A30A10);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{font-size:clamp(17px,1.7vw,23px);line-height:1.5;color:#EEE8E2;max-width:720px;font-weight:400}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .hero .b-ghost{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
@@ -329,17 +330,47 @@ section{position:relative}
 @media(max-width:700px){.sgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.opts{grid-template-columns:1fr}.opt label{min-height:64px}.fgrid{grid-template-columns:1fr}.fnav .fnext{min-width:0;flex:1}}
 
-/* EINSATZGEBIET – cities band (from the original site's list) */
-.eg{padding:clamp(80px,11vh,120px) 0;background:var(--bg2);overflow:hidden}
-.eg-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
-.eg-hd>div{display:flex;flex-direction:column;gap:18px}
-.cities{display:flex;gap:12px;width:max-content;animation:mq 70s linear infinite}
-.cities.rev{animation-direction:reverse;margin-top:12px}
-.eg:hover .cities{animation-play-state:paused}
-.cities span{flex:none;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);font-size:16px;color:#E8E3DD;white-space:nowrap}
-.cities span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
-.cities span.hq{background:var(--red);color:#fff;box-shadow:none;font-weight:600}
-.cities span.hq::before{background:#fff}
+/* EINSATZGEBIET – interactive map of service area */
+.eg{padding:clamp(100px,14vh,160px) 0;background:var(--bg2);overflow:hidden}
+.eg-g{display:grid;grid-template-columns:1fr minmax(0,.85fr);gap:clamp(40px,6vw,100px);align-items:center}
+.eg-l{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.eg-n{display:flex;gap:clamp(20px,3vw,44px);padding:6px 0}
+.eg-n b{display:block;font-size:clamp(34px,3.4vw,52px);font-weight:200;letter-spacing:-.04em;line-height:1;color:#fff}
+.eg-n span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.eg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.eg-tabs button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:15px;color:var(--mute);transition:background .4s,box-shadow .4s,color .4s}
+.eg-tabs button i{grid-row:span 2;width:12px;height:12px;border-radius:50%;background:var(--mute);transition:background .4s,box-shadow .4s}
+.eg-tabs small{font-weight:400;font-size:12.5px;color:var(--mute)}
+.eg-tabs button.on{background:rgba(220,15,22,.12);box-shadow:inset 0 0 0 1.5px var(--red);color:#fff}
+.eg-tabs button.on i{background:var(--red);box-shadow:0 0 0 5px rgba(220,15,22,.25)}
+.eg-tabs button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.eg-list{width:100%}
+.eg-p{display:flex;flex-wrap:wrap;gap:8px;animation:fin .5s var(--ease)}
+.eg-p[hidden]{display:none}
+.eg-c{all:unset;cursor:pointer;padding:9px 15px;border-radius:999px;font-size:14px;color:#E8E3DD;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);transition:background .3s,color .3s,transform .3s}
+.eg-c:hover,.eg-c.on,.eg-c:focus-visible{background:var(--red);color:#fff;transform:translateY(-2px);box-shadow:none}
+.eg-map{position:relative;aspect-ratio:600/1000;max-height:82vh;margin-left:auto;width:100%;max-width:560px;border-radius:32px;background:radial-gradient(80% 60% at 50% 40%,#3A3430,#221F1C);box-shadow:inset 0 0 0 1px var(--line),0 60px 120px -60px rgba(0,0,0,.8);overflow:hidden}
+.eg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 40%,transparent 80%);mask-image:radial-gradient(circle at 50% 45%,#000 40%,transparent 80%)}
+.eg-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.eg-svg text{font:500 15px Montserrat,sans-serif;fill:rgba(255,255,255,.0);transition:fill .35s;pointer-events:none}
+.ct line{stroke:rgba(255,255,255,.08);stroke-width:1.2;stroke-dasharray:4 5;transition:stroke .4s}
+.ct circle{fill:rgba(255,255,255,.35);transition:fill .35s,r .35s;cursor:pointer}
+.eg-map[data-r="a"] .ct.a line,.eg-map[data-r="b"] .ct.b line{stroke:rgba(220,15,22,.35)}
+.eg-map[data-r="a"] .ct.a circle,.eg-map[data-r="b"] .ct.b circle{fill:#FF5A5F}
+.ct.on line{stroke:#FF5A5F!important;stroke-width:2;stroke-dasharray:none}
+.ct.on circle{fill:#fff!important;r:8}
+.ct.big text{fill:rgba(255,255,255,.42)}
+.ct.on text{fill:#fff}
+.hq .c{fill:var(--red);stroke:#fff;stroke-width:3}
+.hq text{fill:#fff!important;font-weight:700;font-size:17px}
+.hq .pl{fill:none;stroke:var(--red);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pl 2.6s ease-out infinite}
+.hq .pl.d2{animation-delay:1.3s}
+@keyframes pl{0%{transform:scale(1);opacity:.9}100%{transform:scale(4.5);opacity:0}}
+.eg-svg .ch{fill:rgba(255,255,255,.45)!important;font-size:14px;letter-spacing:.1em}
+.eg-tip{position:absolute;left:20px;right:20px;bottom:20px;padding:14px 18px;border-radius:16px;background:rgba(24,21,19,.7);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--mute)}
+.eg-tip a{color:#FF5A5F;font-weight:600}
+@media(max-width:900px){.eg-g{grid-template-columns:1fr}.eg-map{margin:0 auto;max-height:none}}
+@media(max-width:520px){.eg-tabs{grid-template-columns:1fr}}
 
 /* LIGHT sections (brand off-white, not pure white) */
 .lite{background:var(--sand);color:var(--ink)}
@@ -421,7 +452,12 @@ section{position:relative}
 .ft{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--mute);font-size:14px}
 .ft-g{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px}
 .ft h4{color:var(--tx);font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:14px;font-weight:600}
-.ft .ic2{margin-bottom:10px}
+.ic2{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mute);line-height:1.55}
+.ic2 svg{flex:none;width:34px;height:34px;padding:8px;border-radius:10px;background:rgba(220,15,22,.14);stroke:#FF5A5F;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:background .3s,stroke .3s}
+a.ic2{color:var(--tx);font-weight:600;align-items:center}
+a.ic2:hover svg{background:var(--red);stroke:#fff}
+span.ic2>span{padding-top:6px}
+.ft .ic2{margin-bottom:12px}
 .ft .bot{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
 .ft .bot nav{display:flex;gap:20px}
 .ft .bot a:hover{color:var(--gold2)}
@@ -460,12 +496,12 @@ section{position:relative}
 <main id="top">
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="bg" aria-hidden="true"><img src="../design2/img/k-interior-3012218_1920.webp" alt="" fetchpriority="high"></div>
+  <div class="bg" aria-hidden="true"><img src="hero.webp" alt="" fetchpriority="high"></div>
   <canvas id="stars" aria-hidden="true"></canvas>
   <div class="wrap hero-c">
-    <span class="eye">Spanndecken · Raumausstattung</span>
-    <h1>KW Home Design</h1>
-    <p class="sub">Ihr starker Partner für Spanndecken und Raumausstattung.</p>
+    <span class="eye">KW Home Design · Spanndecken</span>
+    <h1>Die Decke, die<br>den Raum <em>verändert.</em></h1>
+    <p class="sub">Ihr starker Partner für Spanndecken und Raumausstattung – montiert unter Ihrer alten Decke. Ohne Abriss, ohne Staub, meist an einem Tag.</p>
     <div class="hero-ctas"><a class="btn b-gold mag" href="#kontakt">Kontakt aufnehmen <span class="ar">→</span></a><a class="btn b-ghost mag" href="#referenzen">Unsere Referenzen <span class="ar">→</span></a></div>
   </div>
   <div class="hero-bar"><div class="wrap">
@@ -586,9 +622,17 @@ section{position:relative}
 
 <!-- EINSATZGEBIET -->
 <section class="eg" id="einsatzgebiet">
-  <div class="wrap eg-hd"><div><span class="eye rv">Einsatzgebiet</span><h2 class="h2 rv"><span class="ln"><span>Von Mannheim</span></span><span class="ln"><span>bis zum <em>Bodensee.</em></span></span></h2></div><p class="lead rv">Von unseren Standorten in Empfingen und Lehrensteinsfeld aus sind wir für unsere Kunden in der ganzen Umgebung im Einsatz – bis in die Schweiz.</p></div>
-  <div class="cities" aria-label="Einsatzorte"><span class="hq">Empfingen</span><span>Böblingen</span><span>Sindelfingen</span><span>Stuttgart</span><span>Rottenburg am Neckar</span><span>Herrenberg</span><span>Tübingen</span><span>Reutlingen</span><span>Metzingen</span><span>Horb am Neckar</span><span>Rottweil</span><span>Sulz am Neckar</span><span>Oberndorf am Neckar</span><span>Trossingen</span><span>Villingen-Schwenningen</span><span>Konstanz</span><span>Heilbronn</span><span>Neckarsulm</span><span>Lauffen</span><span>Ilsfeld</span><span>Abstatt</span><span class="hq">Empfingen</span><span>Böblingen</span><span>Sindelfingen</span><span>Stuttgart</span><span>Rottenburg am Neckar</span><span>Herrenberg</span><span>Tübingen</span><span>Reutlingen</span><span>Metzingen</span><span>Horb am Neckar</span><span>Rottweil</span><span>Sulz am Neckar</span><span>Oberndorf am Neckar</span><span>Trossingen</span><span>Villingen-Schwenningen</span><span>Konstanz</span><span>Heilbronn</span><span>Neckarsulm</span><span>Lauffen</span><span>Ilsfeld</span><span>Abstatt</span></div>
-  <div class="cities rev" aria-hidden="true"><span class="hq">Lehrensteinsfeld</span><span>Mundelsheim</span><span>Brackenheim</span><span>Fellbach</span><span>Ludwigsburg</span><span>Heidelberg</span><span>Sinsheim</span><span>Hoffenheim</span><span>Mannheim</span><span>Bad Rappenau</span><span>Bad Friedrichshall</span><span>Gundelsheim</span><span>Mosbach</span><span>Tauberbischofsheim</span><span>Boxberg</span><span>Bad Mergentheim</span><span>Künzelsau</span><span>Kupferzell</span><span>Crailsheim</span><span>Schwäbisch Hall</span><span>Öhringen</span><span class="hq">Lehrensteinsfeld</span><span>Mundelsheim</span><span>Brackenheim</span><span>Fellbach</span><span>Ludwigsburg</span><span>Heidelberg</span><span>Sinsheim</span><span>Hoffenheim</span><span>Mannheim</span><span>Bad Rappenau</span><span>Bad Friedrichshall</span><span>Gundelsheim</span><span>Mosbach</span><span>Tauberbischofsheim</span><span>Boxberg</span><span>Bad Mergentheim</span><span>Künzelsau</span><span>Kupferzell</span><span>Crailsheim</span><span>Schwäbisch Hall</span><span>Öhringen</span></div>
+  <div class="wrap eg-g">
+    <div class="eg-l">
+      <span class="eye rv">Einsatzgebiet</span>
+      <h2 class="h2 rv"><span class="ln"><span>Zwei Standorte.</span></span><span class="ln"><span><em>Ganz Baden-Württemberg.</em></span></span></h2>
+      <p class="lead rv">Von Mannheim bis zum Bodensee – und bis in die Schweiz. Wählen Sie Ihre Region oder fahren Sie über einen Ort.</p>
+      <div class="eg-n rv"><div><b>40+</b><span>Orte</span></div><div><b>2</b><span>Standorte</span></div><div><b>CH</b><span>auch Schweiz</span></div></div>
+      <div class="eg-tabs rv" role="tablist"><button class="on" data-r="a" role="tab" aria-selected="true"><i></i>Region Empfingen<small>Zollernring 12</small></button><button data-r="b" role="tab" aria-selected="false"><i></i>Region Lehrensteinsfeld<small>Starenweg 3</small></button></div>
+      <div class="eg-list rv"><div class="eg-p" data-r="a"><button type="button" class="eg-c" data-c="Böblingen">Böblingen</button><button type="button" class="eg-c" data-c="Sindelfingen">Sindelfingen</button><button type="button" class="eg-c" data-c="Stuttgart">Stuttgart</button><button type="button" class="eg-c" data-c="Rottenburg">Rottenburg</button><button type="button" class="eg-c" data-c="Herrenberg">Herrenberg</button><button type="button" class="eg-c" data-c="Tübingen">Tübingen</button><button type="button" class="eg-c" data-c="Reutlingen">Reutlingen</button><button type="button" class="eg-c" data-c="Metzingen">Metzingen</button><button type="button" class="eg-c" data-c="Horb">Horb</button><button type="button" class="eg-c" data-c="Rottweil">Rottweil</button><button type="button" class="eg-c" data-c="Sulz">Sulz</button><button type="button" class="eg-c" data-c="Oberndorf">Oberndorf</button><button type="button" class="eg-c" data-c="Trossingen">Trossingen</button><button type="button" class="eg-c" data-c="Villingen-Schwenningen">Villingen-Schwenningen</button><button type="button" class="eg-c" data-c="Konstanz">Konstanz</button></div><div class="eg-p" data-r="b" hidden><button type="button" class="eg-c" data-c="Heilbronn">Heilbronn</button><button type="button" class="eg-c" data-c="Neckarsulm">Neckarsulm</button><button type="button" class="eg-c" data-c="Lauffen">Lauffen</button><button type="button" class="eg-c" data-c="Ilsfeld">Ilsfeld</button><button type="button" class="eg-c" data-c="Abstatt">Abstatt</button><button type="button" class="eg-c" data-c="Mundelsheim">Mundelsheim</button><button type="button" class="eg-c" data-c="Brackenheim">Brackenheim</button><button type="button" class="eg-c" data-c="Fellbach">Fellbach</button><button type="button" class="eg-c" data-c="Ludwigsburg">Ludwigsburg</button><button type="button" class="eg-c" data-c="Heidelberg">Heidelberg</button><button type="button" class="eg-c" data-c="Sinsheim">Sinsheim</button><button type="button" class="eg-c" data-c="Hoffenheim">Hoffenheim</button><button type="button" class="eg-c" data-c="Mannheim">Mannheim</button><button type="button" class="eg-c" data-c="Bad Rappenau">Bad Rappenau</button><button type="button" class="eg-c" data-c="Bad Friedrichshall">Bad Friedrichshall</button><button type="button" class="eg-c" data-c="Gundelsheim">Gundelsheim</button><button type="button" class="eg-c" data-c="Mosbach">Mosbach</button><button type="button" class="eg-c" data-c="Tauberbischofsheim">Tauberbischofsheim</button><button type="button" class="eg-c" data-c="Boxberg">Boxberg</button><button type="button" class="eg-c" data-c="Bad Mergentheim">Bad Mergentheim</button><button type="button" class="eg-c" data-c="Künzelsau">Künzelsau</button><button type="button" class="eg-c" data-c="Kupferzell">Kupferzell</button><button type="button" class="eg-c" data-c="Crailsheim">Crailsheim</button><button type="button" class="eg-c" data-c="Schwäbisch Hall">Schwäbisch Hall</button><button type="button" class="eg-c" data-c="Öhringen">Öhringen</button></div></div>
+    </div>
+    <div class="eg-map rv" data-r="a"><div class="eg-grid"></div><svg class="eg-svg" viewBox="0 0 600 1000" role="img" aria-label="Karte der Einsatzorte"><g class="ct a" data-c="Böblingen"><line x1="152.2" y1="608.7" x2="234.3" y2="487.5"/><circle r="6" cx="234.3" cy="487.5"/><text x="244.3" y="491.5">Böblingen</text></g><g class="ct a" data-c="Sindelfingen"><line x1="152.2" y1="608.7" x2="231.6" y2="474.9"/><circle r="6" cx="231.6" cy="474.9"/><text x="241.6" y="478.9">Sindelfingen</text></g><g class="ct a big" data-c="Stuttgart"><line x1="152.2" y1="608.7" x2="280.8" y2="445.6"/><circle r="6" cx="280.8" cy="445.6"/><text x="290.8" y="449.6">Stuttgart</text></g><g class="ct a" data-c="Rottenburg"><line x1="152.2" y1="608.7" x2="212.4" y2="571.1"/><circle r="6" cx="212.4" cy="571.1"/><text x="222.4" y="575.1">Rottenburg</text></g><g class="ct a" data-c="Herrenberg"><line x1="152.2" y1="608.7" x2="196.0" y2="520.9"/><circle r="6" cx="196.0" cy="520.9"/><text x="206.0" y="524.9">Herrenberg</text></g><g class="ct a big" data-c="Tübingen"><line x1="152.2" y1="608.7" x2="248.0" y2="554.4"/><circle r="6" cx="248.0" cy="554.4"/><text x="258.0" y="558.4">Tübingen</text></g><g class="ct a" data-c="Reutlingen"><line x1="152.2" y1="608.7" x2="289.1" y2="566.9"/><circle r="6" cx="289.1" cy="566.9"/><text x="299.1" y="570.9">Reutlingen</text></g><g class="ct a" data-c="Metzingen"><line x1="152.2" y1="608.7" x2="308.2" y2="546.0"/><circle r="6" cx="308.2" cy="546.0"/><text x="318.2" y="550.0">Metzingen</text></g><g class="ct a" data-c="Horb"><line x1="152.2" y1="608.7" x2="146.7" y2="587.8"/><circle r="6" cx="146.7" cy="587.8"/><text x="156.7" y="591.8">Horb</text></g><g class="ct a big" data-c="Rottweil"><line x1="152.2" y1="608.7" x2="130.3" y2="700.7"/><circle r="6" cx="130.3" cy="700.7"/><text x="140.3" y="704.7">Rottweil</text></g><g class="ct a" data-c="Sulz"><line x1="152.2" y1="608.7" x2="130.3" y2="621.3"/><circle r="6" cx="130.3" cy="621.3"/><text x="140.3" y="625.3">Sulz</text></g><g class="ct a" data-c="Oberndorf"><line x1="152.2" y1="608.7" x2="113.9" y2="650.5"/><circle r="6" cx="113.9" cy="650.5"/><text x="123.9" y="654.5">Oberndorf</text></g><g class="ct a" data-c="Trossingen"><line x1="152.2" y1="608.7" x2="130.3" y2="738.4"/><circle r="6" cx="130.3" cy="738.4"/><text x="140.3" y="742.4">Trossingen</text></g><g class="ct a big" data-c="Villingen-Schwenningen"><line x1="152.2" y1="608.7" x2="83.8" y2="746.7"/><circle r="6" cx="83.8" cy="746.7"/><text x="93.8" y="750.7">Villingen-Schwenningen</text></g><g class="ct a big" data-c="Konstanz"><line x1="152.2" y1="608.7" x2="280.8" y2="914.0"/><circle r="6" cx="280.8" cy="914.0"/><text x="290.8" y="918.0">Konstanz</text></g><g class="ct b" data-c="Heilbronn"><line x1="321.9" y1="299.3" x2="291.8" y2="295.1"/><circle r="6" cx="291.8" cy="295.1"/><text x="301.8" y="299.1">Heilbronn</text></g><g class="ct b" data-c="Neckarsulm"><line x1="321.9" y1="299.3" x2="291.8" y2="274.2"/><circle r="6" cx="291.8" cy="274.2"/><text x="301.8" y="278.2">Neckarsulm</text></g><g class="ct b" data-c="Lauffen"><line x1="321.9" y1="299.3" x2="272.6" y2="324.4"/><circle r="6" cx="272.6" cy="324.4"/><text x="282.6" y="328.4">Lauffen</text></g><g class="ct b" data-c="Ilsfeld"><line x1="321.9" y1="299.3" x2="300.0" y2="328.5"/><circle r="6" cx="300.0" cy="328.5"/><text x="310.0" y="332.5">Ilsfeld</text></g><g class="ct b" data-c="Abstatt"><line x1="321.9" y1="299.3" x2="310.9" y2="324.4"/><circle r="6" cx="310.9" cy="324.4"/><text x="320.9" y="328.4">Abstatt</text></g><g class="ct b" data-c="Mundelsheim"><line x1="321.9" y1="299.3" x2="289.1" y2="357.8"/><circle r="6" cx="289.1" cy="357.8"/><text x="299.1" y="361.8">Mundelsheim</text></g><g class="ct b" data-c="Brackenheim"><line x1="321.9" y1="299.3" x2="250.7" y2="320.2"/><circle r="6" cx="250.7" cy="320.2"/><text x="260.7" y="324.2">Brackenheim</text></g><g class="ct b" data-c="Fellbach"><line x1="321.9" y1="299.3" x2="308.2" y2="433.1"/><circle r="6" cx="308.2" cy="433.1"/><text x="318.2" y="437.1">Fellbach</text></g><g class="ct b" data-c="Ludwigsburg"><line x1="321.9" y1="299.3" x2="283.6" y2="395.5"/><circle r="6" cx="283.6" cy="395.5"/><text x="293.6" y="399.5">Ludwigsburg</text></g><g class="ct b big" data-c="Heidelberg"><line x1="321.9" y1="299.3" x2="141.3" y2="186.4"/><circle r="6" cx="141.3" cy="186.4"/><text x="151.3" y="190.4">Heidelberg</text></g><g class="ct b" data-c="Sinsheim"><line x1="321.9" y1="299.3" x2="198.7" y2="249.1"/><circle r="6" cx="198.7" cy="249.1"/><text x="208.7" y="253.1">Sinsheim</text></g><g class="ct b" data-c="Hoffenheim"><line x1="321.9" y1="299.3" x2="193.3" y2="240.7"/><circle r="6" cx="193.3" cy="240.7"/><text x="203.3" y="244.7">Hoffenheim</text></g><g class="ct b big" data-c="Mannheim"><line x1="321.9" y1="299.3" x2="86.5" y2="148.7"/><circle r="6" cx="86.5" cy="148.7"/><text x="96.5" y="152.7">Mannheim</text></g><g class="ct b" data-c="Bad Rappenau"><line x1="321.9" y1="299.3" x2="258.9" y2="253.3"/><circle r="6" cx="258.9" cy="253.3"/><text x="268.9" y="257.3">Bad Rappenau</text></g><g class="ct b" data-c="Bad Friedrichshall"><line x1="321.9" y1="299.3" x2="289.1" y2="257.5"/><circle r="6" cx="289.1" cy="257.5"/><text x="299.1" y="261.5">Bad Friedrichshall</text></g><g class="ct b" data-c="Gundelsheim"><line x1="321.9" y1="299.3" x2="275.4" y2="236.5"/><circle r="6" cx="275.4" cy="236.5"/><text x="285.4" y="240.5">Gundelsheim</text></g><g class="ct b big" data-c="Mosbach"><line x1="321.9" y1="299.3" x2="272.6" y2="207.3"/><circle r="6" cx="272.6" cy="207.3"/><text x="282.6" y="211.3">Mosbach</text></g><g class="ct b" data-c="Tauberbischofsheim"><line x1="321.9" y1="299.3" x2="412.2" y2="94.4"/><circle r="6" cx="412.2" cy="94.4"/><text x="422.2" y="98.4">Tauberbischofsheim</text></g><g class="ct b" data-c="Boxberg"><line x1="321.9" y1="299.3" x2="406.7" y2="152.9"/><circle r="6" cx="406.7" cy="152.9"/><text x="416.7" y="156.9">Boxberg</text></g><g class="ct b big" data-c="Bad Mergentheim"><line x1="321.9" y1="299.3" x2="442.3" y2="148.7"/><circle r="6" cx="442.3" cy="148.7"/><text x="452.3" y="152.7">Bad Mergentheim</text></g><g class="ct b" data-c="Künzelsau"><line x1="321.9" y1="299.3" x2="420.4" y2="236.5"/><circle r="6" cx="420.4" cy="236.5"/><text x="430.4" y="240.5">Künzelsau</text></g><g class="ct b" data-c="Kupferzell"><line x1="321.9" y1="299.3" x2="420.4" y2="257.5"/><circle r="6" cx="420.4" cy="257.5"/><text x="430.4" y="261.5">Kupferzell</text></g><g class="ct b big" data-c="Crailsheim"><line x1="321.9" y1="299.3" x2="524.4" y2="295.1"/><circle r="6" cx="524.4" cy="295.1"/><text x="534.4" y="299.1">Crailsheim</text></g><g class="ct b" data-c="Schwäbisch Hall"><line x1="321.9" y1="299.3" x2="434.1" y2="307.6"/><circle r="6" cx="434.1" cy="307.6"/><text x="444.1" y="311.6">Schwäbisch Hall</text></g><g class="ct b" data-c="Öhringen"><line x1="321.9" y1="299.3" x2="368.4" y2="270.0"/><circle r="6" cx="368.4" cy="270.0"/><text x="378.4" y="274.0">Öhringen</text></g><g class="hq a"><circle class="pl" cx="152.2" cy="608.7" r="14"/><circle class="pl d2" cx="152.2" cy="608.7" r="14"/><circle class="c" cx="152.2" cy="608.7" r="11"/><text x="172.2" y="614.7">Empfingen</text></g><g class="hq b"><circle class="pl" cx="321.9" cy="299.3" r="14"/><circle class="pl d2" cx="321.9" cy="299.3" r="14"/><circle class="c" cx="321.9" cy="299.3" r="11"/><text x="341.9" y="305.3">Lehrensteinsfeld</text></g><text class="ch" x="280.3" y="976.7">↓ Schweiz</text></svg><div class="eg-tip" id="egTip">Ihr Ort fehlt? <a href="#kontakt">Fragen Sie einfach an →</a></div></div>
+  </div>
 </section>
 
 <!-- KONTAKT -->
@@ -710,6 +754,14 @@ if(fine&&!reduce){const c1=$('#cur'),c2=$('#cur2');let x=innerWidth/2,y=innerHei
 {const links=$$('#nav a'),map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const a=map.get(e.target.id);if(a){links.forEach(l=>l.classList.remove('on'));a.classList.add('on')}}}),{rootMargin:'-45% 0px -50% 0px'});
  map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el)})}
+
+/* ---------- einsatzgebiet: region tabs + city highlight ---------- */
+{const map=$('.eg-map'),tabs=$$('.eg-tabs button'),panes=$$('.eg-p'),cts=$$('.ct');
+ const hi=n=>{cts.forEach(c=>c.classList.toggle('on',c.dataset.c===n));$$('.eg-c').forEach(c=>c.classList.toggle('on',c.dataset.c===n))};
+ tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t)});panes.forEach(p=>p.hidden=p.dataset.r!==t.dataset.r);map.dataset.r=t.dataset.r;hi(null)}));
+ $$('.eg-c').forEach(c=>{c.addEventListener('mouseenter',()=>hi(c.dataset.c));c.addEventListener('focus',()=>hi(c.dataset.c));c.addEventListener('click',()=>hi(c.dataset.c))});
+ cts.forEach(c=>c.addEventListener('mouseenter',()=>{const r=c.classList.contains('a')?'a':'b';if(map.dataset.r!==r)tabs.find(t=>t.dataset.r===r).click();hi(c.dataset.c)}));
+ $('.eg-list').addEventListener('mouseleave',()=>hi(null));map.addEventListener('mouseleave',()=>hi(null))}
 
 /* ---------- reveals ---------- */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});$$('.rv').forEach(el=>io.observe(el))}
