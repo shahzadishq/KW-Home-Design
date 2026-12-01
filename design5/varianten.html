@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KW Home Design – Design 5: Hero, Leistungen &amp; Ablauf – je 3 Varianten</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAF7;--paper:#FFFFFF;--mist:#EEF0F2;--ink:#151515;--mute:#6B6B6B;--line:rgba(21,21,21,.1);--red:#DC0F16;--red2:#FF4A50;--ease:cubic-bezier(.65,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.kick{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);display:inline-flex;align-items:center;gap:10px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+.h1{font-weight:300;font-size:clamp(42px,6.6vw,108px);line-height:.98;letter-spacing:-.035em}
+.h2{font-weight:300;font-size:clamp(32px,4.4vw,68px);line-height:1.02;letter-spacing:-.03em}
+.h1 b,.h2 b{font-weight:700}
+.dot{color:var(--red)}
+.lead{font-size:17px;line-height:1.75;color:var(--mute);max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 26px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;transition:transform .4s var(--ease),background .3s,color .3s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.b-ink{background:var(--ink);color:#fff}.b-red{background:var(--red);color:#fff}
+.b-line{box-shadow:inset 0 0 0 1.5px currentColor}
+.b-white{background:#fff;color:var(--ink)}
+
+/* page chrome */
+.vbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(21,21,21,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
+.vbar a{padding:10px 16px;border-radius:999px;color:#cfcfcf;font-size:13px;font-weight:700;white-space:nowrap;transition:background .3s,color .3s}
+.vbar a.on,.vbar a:hover{background:#fff;color:var(--ink)}
+.vbar a.back{background:var(--red);color:#fff}
+.group{padding:120px 0 40px;text-align:center}
+.group .h2{margin-top:14px}
+.group p{max-width:600px;margin:14px auto 0;color:var(--mute)}
+.vl{position:absolute;top:22px;left:clamp(20px,4vw,56px);z-index:20;padding:8px 14px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.var{position:relative;border-top:1px solid var(--line)}
+
+/* ================= HERO A – Bogen & Oberflächen ================= */
+.ha{padding:110px 0 80px;min-height:100vh;display:flex;align-items:center}
+.ha-g{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:center;width:100%}
+.ha-l{display:flex;flex-direction:column;gap:26px}
+.ha-chips{display:flex;gap:8px;flex-wrap:wrap}
+.ha-chips button{border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
+.ha-chips button.on{background:var(--ink);color:#fff;box-shadow:none}
+.ha-r{position:relative;justify-self:center;width:min(100%,480px)}
+.ha-arch{position:relative;aspect-ratio:4/5.2;border-radius:999px 999px 30px 30px;overflow:hidden;background:var(--mist);box-shadow:0 50px 80px -50px rgba(0,0,0,.5)}
+.ha-arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s,transform 2.4s var(--ease)}
+.ha-arch img.on{opacity:1;transform:scale(1)}
+.ha-b{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45);font-size:13px;font-weight:600;display:flex;align-items:center;gap:12px;animation:fl 5s ease-in-out infinite}
+.ha-b b{font-size:26px;font-weight:300;letter-spacing:-.03em}
+.ha-b.b1{left:-34px;top:22%}.ha-b.b2{right:-26px;bottom:18%;animation-delay:-2.5s}
+.ha-b i{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.ha-name{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(21,21,21,.6);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:900px){.ha-g{grid-template-columns:1fr}.ha-b.b1{left:6px}.ha-b.b2{right:6px}}
+
+/* ================= HERO B – Licht an (Spotlight) ================= */
+.hb{position:relative;min-height:100vh;background:#0B0B0B;color:#fff;overflow:hidden;display:flex;align-items:flex-end;cursor:none}
+.hb .lay{position:absolute;inset:0;background:url(../design2/img/img_0664.webp) center/cover}
+.hb .dark{filter:brightness(.18) saturate(.6)}
+.hb .lit{--x:60%;--y:40%;-webkit-mask-image:radial-gradient(circle clamp(140px,18vw,260px) at var(--x) var(--y),#000 35%,transparent 100%);mask-image:radial-gradient(circle clamp(140px,18vw,260px) at var(--x) var(--y),#000 35%,transparent 100%)}
+.hb .ring{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid #fff;pointer-events:none;z-index:3;mix-blend-mode:difference}
+.hb .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.2),transparent 40%,rgba(11,11,11,.85));pointer-events:none}
+.hb-c{position:relative;z-index:2;width:100%;padding-bottom:70px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;pointer-events:none}
+.hb-c a,.hb-c button{pointer-events:auto}
+.hb .kick{color:#bbb}
+.hb .lead{color:#c9c9c9}
+.hb-tip{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:#bbb;margin-top:6px}
+.hb-tip i{width:26px;height:26px;border-radius:50%;border:1.5px solid #bbb;display:grid;place-items:center;font-style:normal;font-size:12px}
+@media(hover:none){.hb{cursor:auto}.hb .ring{display:none}}
+@media(max-width:900px){.hb-c{grid-template-columns:1fr}}
+
+/* ================= HERO C – Oberflächen-Akkordeon ================= */
+.hc{padding:110px 0 70px;min-height:100vh;display:flex;flex-direction:column;gap:40px;justify-content:center}
+.hc>.wrap{width:100%}
+.hc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.hc-acc{display:flex;gap:10px;height:clamp(300px,44vh,470px)}
+.hc-p{position:relative;flex:1;border-radius:24px;overflow:hidden;cursor:pointer;transition:flex 1s var(--ease);border:0;padding:0;background:var(--mist)}
+.hc-p.on{flex:5}
+.hc-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.hc-p:hover img{transform:scale(1.05)}
+.hc-p::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
+.hc-p .v{position:absolute;left:50%;bottom:24px;z-index:2;color:#fff;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);transition:opacity .4s;white-space:nowrap}
+.hc-p .t{position:absolute;left:26px;right:26px;bottom:24px;z-index:2;color:#fff;text-align:left;opacity:0;transform:translateY(16px);transition:opacity .5s .2s,transform .6s .2s var(--ease)}
+.hc-p .t b{display:block;font-size:clamp(24px,2.4vw,36px);font-weight:500;letter-spacing:-.02em}
+.hc-p .t span{font-size:14px;color:#ddd}
+.hc-p.on .v{opacity:0}.hc-p.on .t{opacity:1;transform:none}
+@media(max-width:760px){.hc-acc{flex-direction:column;height:auto}.hc-p{flex:none;height:64px;transition:height .8s var(--ease)}.hc-p.on{height:300px;flex:none}.hc-p .v{writing-mode:horizontal-tb;transform:none;left:20px;bottom:20px}}
+
+/* ================= SERVICES A – Bento ================= */
+.sa{padding:110px 0}
+.sec-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.sa-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:240px;gap:14px}
+.sa-t{position:relative;border-radius:24px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;isolation:isolate}
+.sa-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.sa-t::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72))}
+.sa-t:hover img{transform:scale(1.07)}
+.sa-t .c{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.sa-t h3{font-size:clamp(22px,2vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:4px 0 6px}
+.sa-t p{font-size:14px;color:#e4e4e4;max-width:420px;line-height:1.55}
+.sa-t .go{position:absolute;right:18px;top:18px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:grid;place-items:center;transition:background .3s,transform .5s var(--ease)}
+.sa-t:hover .go{background:var(--red);transform:rotate(-45deg)}
+.t1{grid-column:span 2;grid-row:span 2}.t2{grid-column:span 2}.t3{grid-column:span 1}.t4{grid-column:span 1}.t5{grid-column:span 2}.t6{grid-column:span 2}
+.sa-t.txt{background:var(--ink);justify-content:space-between}
+.sa-t.txt::before{display:none}
+.sa-t.txt b{font-size:56px;font-weight:300;letter-spacing:-.04em;line-height:1}
+@media(max-width:900px){.sa-g{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.t1{grid-column:span 2;grid-row:span 1}.t2,.t5,.t6{grid-column:span 2}}
+@media(max-width:520px){.sa-g{grid-template-columns:1fr}.t1,.t2,.t3,.t4,.t5,.t6{grid-column:auto}}
+
+/* ================= SERVICES B – Tabs Decke/Boden/Wand ================= */
+.sb{padding:110px 0;background:var(--mist)}
+.sb-tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#fff;margin-bottom:34px;flex-wrap:wrap}
+.sb-tabs button{border:0;background:none;border-radius:999px;padding:12px 22px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer;transition:background .3s,color .3s}
+.sb-tabs button.on{background:var(--ink);color:#fff}
+.sb-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,60px);align-items:stretch}
+.sb-list{display:flex;flex-direction:column;gap:10px}
+.sb-it{border:0;text-align:left;background:#fff;border-radius:22px;padding:24px 26px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;transition:background .4s,color .4s,transform .5s var(--ease)}
+.sb-it h3{font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.02em}
+.sb-it p{grid-column:1;font-size:14px;color:var(--mute);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.sb-it .ar{grid-row:1;grid-column:2;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;transition:background .3s,transform .5s var(--ease)}
+.sb-it.on{background:var(--ink);color:#fff}
+.sb-it.on p{max-height:120px;color:#bdbdbd}
+.sb-it.on .ar{background:var(--red);box-shadow:none;transform:rotate(-45deg)}
+.sb-pic{position:relative;border-radius:28px;overflow:hidden;min-height:440px;background:#ddd}
+.sb-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s,transform 1.6s var(--ease);transform:scale(1.06)}
+.sb-pic img.on{opacity:1;transform:none}
+.sb-pic .chips{position:absolute;left:20px;bottom:20px;right:20px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.sb-pic .chips span{background:rgba(255,255,255,.92);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700}
+@media(max-width:900px){.sb-g{grid-template-columns:1fr}.sb-pic{min-height:300px;order:-1}}
+
+/* ================= SERVICES C – Sticky Stapel ================= */
+.sc{padding:110px 0 60px}
+.sc-stack{display:flex;flex-direction:column;gap:30px;padding-bottom:40px}
+.sc-card{position:sticky;top:calc(90px + var(--i) * 22px);height:min(66vh,560px);border-radius:30px;overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr;background:var(--paper);box-shadow:0 -20px 50px -30px rgba(0,0,0,.35);border:1px solid var(--line);transform-origin:top center}
+.sc-card:nth-child(even){background:var(--ink);color:#fff}
+.sc-card:nth-child(even) p{color:#bdbdbd}
+.sc-txt{padding:clamp(26px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.sc-txt .n{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--red)}
+.sc-txt h3{font-size:clamp(34px,4.4vw,70px);font-weight:300;letter-spacing:-.035em;line-height:1}
+.sc-txt p{color:var(--mute);line-height:1.75;max-width:420px}
+.sc-txt ul{list-style:none;display:flex;gap:6px;flex-wrap:wrap}
+.sc-txt li{font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor;opacity:.7}
+.sc-card img{width:100%;height:100%;object-fit:cover}
+@media(max-width:800px){.sc-card{grid-template-columns:1fr;grid-template-rows:1fr auto;height:auto;min-height:0;position:relative;top:auto}.sc-card img{height:220px;order:-1}}
+
+/* ================= PROCESS A – Zeitstrahl ================= */
+.pa{padding:110px 0;background:var(--ink);color:#fff}
+.pa .kick{color:#9a9a9a}.pa .lead{color:#aaa}
+.pa-tl{position:relative;margin-top:60px}
+.pa-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.12);transform:translateX(-50%)}
+.pa-line i{position:absolute;inset:0;background:var(--red2);transform-origin:top;transform:scaleY(0)}
+.pa-it{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding:40px 0}
+.pa-it .pic{border-radius:24px;overflow:hidden;aspect-ratio:16/10}
+.pa-it .pic img{width:100%;height:100%;object-fit:cover}
+.pa-it .tx{display:flex;flex-direction:column;gap:10px}
+.pa-it .n{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--red2)}
+.pa-it h3{font-size:clamp(28px,2.8vw,42px);font-weight:400;letter-spacing:-.02em}
+.pa-it p{color:#aaa;line-height:1.75;max-width:440px}
+.pa-it:nth-child(odd) .tx{order:-1;text-align:right;align-items:flex-end}
+.pa-it .dot2{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:var(--ink);border:2px solid rgba(255,255,255,.3);transform:translate(-50%,-50%);transition:background .4s,border-color .4s,box-shadow .4s}
+.pa-it.on .dot2{background:var(--red2);border-color:var(--red2);box-shadow:0 0 0 8px rgba(255,74,80,.18)}
+.pa-it .tx,.pa-it .pic{opacity:.35;transition:opacity .6s}
+.pa-it.on .tx,.pa-it.on .pic{opacity:1}
+@media(max-width:800px){.pa-line{left:9px}.pa-it{grid-template-columns:1fr;gap:16px;padding:26px 0 26px 40px}.pa-it .dot2{left:9px;top:40px}.pa-it:nth-child(odd) .tx{order:0;text-align:left;align-items:flex-start}}
+
+/* ================= PROCESS B – Sticky Bild ================= */
+.pb{padding:110px 0}
+.pb-g{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,80px)}
+.pb-stick{position:sticky;top:90px;height:calc(100vh - 130px);max-height:680px;border-radius:30px;overflow:hidden;background:var(--mist)}
+.pb-stick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 1.8s var(--ease)}
+.pb-stick img.on{opacity:1;transform:none}
+.pb-stick .cnt{position:absolute;left:22px;top:22px;background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.pb-stick .cnt b{color:var(--red)}
+.pb-steps{display:flex;flex-direction:column}
+.pb-s{min-height:72vh;display:flex;flex-direction:column;justify-content:center;gap:14px;border-top:1px solid var(--line);opacity:.3;transition:opacity .5s}
+.pb-s.on{opacity:1}
+.pb-s .n{font-size:90px;font-weight:800;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--red)}
+.pb-s h3{font-size:clamp(28px,2.8vw,44px);font-weight:400;letter-spacing:-.02em}
+.pb-s p{color:var(--mute);line-height:1.8;max-width:460px}
+.pb-s img{display:none;border-radius:20px;aspect-ratio:16/10;object-fit:cover}
+@media(max-width:860px){.pb-g{grid-template-columns:1fr}.pb-stick{display:none}.pb-s{min-height:0;padding:36px 0;opacity:1}.pb-s img{display:block}.pb-s .n{font-size:56px}}
+
+/* ================= PROCESS C – Ein Tag ================= */
+.pc{padding:110px 0;background:linear-gradient(180deg,#FFF6F0,var(--bg))}
+.pc-bar{position:relative;margin:60px 0 40px;padding-top:30px}
+.pc-track{height:4px;border-radius:4px;background:rgba(21,21,21,.08);position:relative}
+.pc-track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#FFB27A,var(--red));width:0;transition:width 1s var(--ease)}
+.pc-sun{position:absolute;top:-6px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:radial-gradient(circle,#FFD27A 40%,#FFB27A 60%,transparent 70%);box-shadow:0 0 30px 10px rgba(255,190,110,.5);transition:left 1s var(--ease);pointer-events:none}
+.pc-nodes{position:absolute;left:0;right:0;top:30px}
+.pc-node{position:absolute;top:2px;transform:translate(-50%,-50%);border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0}
+.pc-node i{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid rgba(21,21,21,.2);transition:border-color .4s,transform .4s}
+.pc-node span{position:absolute;top:28px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--mute);transition:color .3s}
+.pc-node.done i{border-color:var(--red)}
+.pc-node.on i{border-color:var(--red);transform:scale(1.35);background:var(--red)}
+.pc-node.on span{color:var(--ink)}
+.pc-ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:44px}
+.pc-card{display:grid;grid-template-columns:1fr 1fr;border-radius:30px;overflow:hidden;background:var(--paper);box-shadow:0 40px 70px -50px rgba(0,0,0,.5);min-height:360px}
+.pc-card .pic{position:relative;background:var(--mist)}
+.pc-card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.pc-card .pic img.on{opacity:1}
+.pc-card .tx{padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.pc-card .tm{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--red)}
+.pc-card h3{font-size:clamp(28px,3vw,46px);font-weight:400;letter-spacing:-.02em;line-height:1.05}
+.pc-card p{color:var(--mute);line-height:1.8}
+.pc-card .ctl{display:flex;gap:10px;margin-top:10px}
+.pc-card .ctl button{width:48px;height:48px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:none;cursor:pointer;font-size:18px;transition:background .3s,color .3s}
+.pc-card .ctl button:hover{background:var(--ink);color:#fff}
+.pc-note{font-size:12px;color:var(--mute);margin-top:14px}
+@media(max-width:800px){.pc-card{grid-template-columns:1fr}.pc-card .pic{height:240px}.pc-node span{font-size:11px}}
+@media(max-width:520px){.pc-node span{display:none}}
+
+.foot{padding:60px 0;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.foot a{color:var(--red);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="vbar"><a class="back" href="./">← Design 5</a><a href="#hero">Hero A–C</a><a href="#leistungen">Leistungen A–C</a><a href="#ablauf">Ablauf A–C</a></nav>
+
+<!-- ============ HERO ============ -->
+<header class="group wrap" id="hero"><span class="kick"><i></i>Bereich 1</span><h2 class="h2">Drei neue <b>Hero-Sektionen<span class="dot">.</span></b></h2><p>Alternativen für den ersten Bildschirm von Design 5.</p></header>
+
+<section class="var ha">
+  <span class="vl">Hero A · Bogen &amp; Oberflächen</span>
+  <div class="wrap ha-g">
+    <div class="ha-l">
+      <span class="kick"><i></i>Spanndecken &amp; Raumausstattung</span>
+      <h1 class="h1">Ihre Decke.<br><b>Neu gedacht<span class="dot">.</span></b></h1>
+      <p class="lead">Wählen Sie eine Oberfläche und sehen Sie, was über Ihrem Kopf möglich ist – montiert unter der alten Decke, ohne Abriss, meist an einem Tag.</p>
+      <div class="ha-chips" id="haChips" role="group" aria-label="Oberfläche wählen"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn b-red" href="./#kontakt">Kostenlos anfragen →</a><a class="btn b-line" href="./#referenzen">Referenzen</a></div>
+    </div>
+    <div class="ha-r">
+      <div class="ha-arch" id="haArch"><span class="ha-name" id="haName"></span></div>
+      <div class="ha-b b1"><i>✓</i><span><b>15</b> Jahre<br>Herstellergarantie</span></div>
+      <div class="ha-b b2"><i>1</i><span>Tag Einbau,<br>meist</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="var hb" id="hb">
+  <span class="vl">Hero B · Licht an</span>
+  <div class="lay dark"></div><div class="lay lit" id="hbLit"></div><div class="shade"></div><span class="ring" id="hbRing"></span>
+  <div class="wrap hb-c">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <span class="kick"><i></i>Spanndecken &amp; Raumausstattung</span>
+      <h1 class="h1">Licht an.<br><b>Decke neu<span class="dot">.</span></b></h1>
+      <span class="hb-tip"><i>↖</i>Bewegen Sie die Maus – und entdecken Sie die Decke.</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <p class="lead">Hochglanz mit Einbauspots, LED-Linien oder ein Sternenhimmel: Wir bringen Licht genau dorthin, wo Sie es haben wollen.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn b-red" href="./#kontakt">Beratung anfragen →</a><a class="btn b-line" style="color:#fff" href="./#referenzen">Referenzen</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="var hc">
+  <span class="vl">Hero C · Oberflächen-Akkordeon</span>
+  <div class="wrap hc-top">
+    <div style="display:flex;flex-direction:column;gap:20px"><span class="kick"><i></i>Spanndecken &amp; Raumausstattung</span><h1 class="h1">Sechs Oberflächen.<br><b>Eine Decke<span class="dot">.</span></b></h1></div>
+    <div style="display:flex;flex-direction:column;gap:20px;max-width:420px"><p class="lead">Fahren Sie über die Bilder – jede Oberfläche verändert den Raum anders.</p><a class="btn b-ink" href="./#kontakt" style="align-self:flex-start">Kostenlos anfragen →</a></div>
+  </div>
+  <div class="wrap"><div class="hc-acc" id="hcAcc"></div></div>
+</section>
+
+<!-- ============ LEISTUNGEN ============ -->
+<header class="group wrap" id="leistungen"><span class="kick"><i></i>Bereich 2</span><h2 class="h2">Drei neue <b>Leistungs-Sektionen<span class="dot">.</span></b></h2><p>Sechs Leistungen – drei Arten, sie zu zeigen.</p></header>
+
+<section class="var sa">
+  <span class="vl">Leistungen A · Bento</span>
+  <div class="wrap">
+    <div class="sec-hd"><div style="display:flex;flex-direction:column;gap:16px"><span class="kick"><i></i>Leistungen</span><h2 class="h2">Decke. Boden. Wand.<br><b>Alles aus einer Hand<span class="dot">.</span></b></h2></div><p class="lead">Sechs Disziplinen, ein Anspruch: Räume, die beim ersten Blick begeistern.</p></div>
+    <div class="sa-g" id="saG"></div>
+  </div>
+</section>
+
+<section class="var sb">
+  <span class="vl">Leistungen B · Decke / Boden / Wand</span>
+  <div class="wrap">
+    <div class="sec-hd"><div style="display:flex;flex-direction:column;gap:16px"><span class="kick"><i></i>Leistungen</span><h2 class="h2">Wählen Sie <b>Ihren Bereich<span class="dot">.</span></b></h2></div><p class="lead">Von oben bis unten – wir gestalten Decke, Boden und Wand.</p></div>
+    <div class="sb-tabs" id="sbTabs" role="tablist"><button class="on" data-c="Decke" role="tab" aria-selected="true">Decke</button><button data-c="Boden" role="tab" aria-selected="false">Boden</button><button data-c="Wand" role="tab" aria-selected="false">Wand</button></div>
+    <div class="sb-g"><div class="sb-list" id="sbList"></div><div class="sb-pic" id="sbPic"><div class="chips" id="sbChips"></div></div></div>
+  </div>
+</section>
+
+<section class="var sc">
+  <span class="vl">Leistungen C · Stapel</span>
+  <div class="wrap">
+    <div class="sec-hd"><div style="display:flex;flex-direction:column;gap:16px"><span class="kick"><i></i>Leistungen</span><h2 class="h2">Eine Leistung <b>nach der anderen<span class="dot">.</span></b></h2></div><p class="lead">Scrollen Sie – die Karten stapeln sich wie Deckenpaneele.</p></div>
+    <div class="sc-stack" id="scStack"></div>
+  </div>
+</section>
+
+<!-- ============ ABLAUF ============ -->
+<header class="group wrap" id="ablauf"><span class="kick"><i></i>Bereich 3</span><h2 class="h2">Drei neue <b>Ablauf-Sektionen<span class="dot">.</span></b></h2><p>„So funktioniert’s“ – dreimal anders erzählt.</p></header>
+
+<section class="var pa">
+  <span class="vl">Ablauf A · Zeitstrahl</span>
+  <div class="wrap">
+    <div class="sec-hd"><div style="display:flex;flex-direction:column;gap:16px"><span class="kick"><i></i>So funktioniert’s</span><h2 class="h2">Neue Decke. <b>An einem Tag<span class="dot">.</span></b></h2></div><p class="lead">Die Linie füllt sich, während Sie scrollen – Schritt für Schritt zur fertigen Decke.</p></div>
+    <div class="pa-tl" id="paTl"><div class="pa-line"><i id="paFill"></i></div></div>
+  </div>
+</section>
+
+<section class="var pb">
+  <span class="vl">Ablauf B · Bild bleibt stehen</span>
+  <div class="wrap">
+    <div class="sec-hd"><div style="display:flex;flex-direction:column;gap:16px"><span class="kick"><i></i>So funktioniert’s</span><h2 class="h2">Vier Schritte. <b>Ein Bild<span class="dot">.</span></b></h2></div><p class="lead">Das Bild links bleibt stehen und wechselt mit jedem Schritt.</p></div>
+    <div class="pb-g"><div class="pb-stick" id="pbStick"><span class="cnt" id="pbCnt"><b>01</b> / 04</span></div><div class="pb-steps" id="pbSteps"></div></div>
+  </div>
+</section>
+
+<section class="var pc">
+  <span class="vl">Ablauf C · Ein Tag</span>
+  <div class="wrap">
+    <div class="sec-hd"><div style="display:flex;flex-direction:column;gap:16px"><span class="kick"><i></i>So funktioniert’s</span><h2 class="h2">Morgens alt. <b>Abends neu<span class="dot">.</span></b></h2></div><p class="lead">Die Sonne wandert über den Tag – und mit ihr Ihre neue Decke.</p></div>
+    <div class="pc-bar"><div class="pc-track"><i id="pcFill"></i></div><span class="pc-sun" id="pcSun"></span><div class="pc-nodes" id="pcNodes"></div><div class="pc-ends"><span>Morgens</span><span>Abends</span></div></div>
+    <div class="pc-card"><div class="pic" id="pcPic"></div><div class="tx"><span class="tm" id="pcTm"></span><h3 id="pcH"></h3><p id="pcP"></p><div class="ctl"><button id="pcPrev" aria-label="Vorheriger Schritt">←</button><button id="pcNext" aria-label="Nächster Schritt">→</button></div></div></div>
+    <p class="pc-note">Beispielhafter Tagesablauf für einen Raum – die genaue Dauer hängt von Fläche und Ausstattung ab.</p>
+  </div>
+</section>
+
+<footer class="foot">Jede Variante kann direkt in <a href="./">Design 5</a> eingebaut werden – sagen Sie einfach, welche.</footer>
+
+<script>
+{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const IMG=n=>'../design2/img/'+n+'.webp';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const SURF=[['img_0664','Hochglanz','Spiegelt Licht und lässt Räume höher wirken'],['img_0635','Matt','Ruhig und klassisch wie eine frisch gestrichene Decke'],['spanndecke-schwarz','Schwarz Lack','Elegant und tief – mit Spots ein echter Blickfang'],['img_0642','Farbe','Akzente in Ihrer Wunschfarbe'],['img_0668','Digitaldruck','Marmor, Motive oder Ihr eigenes Bild'],['img_20191220_124021','Leuchtdecke','Indirektes Licht mit LED-Linien']];
+const SVC=[['img_0642','Spanndecken','Decke','Fugenlos, pflegeleicht und in vielen Oberflächen – montiert direkt unter der alten Decke.',['Matt','Satin','Hochglanz','Sternenhimmel','LED']],
+ ['img_0633','Holzdecken','Decke','Natürliche Wärme über Kopf – Holzdecken für ein behagliches Raumgefühl.',['Natürlich','Warm']],
+ ['k-interior-3012218_1920','Laminat','Boden','Robust, vielseitig und schnell verlegt – Laminat für jeden Wohnraum.',['Robust','Vielseitig']],
+ ['k-room-3051846_1920','Vinylboden','Boden','Angenehm fußwarm, leise und strapazierfähig – ideal für stark genutzte Räume.',['Fußwarm','Leise']],
+ ['k-interior-2685518_1920','Tapeten','Wand','Individuelle Wandgestaltung mit Tapeten, die jedem Raum Charakter geben.',['Individuell','Charakter']],
+ ['img_0673','Wandverklinkung','Wand','Klinker-Optik für Wände mit Ausdruck – warm, markant und zeitlos.',['Klinker-Look','Zeitlos']]];
+const STEPS=[['ref-20190202_150039','Bestand bleibt','Ihre vorherige Decke bleibt, wie sie ist – kein Abriss, kein Staub, keine Verschmutzung.','Morgens'],
+ ['img_0632','Profil montieren','Ein schlankes Profil wird umlaufend an der Wand befestigt – knapp unter der bestehenden Decke.','Vormittags'],
+ ['img_0635','Erwärmen & spannen','Die Folie wird erwärmt und faltenfrei in das Profil eingespannt. Beim Abkühlen zieht sie sich straff und glatt.','Nachmittags'],
+ ['ref-img-20190113-wa0020','Licht & Service','Lampen aller Art, Spots und Rauchmelder – alles aus einer Hand integriert. Fertig, meist an einem Tag.','Abends']];
+
+/* ---------- Hero A ---------- */
+{const arch=$('#haArch'),name=$('#haName'),chips=$('#haChips');let i=0,t;
+ arch.insertAdjacentHTML('afterbegin',SURF.map((s,k)=>`<img src="${IMG(s[0])}" alt="Spanndecke ${s[1]}"${k?' loading="lazy"':''}>`).join(''));
+ chips.innerHTML=SURF.map((s,k)=>`<button data-k="${k}" aria-pressed="false">${s[1]}</button>`).join('');
+ const imgs=$$('img',arch),bs=$$('button',chips);
+ function go(k){i=k;imgs.forEach((im,j)=>im.classList.toggle('on',j===k));bs.forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-pressed',j===k)});name.textContent=SURF[k][1]}
+ function auto(){clearInterval(t);if(!reduce)t=setInterval(()=>go((i+1)%SURF.length),3800)}
+ bs.forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.k);auto()}));go(0);auto()}
+
+/* ---------- Hero B: spotlight ---------- */
+{const sec=$('#hb'),lit=$('#hbLit'),ring=$('#hbRing');let tx=.62,ty=.4,x=.62,y=.4,user=false,t0=performance.now();
+ sec.addEventListener('mousemove',e=>{const r=sec.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;user=true;ring.style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top}px)`});
+ sec.addEventListener('mouseleave',()=>user=false);
+ (function loop(t){if(!user&&!reduce){const k=(t-t0)/1000;tx=.55+Math.sin(k*.5)*.28;ty=.38+Math.sin(k*.8)*.16}x+=(tx-x)*.12;y+=(ty-y)*.12;lit.style.setProperty('--x',(x*100).toFixed(2)+'%');lit.style.setProperty('--y',(y*100).toFixed(2)+'%');requestAnimationFrame(loop)})(t0)}
+
+/* ---------- Hero C: accordion ---------- */
+{const acc=$('#hcAcc');acc.innerHTML=SURF.map((s,k)=>`<button class="hc-p${k===0?' on':''}" aria-expanded="${k===0}"><img src="${IMG(s[0])}" alt="Spanndecke ${s[1]}" loading="lazy"><span class="v">${s[1]}</span><span class="t"><b>${s[1]}</b><span>${s[2]}</span></span></button>`).join('');
+ const ps=$$('.hc-p',acc);const on=p=>ps.forEach(q=>{q.classList.toggle('on',q===p);q.setAttribute('aria-expanded',q===p)});
+ ps.forEach(p=>{p.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)on(p)});p.addEventListener('click',()=>on(p));p.addEventListener('focus',()=>on(p))})}
+
+/* ---------- Services A: bento ---------- */
+{const cls=['t1','t2','t3','t4','t5','t6'];
+ $('#saG').innerHTML=SVC.map((s,k)=>`<a class="sa-t ${cls[k]}" href="./#kontakt"><img src="${IMG(s[0])}" alt="${s[1]}" loading="lazy"><span class="go">→</span><span class="c">${s[2]}design</span><h3>${s[1]}</h3>${k===0||k===1||k===4||k===5?`<p>${s[3]}</p>`:''}</a>`).join('')}
+
+/* ---------- Services B: tabs ---------- */
+{const list=$('#sbList'),pic=$('#sbPic'),chips=$('#sbChips');
+ pic.insertAdjacentHTML('afterbegin',SVC.map((s,k)=>`<img src="${IMG(s[0])}" alt="${s[1]}" data-k="${k}" loading="lazy">`).join(''));
+ function sel(k){$$('.sb-it',list).forEach(b=>{const on=+b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});$$('img',pic).forEach(im=>im.classList.toggle('on',+im.dataset.k===k));chips.innerHTML=SVC[k][4].map(c=>`<span>${c}</span>`).join('')}
+ function cat(c){$$('#sbTabs button').forEach(b=>{b.classList.toggle('on',b.dataset.c===c);b.setAttribute('aria-selected',b.dataset.c===c)});
+  const ks=SVC.map((s,k)=>s[2]===c?k:-1).filter(k=>k>-1);
+  list.innerHTML=ks.map(k=>`<button class="sb-it" data-k="${k}" aria-expanded="false"><h3>${SVC[k][1]}</h3><span class="ar">→</span><p>${SVC[k][3]}</p></button>`).join('');
+  $$('.sb-it',list).forEach(b=>b.addEventListener('click',()=>sel(+b.dataset.k)));sel(ks[0])}
+ $$('#sbTabs button').forEach(b=>b.addEventListener('click',()=>cat(b.dataset.c)));cat('Decke')}
+
+/* ---------- Services C: sticky stack ---------- */
+{const st=$('#scStack');st.innerHTML=SVC.map((s,k)=>`<article class="sc-card" style="--i:${k}"><div class="sc-txt"><span class="n">0${k+1} · ${s[2].toUpperCase()}DESIGN</span><div style="display:flex;flex-direction:column;gap:16px"><h3>${s[1]}</h3><p>${s[3]}</p></div><ul>${s[4].map(c=>`<li>${c}</li>`).join('')}</ul></div><img src="${IMG(s[0])}" alt="${s[1]}" loading="lazy"></article>`).join('');
+ const cards=$$('.sc-card',st);
+ function shrink(){if(innerWidth<=800||reduce){cards.forEach(c=>c.style.transform='');return}cards.forEach((c,k)=>{const nx=cards[k+1];if(!nx){c.style.transform='';return}const a=c.getBoundingClientRect(),b=nx.getBoundingClientRect();const p=Math.max(0,Math.min(1,1-(b.top-a.top)/a.height));c.style.transform=`scale(${1-p*.06})`;c.style.filter=`brightness(${1-p*.15})`})}
+ addEventListener('scroll',()=>requestAnimationFrame(shrink),{passive:true});shrink()}
+
+/* ---------- Process A: timeline ---------- */
+{const tl=$('#paTl');tl.insertAdjacentHTML('beforeend',STEPS.map((s,k)=>`<div class="pa-it"><span class="dot2"></span><div class="pic"><img src="${IMG(s[0])}" alt="${s[1]}" loading="lazy"></div><div class="tx"><span class="n">SCHRITT 0${k+1}</span><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join(''));
+ const its=$$('.pa-it',tl),fill=$('#paFill');
+ function upd(){const r=tl.getBoundingClientRect(),mid=innerHeight*.55;const p=Math.max(0,Math.min(1,(mid-r.top)/r.height));fill.style.transform=`scaleY(${p})`;its.forEach(it=>{const b=it.getBoundingClientRect();it.classList.toggle('on',b.top+b.height/2<mid||reduce)})}
+ addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd()}
+
+/* ---------- Process B: sticky image ---------- */
+{const stick=$('#pbStick'),steps=$('#pbSteps'),cnt=$('#pbCnt');
+ stick.insertAdjacentHTML('afterbegin',STEPS.map((s,k)=>`<img src="${IMG(s[0])}" alt="${s[1]}"${k?' loading="lazy"':''} class="${k?'':'on'}">`).join(''));
+ steps.innerHTML=STEPS.map((s,k)=>`<div class="pb-s${k?'':' on'}" data-k="${k}"><img src="${IMG(s[0])}" alt="" loading="lazy"><span class="n">0${k+1}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+ const imgs=$$('img',stick),ss=$$('.pb-s',steps);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=+e.target.dataset.k;ss.forEach(s=>s.classList.toggle('on',s===e.target));imgs.forEach((im,j)=>im.classList.toggle('on',j===k));cnt.innerHTML=`<b>0${k+1}</b> / 04`}}),{rootMargin:'-45% 0px -45% 0px'});
+ ss.forEach(s=>io.observe(s))}
+
+/* ---------- Process C: one day ---------- */
+{const POS=[6,34,64,94],nodes=$('#pcNodes'),pic=$('#pcPic');let cur=0,t;
+ nodes.innerHTML=STEPS.map((s,k)=>`<button class="pc-node" style="left:${POS[k]}%" data-k="${k}" aria-label="Schritt ${k+1}: ${s[1]}"><i></i><span>${s[3]}</span></button>`).join('');
+ pic.innerHTML=STEPS.map((s,k)=>`<img src="${IMG(s[0])}" alt="${s[1]}" loading="lazy">`).join('');
+ const ns=$$('.pc-node',nodes),ims=$$('img',pic);
+ function go(k){cur=(k+STEPS.length)%STEPS.length;ns.forEach((n,j)=>{n.classList.toggle('on',j===cur);n.classList.toggle('done',j<cur)});ims.forEach((im,j)=>im.classList.toggle('on',j===cur));
+  $('#pcFill').style.width=POS[cur]+'%';$('#pcSun').style.left=POS[cur]+'%';$('#pcTm').textContent=`SCHRITT 0${cur+1} · ${STEPS[cur][3].toUpperCase()}`;$('#pcH').textContent=STEPS[cur][1];$('#pcP').textContent=STEPS[cur][2]}
+ function auto(){clearInterval(t);if(!reduce)t=setInterval(()=>go(cur+1),4500)}
+ ns.forEach(n=>n.addEventListener('click',()=>{go(+n.dataset.k);auto()}));$('#pcPrev').addEventListener('click',()=>{go(cur-1);auto()});$('#pcNext').addEventListener('click',()=>{go(cur+1);auto()});
+ go(0);const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)auto();else clearInterval(t)}),{threshold:.3});vio.observe($('.pc'))}
+
+/* active link in the switcher */
+$$('.vbar a[href^="#"]').forEach(a=>{const g=$(a.getAttribute('href'));if(!g)return;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.vbar a').forEach(x=>x.classList.remove('on'));a.classList.add('on')}}),{rootMargin:'0px 0px -90% 0px'}).observe(g)});
+}
+</script>
+</body>
+</html>

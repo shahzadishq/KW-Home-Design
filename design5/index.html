@@ -190,7 +190,8 @@ section{position:relative}
 
 /* FAQ */
 .faq{background:var(--paper);padding:clamp(100px,14vh,170px) 0;border-top:1px solid var(--line)}
-.faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px)}
+.faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:start}
+.faq-side{position:sticky;top:110px;align-self:start}
 .faq details{border-bottom:1px solid var(--line)}
 .faq details:first-child{border-top:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-size:clamp(18px,1.6vw,22px);font-weight:500}
@@ -201,7 +202,7 @@ section{position:relative}
 .faq details[open] summary i{background:var(--red);color:#fff;box-shadow:none}
 .faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
 .faq details p{padding:0 50px 26px 0;color:var(--mute);line-height:1.8;max-width:680px}
-@media(max-width:900px){.faq-g{grid-template-columns:1fr}}
+@media(max-width:900px){.faq-g{grid-template-columns:1fr}.faq-side{position:static}}
 
 /* KONTAKT */
 .kt{padding:clamp(100px,14vh,170px) 0}
@@ -388,7 +389,7 @@ section{position:relative}
 <!-- FAQ -->
 <section class="faq" id="faq">
   <div class="wrap faq-g">
-    <div class="rv" style="display:flex;flex-direction:column;gap:18px"><span class="kick"><i></i>FAQ</span><h2 class="h2">Gute <b>Fragen<span class="dot">.</span></b></h2><p class="lead">Ihre Frage ist nicht dabei? Rufen Sie uns einfach an – wir beraten Sie gern.</p></div>
+    <div class="faq-side rv" style="display:flex;flex-direction:column;gap:18px"><span class="kick"><i></i>FAQ</span><h2 class="h2">Gute <b>Fragen<span class="dot">.</span></b></h2><p class="lead">Ihre Frage ist nicht dabei? Rufen Sie uns einfach an – wir beraten Sie gern.</p></div>
     <div class="rv">
       <details open><summary>Muss die alte Decke entfernt werden?<i></i></summary><p>Nein. Die Spanndecke wird knapp unter der bestehenden Decke montiert. Die alte Decke bleibt, wie sie ist – deshalb gibt es keinen Abriss und keinen Staub.</p></details>
       <details><summary>Wie lange dauert der Einbau?<i></i></summary><p>In den meisten Räumen ist die neue Decke an einem Tag fertig. Bei großen Flächen oder mehreren Räumen sagen wir Ihnen vorab genau, womit Sie rechnen können.</p></details>
@@ -441,7 +442,7 @@ section{position:relative}
       <div><h4>Leistungen</h4>Spanndecken · Holzdecken<br>Laminat · Vinylboden<br>Tapeten · Wandverklinkung<br><a href="mailto:info@kw-homedesign.de">info@kw-homedesign.de</a></div>
     </div>
     <div class="word" aria-hidden="true">KW HOME</div>
-    <div class="bot"><span>© KW Home Design GmbH &amp; Co. KG</span><nav><a href="https://www.kw-homedesign.de/impressum.html">Impressum</a><a href="https://www.kw-homedesign.de/datenschutz.html">Datenschutz</a><a href="https://www.kw-homedesign.de/agb.html">AGB</a></nav></div>
+    <div class="bot"><span>© KW Home Design GmbH &amp; Co. KG</span><nav><a href="varianten.html">Varianten</a><a href="https://www.kw-homedesign.de/impressum.html">Impressum</a><a href="https://www.kw-homedesign.de/datenschutz.html">Datenschutz</a><a href="https://www.kw-homedesign.de/agb.html">AGB</a></nav></div>
   </div>
 </footer>
 
