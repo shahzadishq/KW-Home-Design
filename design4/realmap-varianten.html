@@ -243,7 +243,7 @@ function fly(m,ll,z){if(reduce)m.setView(ll,z);else m.flyTo(ll,z,{duration:1.6})
 
 /* ===== A: Hell & klar (CARTO Voyager) ===== */
 (function(){var m=base('mapA','hintA');var off=innerWidth>760?[-200,0]:[0,0];
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:ATTR_OSM+' &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'abcd',maxZoom:19}).addTo(m);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',maxZoom:16}).addTo(m);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16}).addTo(m);
 HQ.forEach(function(h){L.circle(h.ll,{radius:100000,color:'#DC0F16',weight:1.5,dashArray:'6 8',fillColor:'#DC0F16',fillOpacity:.05,interactive:false}).addTo(m)});
 CITIES.forEach(function(c){L.marker([c[1],c[2]],{icon:L.divIcon({className:'',html:'<div class="kw-city"></div>',iconSize:[12,12],iconAnchor:[6,6]})}).bindTooltip(c[0],{className:'ct',direction:'top',offset:[0,-8]}).addTo(m)});
 var mk=HQ.map(function(h,i){return L.marker(h.ll,{icon:kwPin(i),zIndexOffset:1000}).bindPopup('<div class="pop"><b>'+h.n+'</b>'+h.adr+'<br><a href="'+h.route+'" target="_blank" rel="noopener">Route planen →</a></div>').addTo(m)});
@@ -256,7 +256,7 @@ setTimeout(function(){m.invalidateSize();all()},100);
 
 /* ===== B: Dark & Stadt-Check (CARTO Dark Matter) ===== */
 (function(){var m=base('mapB','hintB');
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:ATTR_OSM+' &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'abcd',maxZoom:19}).addTo(m);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',maxZoom:16}).addTo(m);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16}).addTo(m);
 HQ.forEach(function(h){L.circle(h.ll,{radius:100000,color:'#FF4A50',weight:1.2,dashArray:'4 8',fillColor:'#FF4A50',fillOpacity:.06,interactive:false}).addTo(m)});
 var cityM={};
 CITIES.forEach(function(c){var n=nearest([c[1],c[2]]);L.polyline([HQ[n[0]].ll,[c[1],c[2]]],{color:'#FF4A50',weight:1,opacity:.28,interactive:false}).addTo(m);
