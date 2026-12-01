@@ -75,7 +75,7 @@ section{position:relative}
 
 /* HEADER – floating glass pill */
 .hdr{position:fixed;top:18px;left:0;right:0;z-index:100;pointer-events:none;transition:top .5s var(--out),transform .6s var(--out)}
-.hdr.hide{transform:translateY(-140%)}
+.hdr.hide{transform:translateY(calc(-100% - 90px))}
 .hdr .bar{pointer-events:auto;max-width:1240px;margin:0 auto;width:calc(100% - 40px);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(39,36,33,.55);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);transition:background .4s,box-shadow .4s}
 .hdr.s .bar{background:rgba(31,28,26,.82);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
 .logo img{height:36px;width:auto}
@@ -138,11 +138,16 @@ section{position:relative}
 .xp-tx{position:relative;z-index:2;text-align:center;font-weight:200;font-size:clamp(34px,6vw,96px);line-height:1.05;letter-spacing:-.04em;padding:0 20px}
 .xp-tx span{display:inline-block;opacity:.12;transition:opacity .5s,filter .5s;filter:blur(4px)}
 .xp-tx span.on{opacity:1;filter:none}
-.xp-tx span.g{font-weight:600;color:var(--gold2)}
+.xp-tx span.g{font-weight:700;color:#A50A10;text-shadow:0 0 1px rgba(0,0,0,.25),0 6px 40px rgba(0,0,0,.35)}
 @media(max-width:760px){.xp{height:200vh}}
 
 /* OBERFLÄCHEN – like design3 „Spanndecken-Arten“ (light paper, numbered photo cards, arrows, progress) */
-.sf{padding:clamp(110px,15vh,170px) 0 clamp(90px,12vh,140px);overflow:hidden;background:#EDE7E0;color:var(--ink)}
+.sf{background:#EDE7E0;color:var(--ink);overflow:visible;position:relative;z-index:1}
+.sf .h2{font-size:clamp(34px,4.4vw,68px)}
+.sf-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:100px 0 20px}
+.sf-dots{display:flex;gap:6px;margin:14px auto 0;justify-content:center}
+.sf-dots i{width:7px;height:7px;border-radius:50%;background:rgba(52,48,44,.2);transition:background .3s,width .4s var(--out)}
+.sf-dots i.on{background:var(--red);width:26px;border-radius:4px}
 .sf::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(52,48,44,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(52,48,44,.05) 1px,transparent 1px);background-size:88px 88px;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
 .sf .sec-hd{margin-bottom:0;position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .sf .h2{color:var(--ink)}
@@ -152,15 +157,15 @@ section{position:relative}
 .sf-ctl{display:flex;gap:10px}
 .rnd{width:58px;height:58px;border-radius:50%;border:0;background:transparent;box-shadow:inset 0 0 0 1px rgba(52,48,44,.25);display:grid;place-items:center;color:var(--ink);cursor:pointer;font-size:18px;transition:background .3s,color .3s,box-shadow .3s}
 .rnd:hover{background:var(--ink);color:#fff;box-shadow:none}
-.sf-tr{display:flex;gap:22px;padding:clamp(40px,6vh,64px) clamp(20px,4vw,56px) 20px;will-change:transform}
-.tc{flex:0 0 clamp(270px,26vw,400px);position:relative}
-.tc .im{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:#CFC6BE}
+.sf-tr{display:flex;gap:22px;padding:clamp(22px,4vh,48px) clamp(20px,4vw,56px) 14px;will-change:transform}
+.tc{flex:0 0 clamp(220px,min(24vw,calc((100vh - 470px)*.76)),360px);position:relative}
+.tc .im{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#CFC6BE}
 .tc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--out)}
 .tc:hover .im img{transform:scale(1.12)}
 .tc .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(26,23,21,.72))}
 .tc .no{position:absolute;left:18px;top:18px;z-index:2;color:#fff;font-size:15px;padding:7px 13px;border-radius:999px;background:rgba(26,23,21,.45);backdrop-filter:blur(8px)}
 .tc .ttl{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;color:#fff;font-size:clamp(26px,2.2vw,34px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
-.tc p{margin-top:16px;color:#5E5650;font-size:15px;line-height:1.65;padding-right:10px}
+.tc p{margin-top:14px;color:#5E5650;font-size:15px;line-height:1.65;padding-right:10px}
 .tc .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tc .chips span{font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:#FFFDFB;box-shadow:inset 0 0 0 1px #E3DBD2;color:var(--ink)}
 .tbar{margin:22px auto 0;height:2px;background:rgba(52,48,44,.12);border-radius:2px;position:relative;max-width:calc(1320px - 2*clamp(20px,4vw,56px));width:calc(100% - 2*clamp(20px,4vw,56px))}
@@ -560,12 +565,14 @@ span.ic2>span{padding-top:6px}
 
 <!-- OBERFLÄCHEN -->
 <section class="sf" id="oberflaechen">
+<div class="sf-pin">
   <div class="wrap sec-hd">
     <div><span class="eye rv">Spanndecken-Arten</span><h2 class="h2 rv"><span class="ln"><span>Neun Wege zur <em>perfekten Decke.</em></span></span></h2></div>
     <div class="sf-ctl rv"><button class="rnd" id="sfP" aria-label="Zurück">←</button><button class="rnd" id="sfN" aria-label="Weiter">→</button></div>
   </div>
   <div class="sf-tr" id="sfTr"></div>
-  <div class="tbar"><i id="sfBar"></i></div>
+  <div class="tbar"><i id="sfBar"></i></div><div class="sf-dots" id="sfDots" aria-hidden="true"></div>
+</div>
 </section>
 
 <!-- REFERENZEN -->
@@ -806,12 +813,25 @@ addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEv
  tr.innerHTML=T.map((t,i)=>`<article class="tc"><div class="im"><img src="${IMG(t[1])}" alt="Spanndecke ${t[0]}" loading="lazy" draggable="false"><span class="no">${String(i+1).padStart(2,'0')}</span><h3 class="ttl">${t[0]}</h3></div><p>${t[2]}</p><div class="chips">${t[3].map(c=>`<span>${c}</span>`).join('')}</div></article>`).join('');
  const max=()=>Math.max(0,tr.scrollWidth-tr.parentElement.clientWidth);
  const step=()=>{const c=$('.tc',tr);return c?c.getBoundingClientRect().width+22:300};
- let x=null,off=0;
- $('#sfN').addEventListener('click',()=>{off-=step()});$('#sfP').addEventListener('click',()=>{off+=step()});
- (function lp(){const r=sec.getBoundingClientRect(),p=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1),m=max();
-  let tx=-m*(1-p)+off;if(tx>0){off-=tx;tx=0}if(tx<-m){off+=(-m-tx);tx=-m}
-  if(x===null)x=tx;x+=(tx-x)*(reduce?1:.1);tr.style.transform=`translateX(${x.toFixed(1)}px)`;
-  const vis=m?tr.parentElement.clientWidth/tr.scrollWidth:1;bar.style.width=(vis*100)+'%';bar.style.left=(m?(-x/m)*(1-vis)*100:0)+'%';requestAnimationFrame(lp)})();}
+ const dots=$('#sfDots');let K=0,S=300,M=0,ST=300,x=null,lock=0,last=-1;
+ // one card per scroll step: section is pinned, each step = S px of page scroll
+ function layout(){M=max();ST=step();K=Math.max(0,Math.ceil((M-4)/ST));S=Math.round(Math.max(160,innerHeight*.28));
+  sec.style.height=(innerHeight+K*S)+'px';dots.innerHTML='<i></i>'.repeat(K+1);last=-1}
+ layout();addEventListener('resize',layout);addEventListener('load',layout);
+ const top0=()=>scrollY+sec.getBoundingClientRect().top;
+ const cur=()=>clamp(Math.round(-sec.getBoundingClientRect().top/S),0,K);
+ const go=i=>{i=clamp(i,0,K);scrollTo({top:top0()+i*S+1,behavior:reduce?'auto':'smooth'})};
+ $('#sfN').addEventListener('click',()=>go(cur()+1));$('#sfP').addEventListener('click',()=>go(cur()-1));
+ addEventListener('wheel',e=>{if(!K||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;const r=sec.getBoundingClientRect(),d=e.deltaY>0?1:-1;
+  if(r.top>2||r.bottom<innerHeight-2)return; // not pinned yet / already past
+  const c=Math.round(-r.top/S);if((d>0&&c>=K)||(d<0&&c<=0))return; // let page continue at both ends
+  e.preventDefault();const now=performance.now();if(now<lock)return;lock=now+650;go(c+d)},{passive:false});
+ (function lp(){const r=sec.getBoundingClientRect(),i=clamp(Math.round(-r.top/S),0,K);
+  const tx=-M+Math.min(M,i*ST); // scroll down → track moves left to right, one card per step
+  if(x===null)x=tx;x+=(tx-x)*(reduce?1:.12);tr.style.transform=`translateX(${x.toFixed(1)}px)`;
+  const vis=M?tr.parentElement.clientWidth/tr.scrollWidth:1;bar.style.width=(vis*100)+'%';bar.style.left=(M?(1+x/M)*(1-vis)*100:0)+'%';
+  if(i!==last){last=i;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))}
+  requestAnimationFrame(lp)})();}
 
 /* ---------- leistungen: spotlight follows the mouse ---------- */
 $$('.bx').forEach(b=>b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')}));
