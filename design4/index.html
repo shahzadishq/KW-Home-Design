@@ -53,18 +53,18 @@ header nav a{font-size:13.5px;font-weight:600;padding:10px 18px;border-radius:99
 header nav a:hover{background:#fff;color:var(--ink)}
 @media(max-width:1060px){header nav{display:none}}
 
-/* HERO – membrane */
+/* HERO – stretch reveal */
 .hero{position:relative;height:100vh;min-height:720px;overflow:hidden;background:#000}
-.hz{position:absolute;inset:-3%;width:106%;height:106%}
+.hz{position:absolute;inset:-3%;overflow:hidden;background:#000}
+.hl{position:absolute;inset:0;clip-path:inset(0 0 0 100%);will-change:clip-path}
+.hl.on{clip-path:inset(0 0 0 0)}
+.hl img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform}
+.hl .edge{position:absolute;top:0;bottom:0;left:0;width:2px;background:linear-gradient(180deg,transparent,var(--red2) 30%,#fff 50%,var(--red2) 70%,transparent);box-shadow:0 0 24px 4px rgba(255,74,80,.55);opacity:0}
+.sheen{position:absolute;inset:-20% -40%;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.0) 44%,rgba(255,255,255,.16) 49%,rgba(255,255,255,.04) 51%,transparent 56%);mix-blend-mode:screen;transform:translateX(-60%);animation:sheen 9s cubic-bezier(.6,0,.3,1) 3s infinite}
+@keyframes sheen{0%{transform:translateX(-60%)}45%,100%{transform:translateX(60%)}}
 .hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,14,12,.82) 0%,rgba(16,14,12,.45) 45%,rgba(16,14,12,.05) 75%),linear-gradient(180deg,rgba(16,14,12,.55),transparent 25%,transparent 60%,rgba(16,14,12,.92))}
 .hero .orb{position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(220,15,22,.45),transparent 65%);left:-200px;bottom:-260px;filter:blur(20px);z-index:1;animation:orb 9s ease-in-out infinite alternate;pointer-events:none}
 @keyframes orb{to{transform:translate(120px,-60px) scale(1.15)}}
-.frame{position:absolute;inset:22px;pointer-events:none;z-index:3}
-.frame i{position:absolute;background:var(--red2)}
-.frame .t,.frame .b{height:1px;left:0;right:0}.frame .t{top:0;transform-origin:left}.frame .b{bottom:0;transform-origin:right}
-.frame .l,.frame .r{width:1px;top:0;bottom:0}.frame .l{left:0;transform-origin:bottom}.frame .r{right:0;transform-origin:top}
-.frame em{position:absolute;width:14px;height:14px;border:2px solid var(--red2);border-radius:50%;background:var(--ink)}
-.frame em:nth-of-type(1){left:-7px;top:-7px}.frame em:nth-of-type(2){right:-7px;top:-7px}.frame em:nth-of-type(3){left:-7px;bottom:-7px}.frame em:nth-of-type(4){right:-7px;bottom:-7px}
 .hc{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:70px;gap:34px}
 .htop{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:end}
 .hero h1{font-size:clamp(58px,min(9.4vw,14vh),168px);line-height:.9}
@@ -428,12 +428,12 @@ footer{background:#0A0908;padding:110px 0 36px;color:#8C827A;font-size:14px}
 <main>
 <!-- HERO -->
 <section class="hero" id="top">
-  <svg class="hz" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><filter id="membrane" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="7" result="n"/><feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="260" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
-    <image id="himg" href="../design2/img/k-gw8_7330.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice" filter="url(#membrane)"/>
-  </svg>
+  <div class="hz" aria-hidden="true">
+    <div class="hl on"><img src="../design2/img/k-gw8_7330.webp" alt=""><i class="edge"></i></div>
+    <div class="hl"><img src="../design2/img/k-gw8_7330.webp" alt=""><i class="edge"></i></div>
+    <i class="sheen"></i>
+  </div>
   <div class="veil"></div><div class="orb" aria-hidden="true"></div>
-  <div class="frame" aria-hidden="true"><i class="t"></i><i class="r"></i><i class="b"></i><i class="l"></i><em></em><em></em><em></em><em></em></div>
   <div class="wrap hc">
     <div class="htop">
       <h1 class="serif" aria-label="Gespannt. Glatt. Perfekt."><span class="w"><span class="chs">Gespannt.</span></span><span class="w"><span class="chs">Glatt.</span></span><span class="w"><span class="chs rd">Perfekt.</span></span></h1>
@@ -871,7 +871,7 @@ document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='
 
 /* ---------- motion (GSAP) ---------- */
 var ld=$('#ld');
-if(!window.gsap||reduce){if(ld)ld.remove();$('#disp').setAttribute('scale','0');return}
+if(!window.gsap||reduce){if(ld)ld.remove();return}
 document.documentElement.classList.add('js');
 gsap.registerPlugin(ScrollTrigger);
 var lenis=null;
@@ -883,35 +883,39 @@ $$('.chs').forEach(function(w){var t=w.textContent;w.textContent='';t.split('').
 gsap.set('.hero .ch',{yPercent:120,rotate:8});
 gsap.set('.h-in',{y:40,opacity:0});gsap.set('#hdr',{yPercent:-100});
 gsap.set('.split .line>span',{yPercent:110});
-gsap.set('.frame .t,.frame .b',{scaleX:0});gsap.set('.frame .l,.frame .r',{scaleY:0});gsap.set('.frame em',{scale:0});
 
-// membrane: disp scale driven by M.s
-var disp=$('#disp'),turb=$('#turb'),M={s:260,f:0.006},tm=$('#tm');
-function mem(){disp.setAttribute('scale',M.s.toFixed(1));turb.setAttribute('baseFrequency',M.f.toFixed(4)+' '+(M.f*3).toFixed(4));tm.style.transform='scaleX('+Math.max(0,1-M.s/260).toFixed(3)+')'}
-mem();
+// hero: foil-stretch reveal (photo opens from a thin line and tightens), wipe between slides, glossy sheen (CSS)
+var tm=$('#tm'),hls=$$('.hl'),hcur=0,hero=$('.hero');
+gsap.set(hls[0],{clipPath:'inset(49.5% 0% 49.5% 0%)'});gsap.set(hls[0].querySelector('img'),{scale:1.3});gsap.set(tm,{scaleX:0});
 var tl=gsap.timeline();
 tl.to('#ld .ln i',{scaleX:1,duration:1.2,ease:'power2.inOut'})
   .to('#ld',{opacity:0,duration:.6,onComplete:function(){ld.remove()}})
-  .to('.frame em',{scale:1,duration:.5,stagger:.06,ease:'back.out(3)'},'-=.2')
-  .to('.frame .t,.frame .b',{scaleX:1,duration:1.4,ease:'expo.inOut'},'<.1')
-  .to('.frame .l,.frame .r',{scaleY:1,duration:1.4,ease:'expo.inOut'},'<')
-  .to(M,{s:0,f:0.002,duration:2.6,ease:'expo.inOut',onUpdate:mem},'<')
-  .add(function(){$('#ldp')&&0},'<')
-  .to('.hero .ch',{yPercent:0,rotate:0,duration:1.2,stagger:.03,ease:'expo.out'},'-=1.5')
+  .to(hls[0],{clipPath:'inset(0% 0% 0% 0%)',duration:1.8,ease:'expo.inOut'},'-=.2')
+  .to(hls[0].querySelector('img'),{scale:1.08,duration:2.6,ease:'expo.out'},'<.2')
+  .to(tm,{scaleX:1,duration:2.2,ease:'expo.inOut'},'<')
+  .to('.hero .ch',{yPercent:0,rotate:0,duration:1.2,stagger:.03,ease:'expo.out'},'-=1.9')
   .to('.h-in',{y:0,opacity:1,duration:1,stagger:.12,ease:'expo.out'},'-=.9')
   .to('#hdr',{yPercent:0,duration:1,ease:'expo.out'},'-=1');
 
-// mouse ripple – speed makes the membrane wobble, then it re-tightens
-var lastX=0,lastY=0,hero=$('.hero'),settle=null;
-hero.addEventListener('mousemove',function(e){var v=Math.min(60,Math.hypot(e.clientX-lastX,e.clientY-lastY));lastX=e.clientX;lastY=e.clientY;if(tl.isActive())return;
-M.s=Math.min(70,M.s+v*.6);mem();if(settle)settle.kill();settle=gsap.to(M,{s:0,duration:1.6,ease:'elastic.out(1,.35)',onUpdate:mem});
-gsap.to('#himg',{x:(e.clientX/innerWidth-.5)*-24,y:(e.clientY/innerHeight-.5)*-16,duration:1.2,ease:'power3.out'})});
+// mouse: gentle parallax depth on the photo
+hero.addEventListener('mousemove',function(e){if(tl.isActive())return;
+gsap.to('.hl img',{x:(e.clientX/innerWidth-.5)*-26,y:(e.clientY/innerHeight-.5)*-18,duration:1.2,ease:'power3.out',overwrite:'auto'})});
 
-// hero slideshow: each change wobbles the membrane, swaps the photo at peak, then re-tightens
-var ths=$$('.th'),hi=0,hbar=null,himg=$('#himg');
-function hgo(n){if(n===hi)return;ths[hi].classList.remove('on');gsap.set(ths[hi].querySelector('i'),{scaleX:0});ths[n].classList.add('on');var src='../design2/img/'+ths[n].dataset.src+'.webp';hi=n;
-if(settle)settle.kill();gsap.timeline().to(M,{s:220,f:.009,duration:.55,ease:'power2.in',onUpdate:mem}).add(function(){himg.setAttribute('href',src)}).to(M,{s:0,f:.002,duration:1.8,ease:'expo.out',onUpdate:mem});
-gsap.fromTo('#himg',{scale:1.08,transformOrigin:'50% 50%'},{scale:1,duration:2.4,ease:'expo.out',delay:.5});hrun()}
+// hero slideshow: next photo is pulled across like a foil (wipe with a glowing edge), then settles
+var ths=$$('.th'),hi=0,hbar=null,busy=false;
+function hgo(n){if(n===hi||busy)return;busy=true;ths[hi].classList.remove('on');gsap.set(ths[hi].querySelector('i'),{scaleX:0});ths[n].classList.add('on');hi=n;
+var nx=hls[1-hcur],ox=hls[hcur],img=nx.querySelector('img'),edge=nx.querySelector('.edge');img.src='../design2/img/'+ths[n].dataset.src+'.webp';
+gsap.set(nx,{zIndex:2,clipPath:'inset(0% 0% 0% 100%)'});gsap.set(ox,{zIndex:1});
+gsap.timeline({onComplete:function(){ox.classList.remove('on');nx.classList.add('on');hcur=1-hcur;busy=false}})
+ .to(tm,{scaleX:0,duration:.5,ease:'power2.in'},0)
+ .set(edge,{opacity:1},0)
+ .to(nx,{clipPath:'inset(0% 0% 0% 0%)',duration:1.5,ease:'expo.inOut'},0)
+ .fromTo(img,{scale:1.25,xPercent:6},{scale:1.08,xPercent:0,duration:2.4,ease:'expo.out'},0)
+ .to(ox.querySelector('img'),{xPercent:-8,scale:1.14,duration:1.5,ease:'expo.inOut'},0)
+ .to(edge,{opacity:0,duration:.4},1.1)
+ .to(tm,{scaleX:1,duration:1.2,ease:'expo.out'},1)
+ .set(ox.querySelector('img'),{xPercent:0,scale:1.08});
+hrun()}
 function hrun(){if(hbar)hbar.kill();hbar=gsap.fromTo(ths[hi].querySelector('i'),{scaleX:0},{scaleX:1,duration:6,ease:'none',onComplete:function(){hgo((hi+1)%ths.length)}})}
 ths.forEach(function(t,i){t.addEventListener('click',function(){hgo(i)})});
 ths.forEach(function(t){var im=new Image();im.src='../design2/img/'+t.dataset.src+'.webp'});
