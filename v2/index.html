@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#171715" />
+  <meta name="theme-color" content="#0C0C0C" />
   <meta name="description" content="KW Home Design – Ihr Partner für Renovierung, Innenausbau und Modernisierung: Malerarbeiten, Spachtelarbeiten, Trockenbau, Türeneinbau, Bodenbeläge, Fliesenarbeiten, Spanndecken und Fenstermontage aus einer Hand." />
   <title>KW Home Design | Räume neu erleben</title>
 
@@ -14,22 +14,22 @@
 
   <style>
     :root {
-      --ink: #191917;
-      --ink-soft: #292925;
+      --ink: #0A0A0A;
+      --ink-soft: #191919;
       --muted: #77766f;
-      --paper: #f5f4f0;
-      --paper-2: #eeede7;
+      --paper: #F4F1EC;
+      --paper-2: #D9D2C8;
       --white: #fff;
-      --line: rgba(25,25,23,.13);
-      --red: #e21d2b;
-      --red-dark: #bd1521;
+      --line: rgba(14,14,14,.13);
+      --red: #DA1522;
+      --red-dark: #DA1522;
       --serif: Georgia, 'Times New Roman', serif;
       --sans: 'DM Sans', Arial, sans-serif;
       --display: 'Poppins', Arial, sans-serif;
       --head: 'Manrope', 'DM Sans', Arial, sans-serif;
       --container: 1240px;
       --ease: cubic-bezier(.2,.75,.25,1);
-      --shadow: 0 24px 70px rgba(18,18,16,.13);
+      --shadow: 0 24px 70px rgba(10,10,10,.13);
     }
 
     * { box-sizing: border-box; }
@@ -67,15 +67,15 @@
     /* Header – floating bar, always readable, sticky */
     .site-header { position: fixed; z-index: 1100; top: 0; left: 0; width: 100%; padding-top: 14px; pointer-events: none; transition: padding .35s var(--ease); }
     .site-header.scrolled { padding-top: 8px; }
-    .header-inner { pointer-events: auto; min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 14px 0 26px; border: 1px solid rgba(25,25,23,.06); border-radius: 18px; background: #fff; box-shadow: 0 16px 44px rgba(10,10,9,.2); transition: min-height .35s var(--ease), box-shadow .35s var(--ease); }
-    .site-header.scrolled .header-inner { min-height: 64px; box-shadow: 0 10px 30px rgba(10,10,9,.14); }
+    .header-inner { pointer-events: auto; min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 14px 0 26px; border: 1px solid rgba(14,14,14,.06); border-radius: 18px; background: #fff; box-shadow: 0 16px 44px rgba(10,10,10,.2); transition: min-height .35s var(--ease), box-shadow .35s var(--ease); }
+    .site-header.scrolled .header-inner { min-height: 64px; box-shadow: 0 10px 30px rgba(10,10,10,.14); }
     .brand { display: inline-flex; align-items: center; flex: 0 0 auto; width: 150px; transition: width .35s var(--ease); }
     .site-header.scrolled .brand { width: 128px; }
     .brand img { width: 100%; height: auto; max-height: 56px; object-fit: contain; }
     .main-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
     .main-nav a { position: relative; padding: 10px 14px; border-radius: 10px; color: var(--ink); font-family: var(--head); font-size: 14px; font-weight: 600; letter-spacing: -.005em; transition: color .25s, background .25s; }
     .main-nav a:hover { color: var(--red); }
-    .main-nav a.active { color: var(--red); background: rgba(226,29,43,.07); }
+    .main-nav a.active { color: var(--red); background: rgba(218,21,34,.07); }
     .main-nav a.nav-cta { display: none; }
     .header-action { flex: 0 0 auto; }
     .menu-toggle { display: none; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--ink); }
@@ -84,11 +84,11 @@
     .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
 
     /* Hero */
-    .hero { position: relative; min-height: min(820px, 100svh); min-height: max(700px, 100svh); display: flex; align-items: center; overflow: hidden; background: #1b1b19; color: #fff; }
+    .hero { position: relative; min-height: min(820px, 100svh); min-height: max(700px, 100svh); display: flex; align-items: center; overflow: hidden; background: #0F0F0F; color: #fff; }
     .hero-slides, .hero-slide { position: absolute; inset: 0; }
     .hero-slide { background-position: center; background-size: cover; opacity: 0; transform: scale(1.05); transition: opacity 1.25s ease, transform 7s linear; }
     .hero-slide.active { opacity: 1; transform: scale(1); }
-    .hero::after { position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(12,12,11,.78) 0%, rgba(12,12,11,.49) 47%, rgba(12,12,11,.09) 100%), linear-gradient(0deg, rgba(12,12,11,.36), transparent 38%); content: ''; }
+    .hero::after { position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(10,10,10,.78) 0%, rgba(10,10,10,.49) 47%, rgba(10,10,10,.09) 100%), linear-gradient(0deg, rgba(10,10,10,.36), transparent 38%); content: ''; }
     .hero-content {
       position: relative; z-index: 2;
       width: min(var(--container), calc(100% - 64px));
@@ -140,7 +140,7 @@
     .services-head .section-intro { max-width: 380px; margin-bottom: 4px; }
     .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .service-card { position: relative; min-height: 420px; overflow: hidden; background: #d8d5cc; color: #fff; isolation: isolate; }
-    .service-card::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(14,14,13,.84), rgba(14,14,13,.02) 74%); content: ''; transition: opacity .5s; }
+    .service-card::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(10,10,10,.84), rgba(10,10,10,.02) 74%); content: ''; transition: opacity .5s; }
     .service-card img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease), filter .7s; }
     .service-card:hover img { transform: scale(1.075); filter: saturate(1.1); }
     .service-card-content { position: absolute; right: 28px; bottom: 29px; left: 28px; }
@@ -161,13 +161,13 @@
     .feature-image .image-chip { position: absolute; right: 0; bottom: 44px; width: 178px; padding: 23px 22px; background: var(--red); color: #fff; }
     .image-chip strong { display: block; font-family: var(--display); font-size: 39px; font-weight: 500; letter-spacing: -.08em; }
     .image-chip span { display: block; margin-top: 5px; font-size: 10px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; }
-    .feature-copy .eyebrow { color: #ff6b72; }
+    .feature-copy .eyebrow { color: #DA1522; }
     .feature-copy .section-title { color: #fff; }
     .feature-copy .section-intro { color: rgba(255,255,255,.62); }
     .feature-list { display: grid; gap: 0; margin: 42px 0; padding: 0; list-style: none; }
     .feature-list li { display: flex; align-items: flex-start; gap: 18px; padding: 19px 0; border-top: 1px solid rgba(255,255,255,.14); }
     .feature-list li:last-child { border-bottom: 1px solid rgba(255,255,255,.14); }
-    .feature-list .tick { width: 22px; height: 22px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: rgba(226,29,43,.17); color: #ff6b72; font-size: 12px; }
+    .feature-list .tick { width: 22px; height: 22px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: rgba(218,21,34,.17); color: #DA1522; font-size: 12px; }
     .feature-list strong { display: block; font-size: 14px; font-weight: 600; }
     .feature-list small { display: block; margin-top: 5px; color: rgba(255,255,255,.58); font-size: 12px; line-height: 1.6; }
 
@@ -199,17 +199,19 @@
     .process-step:hover .step-arrow { transform: translate(3px,-3px); }
 
     /* CTA band */
-    .cta-band { position: relative; padding: 100px 0; overflow: hidden; background: var(--red); color: #fff; }
+    .cta-band { position: relative; padding: 100px 0; overflow: hidden; background: var(--ink); color: #fff; }
     .cta-band::before, .cta-band::after { position: absolute; content: ''; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; }
     .cta-band::before { top: -210px; right: 4%; width: 500px; height: 500px; }
     .cta-band::after { top: -145px; right: 8%; width: 370px; height: 370px; }
     .cta-band-inner { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
-    .cta-band .eyebrow { color: rgba(255,255,255,.8); }
-    .cta-band .eyebrow::before { background: #fff; }
+    .cta-band .eyebrow { color: var(--red); }
+    .cta-band .eyebrow::before { background: var(--red); }
     .cta-band h2 { max-width: 730px; margin: 17px 0 0; font-family: var(--display); font-size: clamp(37px, 5vw, 64px); font-weight: 500; letter-spacing: -.065em; line-height: 1.08; }
-    .cta-band .button { flex: 0 0 auto; background: #fff; color: var(--ink); }
-    .cta-band .button:hover { color: #fff; }
-    .cta-band .button .arrow, .cta-band .button:hover .arrow { background: var(--red); color: #fff; }
+    .cta-band .button { flex: 0 0 auto; background: var(--red); color: #fff; }
+    .cta-band .button::before { background: #fff; }
+    .cta-band .button:hover { color: var(--ink); }
+    .cta-band .button .arrow { background: rgba(255,255,255,.18); color: #fff; }
+    .cta-band .button:hover .arrow { background: var(--red); color: #fff; }
 
     /* Contact wizard */
     .contact { padding: 145px 0 150px; }
@@ -218,11 +220,11 @@
     .contact-info .section-intro { max-width: 390px; }
     .contact-details { display: grid; gap: 22px; margin-top: 44px; }
     .contact-detail { display: flex; gap: 15px; align-items: flex-start; }
-    .contact-icon { width: 44px; height: 44px; background: #fff; box-shadow: 0 6px 18px rgba(25,25,23,.06); flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--red); }
+    .contact-icon { width: 44px; height: 44px; background: #fff; box-shadow: 0 6px 18px rgba(14,14,14,.06); flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--red); }
     .contact-detail small { display: block; margin-bottom: 5px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
     .contact-detail strong, .contact-detail a { font-size: 14px; font-weight: 600; line-height: 1.7; }
     .contact-detail a:hover { color: var(--red); }
-    .wizard { position: relative; overflow: hidden; border: 1px solid rgba(25,25,23,.07); border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
+    .wizard { position: relative; overflow: hidden; border: 1px solid rgba(14,14,14,.07); border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
     .wizard-head { padding: 26px clamp(22px, 3.5vw, 40px) 24px; background: var(--ink); color: #fff; }
     .wizard-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; }
     .wizard-label { font-family: var(--display); font-size: 17px; font-weight: 500; letter-spacing: -.02em; }
@@ -244,42 +246,42 @@
     .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
     .choice { position: relative; }
     .choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-    .choice label { position: relative; min-height: 104px; display: grid; grid-template-columns: 44px minmax(0,1fr); align-items: center; gap: 14px; padding: 18px 46px 18px 16px; border: 1.5px solid #e8e7e1; border-radius: 14px; background: #fff; color: var(--ink); cursor: pointer; transition: border-color .25s, background .25s, transform .25s, box-shadow .25s; }
-    .choice label:hover { border-color: rgba(226,29,43,.45); background: #fffafa; }
-    .choice-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: #f4f2ed; color: var(--red); font-size: 20px; transition: background .25s; }
+    .choice label { position: relative; min-height: 104px; display: grid; grid-template-columns: 44px minmax(0,1fr); align-items: center; gap: 14px; padding: 18px 46px 18px 16px; border: 1.5px solid #D9D2C8; border-radius: 14px; background: #fff; color: var(--ink); cursor: pointer; transition: border-color .25s, background .25s, transform .25s, box-shadow .25s; }
+    .choice label:hover { border-color: rgba(218,21,34,.45); background: #fffafa; }
+    .choice-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: #F4F1EC; color: var(--red); font-size: 20px; transition: background .25s; }
     .choice-copy { min-width: 0; }
     .choice-copy strong { display: block; color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.3; }
     .choice-copy small { display: block; margin-top: 5px; color: #7d7b73; font-size: 13px; line-height: 1.45; }
     .choice label::after { position: absolute; top: 16px; right: 16px; width: 18px; height: 18px; border: 1.5px solid #c8c6be; border-radius: 50%; content: ''; transition: border .25s; }
-    .choice input:checked + label { border-color: var(--red); background: #fff8f8; box-shadow: 0 8px 22px rgba(226,29,43,.08); }
+    .choice input:checked + label { border-color: var(--red); background: #fff8f8; box-shadow: 0 8px 22px rgba(218,21,34,.08); }
     .choice input:checked + label .choice-icon { background: #ffe7e8; }
     .choice input:checked + label::after { border: 5px solid var(--red); }
-    .choice input:focus-visible + label { outline: 3px solid rgba(226,29,43,.25); outline-offset: 2px; }
+    .choice input:focus-visible + label { outline: 3px solid rgba(218,21,34,.25); outline-offset: 2px; }
     .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 16px; }
     .field { display: grid; gap: 8px; margin-bottom: 18px; }
     .field.full { grid-column: 1 / -1; }
     .field label { color: #4a4943; font-size: 13px; font-weight: 600; }
-    .field input, .field select, .field textarea { width: 100%; min-height: 52px; padding: 13px 15px; border: 1.5px solid #e5e4df; border-radius: 12px; outline: none; background: #fff; color: var(--ink); font-size: 15px; transition: border-color .25s, box-shadow .25s; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 52px; padding: 13px 15px; border: 1.5px solid #D9D2C8; border-radius: 12px; outline: none; background: #fff; color: var(--ink); font-size: 15px; transition: border-color .25s, box-shadow .25s; }
     .field select { padding-right: 42px; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23191917' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
     .field textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
     .field input::placeholder, .field textarea::placeholder { color: #a3a199; }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(226,29,43,.09); }
-    .wizard-nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 12px; padding-top: 24px; border-top: 1px solid #eeede8; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(218,21,34,.09); }
+    .wizard-nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 12px; padding-top: 24px; border-top: 1px solid #D9D2C8; }
     .wizard-back { padding: 12px 4px; border: 0; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; }
     .wizard-back { background: linear-gradient(var(--red), var(--red)) no-repeat left bottom 8px / 0 1.5px; transition: background-size .35s var(--ease), color .25s; }
     .wizard-back:hover { color: var(--red); background-size: 100% 1.5px; }
     .button:disabled { opacity: .45; cursor: not-allowed; }
     .privacy-note { margin: 18px 0 0; color: #8a887f; font-size: 12px; line-height: 1.65; }
-    .form-message { display: none; margin-top: 4px; padding: 13px 15px; border: 1px solid #f4d0d2; border-radius: 10px; background: #fff5f5; color: #9b1821; font-size: 14px; line-height: 1.5; }
+    .form-message { display: none; margin-top: 4px; padding: 13px 15px; border: 1px solid #f4d0d2; border-radius: 10px; background: #fff5f5; color: #DA1522; font-size: 14px; line-height: 1.5; }
     .form-message.show { display: block; }
     .success-state { display: none; padding: 40px 0; text-align: center; }
     .success-state.show { display: block; }
-    .success-icon { width: 60px; height: 60px; display: grid; place-items: center; margin: 0 auto 20px; border-radius: 50%; background: #edf5ec; color: #417a3c; font-size: 26px; }
+    .success-icon { width: 60px; height: 60px; display: grid; place-items: center; margin: 0 auto 20px; border-radius: 50%; background: #F4F1EC; color: #417a3c; font-size: 26px; }
     .success-state h3 { margin-bottom: 10px; }
     .success-state p { max-width: 400px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.7; }
 
     /* Footer */
-    .footer { padding: 75px 0 27px; background: #141412; color: #fff; }
+    .footer { padding: 75px 0 27px; background: #0A0A0A; color: #fff; }
     .footer-top { display: grid; grid-template-columns: 1.25fr .75fr .75fr 1fr; gap: 45px; padding-bottom: 62px; }
     .footer-logo { width: 190px; padding: 10px; background: #fff; }
     .footer-brand p { max-width: 300px; margin: 23px 0 0; color: rgba(255,255,255,.6); font-size: 15px; line-height: 1.75; }
@@ -301,7 +303,7 @@
     /* Floating buttons */
     .floating-contact { position: fixed; z-index: 1000; right: 26px; bottom: 25px; display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; border: 0; border-radius: 12px; background: var(--red); color: #fff; box-shadow: 0 10px 35px rgba(0,0,0,.2); font-family: var(--head); font-size: 14px; font-weight: 700; letter-spacing: 0; overflow: hidden; isolation: isolate; }
     .floating-contact .phone-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.18); font-size: 15px; }
-    .back-to-top { position: fixed; z-index: 999; right: 32px; bottom: 93px; width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid rgba(25,25,23,.15); border-radius: 50%; background: linear-gradient(var(--ink), var(--ink)) no-repeat bottom / 100% 0 rgba(255,255,255,.92); color: var(--ink); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .3s, transform .3s, background-size .4s var(--ease), color .3s; }
+    .back-to-top { position: fixed; z-index: 999; right: 32px; bottom: 93px; width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid rgba(14,14,14,.15); border-radius: 50%; background: linear-gradient(var(--ink), var(--ink)) no-repeat bottom / 100% 0 rgba(255,255,255,.92); color: var(--ink); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .3s, transform .3s, background-size .4s var(--ease), color .3s; }
     .back-to-top:hover { background-size: 100% 100%; color: #fff; }
     .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
@@ -328,7 +330,7 @@
       html { scroll-padding-top: 88px; }
       .container { width: calc(100% - 40px); }
       .hero { min-height: 760px; min-height: 100svh; }
-      .hero::after { background: linear-gradient(90deg, rgba(12,12,11,.78), rgba(12,12,11,.32)), linear-gradient(0deg, rgba(12,12,11,.4), transparent 45%); }
+      .hero::after { background: linear-gradient(90deg, rgba(10,10,10,.78), rgba(10,10,10,.32)), linear-gradient(0deg, rgba(10,10,10,.4), transparent 45%); }
       .hero-content { width: calc(100% - 48px); padding: 118px 16px 105px; }
       .hero h1 { max-width: 100%; }
       .hero h1 { font-size: clamp(49px, 13vw, 78px); }
@@ -419,7 +421,7 @@
       .main-nav { position: fixed; top: 72px; right: 0; bottom: 0; left: 0; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 20px 24px 32px; overflow-y: auto; background: var(--ink); visibility: hidden; transform: translateX(100%); transition: transform .4s var(--ease), visibility 0s .4s; }
       .main-nav.open { visibility: visible; transform: translateX(0); transition: transform .4s var(--ease); }
       .main-nav a, .main-nav a:hover, .main-nav a.active { padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.12); border-radius: 0; background: none; color: #fff; font-family: var(--display); font-size: 24px; font-weight: 500; letter-spacing: -.03em; }
-      .main-nav a.active { color: #ff6b72; }
+      .main-nav a.active { color: #DA1522; }
       .main-nav a.nav-cta, .main-nav a.nav-cta:hover { display: flex; justify-content: center; margin-top: 26px; padding: 17px 20px; border: 0; border-radius: 12px; background: var(--red); color: #fff; font-family: var(--head); font-size: 16px; font-weight: 700; letter-spacing: 0; }
     }
 
@@ -460,7 +462,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#start" aria-label="KW Home Design – Startseite">
-        <img src="https://kw-homedesign.de/assets/images/5/Logo-a09532eb.png" alt="KW Home Design Logo" />
+        <img src="../design2/img/kw-logo-farbig.svg" alt="KW Home Design Logo" />
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Hauptnavigation">
         <a href="#leistungen">Leistungen</a>
@@ -747,7 +749,7 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-top">
-        <div class="footer-brand"><a href="#start"><img class="footer-logo" src="https://kw-homedesign.de/assets/images/5/Logo-a09532eb.png" alt="KW Home Design Logo" loading="lazy" /></a><p>Ihr Partner für Renovierung, Innenausbau und Modernisierung. Acht Gewerke, ein Ansprechpartner. Mit Hand ans Werk!</p></div>
+        <div class="footer-brand"><a href="#start"><img class="footer-logo" src="../design2/img/kw-logo-farbig.svg" alt="KW Home Design Logo" loading="lazy" /></a><p>Ihr Partner für Renovierung, Innenausbau und Modernisierung. Acht Gewerke, ein Ansprechpartner. Mit Hand ans Werk!</p></div>
         <div><h4>Entdecken</h4><div class="footer-links"><a href="#leistungen">Leistungen</a><a href="#vorteile">Ihre Vorteile</a><a href="#referenzen">Einblicke</a><a href="#ablauf">So arbeiten wir</a><a href="#kontakt">Kontakt</a></div></div>
         <div><h4>Leistungen</h4><div class="footer-links"><a href="#leistungen">Malerarbeiten</a><a href="#leistungen">Spachtelarbeiten</a><a href="#leistungen">Trockenbau</a><a href="#leistungen">Türeneinbau</a><a href="#leistungen">Bodenbeläge</a><a href="#leistungen">Fliesenarbeiten</a><a href="#leistungen">Spanndecken</a><a href="#leistungen">Fenstermontage</a></div></div>
         <div class="footer-address"><h4>Kontakt</h4><p class="f-row"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><strong>KW Home Design GmbH & Co. KG</strong>Zollernring 12<br />72186 Empfingen</span></p><p class="f-row"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-6-6 19.5 19.5 0 0 1-3-8.5A2 2 0 0 1 3.3 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7.3 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><a href="tel:+4974852830609">+49 (0) 7485 2830 609</a></span></p><p class="f-row f-gap"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Starenweg 3<br />74251 Lehrensteinsfeld</span></p><p class="f-row"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-6-6 19.5 19.5 0 0 1-3-8.5A2 2 0 0 1 3.3 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7.3 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><a href="tel:+4971349069440">+49 (0) 7134 9069 440</a></span></p><p class="f-row f-gap"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span><span><a href="mailto:info@kw-homedesign.de">info@kw-homedesign.de</a></span></p></div>
