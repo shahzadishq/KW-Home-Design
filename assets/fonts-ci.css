@@ -1,0 +1,15 @@
+/* KW Home Design – Schriften laut CI (Outfit für Headlines/Zahlen, Inter für Text/Navigation/Buttons).
+ * Umschalten:  ./fonts.sh ci   oder   ./fonts.sh original  */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@200;300;400;500;600;700;800&display=swap');
+
+/* Montserrat-Designs (2, 4, 5, 6): Text = Inter, Headlines/Zahlen = Outfit */
+html[data-kw^="design"] body,html[data-kw^="design"] body *:not(svg):not(svg *){font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif!important}
+html[data-kw="design2"] :is(h1,h2,h3,h4,h5,.serif,.h2,.badge .c,.card h3,.fdone h3,.fq,.giant,.hz-end h3,.intro .big,.mnav a.l,.mq-track span,.st-big,.st-item h3,.step h3,.vbox .big,.cnt),html[data-kw="design2"] :is(h1,h2,h3,h4,h5,.serif,.h2,.badge .c,.card h3,.fdone h3,.fq,.giant,.hz-end h3,.intro .big,.mnav a.l,.mq-track span,.st-big,.st-item h3,.step h3,.vbox .big,.cnt) *{font-family:"Outfit",system-ui,sans-serif!important}
+html[data-kw="design4"] :is(h1,h2,h3,h4,h5,.serif,.h2,.clock .mid b,.done2 h3,.fs legend,.ftop .big,.lbcap b,.mq .tr,.panel .now h3,.pg .n,.qmv output,.rcap h3,.rcount span,.tile h3,.vb-h,.vb-it .n,.vb-it h3,.cnt),html[data-kw="design4"] :is(h1,h2,h3,h4,h5,.serif,.h2,.clock .mid b,.done2 h3,.fs legend,.ftop .big,.lbcap b,.mq .tr,.panel .now h3,.pg .n,.qmv output,.rcap h3,.rcount span,.tile h3,.vb-h,.vb-it .n,.vb-it h3,.cnt) *{font-family:"Outfit",system-ui,sans-serif!important}
+html[data-kw="design5"] :is(h1,h2,h3,h4,h5,.h1,.h2,.faq summary,.form h3,.ft .word,.intro .big,.menu ol a,.pa-it h3,.sc-txt h3,.surf-t),html[data-kw="design5"] :is(h1,h2,h3,h4,h5,.h1,.h2,.faq summary,.form h3,.ft .word,.intro .big,.menu ol a,.pa-it h3,.sc-txt h3,.surf-t) *{font-family:"Outfit",system-ui,sans-serif!important}
+html[data-kw="design6"] :is(h1,h2,h3,h4,h5,.h2,.bx h3,.cta .big,.eg-n b,.fdone h3,.fq2,.mnu a.l,.qa button,.ring .v,.stk .n,.stk h3,.tc .ttl,.us-badge b,.us-tx .big,.xp-tx,.cnt),html[data-kw="design6"] :is(h1,h2,h3,h4,h5,.h2,.bx h3,.cta .big,.eg-n b,.fdone h3,.fq2,.mnu a.l,.qa button,.ring .v,.stk .n,.stk h3,.tc .ttl,.us-badge b,.us-tx .big,.xp-tx,.cnt) *{font-family:"Outfit",system-ui,sans-serif!important}
+
+/* v2: Variablen */
+html[data-kw="v2"]{--sans:"Inter",system-ui,sans-serif;--head:"Inter",system-ui,sans-serif;--display:"Outfit",system-ui,sans-serif;--serif:"Outfit",system-ui,sans-serif}
+/* v3: Variablen */
+html[data-kw="v3"]{--sans:"Inter",system-ui,-apple-system,sans-serif;--serif:"Outfit",system-ui,sans-serif}
