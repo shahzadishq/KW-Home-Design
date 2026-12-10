@@ -13,3 +13,13 @@ html[data-kw="design6"] :is(h1,h2,h3,h4,h5,.h2,.bx h3,.cta .big,.eg-n b,.fdone h
 html[data-kw="v2"]{--sans:"Inter",system-ui,sans-serif;--head:"Inter",system-ui,sans-serif;--display:"Outfit",system-ui,sans-serif;--serif:"Outfit",system-ui,sans-serif}
 /* v3: Variablen */
 html[data-kw="v3"]{--sans:"Inter",system-ui,-apple-system,sans-serif;--serif:"Outfit",system-ui,sans-serif}
+/* Schnitte laut CI (S. 23): H1/H2 Outfit Light, H3/H4 Outfit Medium */
+html[data-kw] :is(h1,h2,.h1,.h2,.section-title,.vb-h){font-weight:300!important}
+html[data-kw] :is(h3,h4){font-weight:500!important}
+
+/* Buttons laut CI: Inter SemiBold, Versalien, Laufweite +14 % */
+html[data-kw] :is(.btn,.button,.floating-contact){font-family:"Inter",system-ui,sans-serif!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:.14em!important}
+
+/* Navigation laut CI: Inter SemiBold, Versalien */
+html[data-kw^="design"] #hdr nav a{font-weight:600!important;text-transform:uppercase!important;letter-spacing:.08em!important}
+@media (min-width:1001px){html[data-kw="v2"] .main-nav a:not(.nav-cta){font-weight:600!important;text-transform:uppercase!important;letter-spacing:.08em!important}}

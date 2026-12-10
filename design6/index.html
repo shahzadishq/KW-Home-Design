@@ -474,6 +474,9 @@ span.ic2>span{padding-top:6px}
 @media(max-width:520px){.ft-g{grid-template-columns:1fr}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv,.js .hero-c>*{opacity:1;transform:none}.ln>span{transform:none}.ld{display:none}.xp-tx span{opacity:1;filter:none}}
+
+/* CI: Logo digital mind. 120 px breit (Brand Book S. 14) */
+.logo img{height:67px!important;width:auto!important}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 </head>
@@ -575,7 +578,7 @@ span.ic2>span{padding-top:6px}
 <section class="sf" id="oberflaechen">
 <div class="sf-pin">
   <div class="wrap sec-hd">
-    <div><span class="eye rv">Spanndecken-Arten</span><h2 class="h2 rv"><span class="ln"><span>Neun Wege zur <em>perfekten Decke.</em></span></span></h2></div>
+    <div><span class="eye rv">Spanndecken-Arten</span><h2 class="h2 rv"><span class="ln"><span>Acht Wege zur <em>perfekten Decke.</em></span></span></h2></div>
     <div class="sf-ctl rv"><button class="rnd" id="sfP" aria-label="Zurück">←</button><button class="rnd" id="sfN" aria-label="Weiter">→</button></div>
   </div>
   <div class="sf-tr" id="sfTr"></div>
@@ -708,7 +711,7 @@ span.ic2>span{padding-top:6px}
 <footer class="ft">
   <div class="wrap">
     <div class="ft-g">
-      <div><img src="../design2/img/kw-logo-negativ.svg" alt="KW Home Design" style="height:42px;width:auto;margin-bottom:16px"><p>Ihr Partner für Renovierung, Innenausbau und Modernisierung. Mit Hand ans Werk!</p></div>
+      <div><img src="../design2/img/kw-logo-negativ.svg" alt="KW Home Design" style="height:78px;width:auto;margin-bottom:16px"><p>Ihr Partner für Renovierung, Innenausbau und Modernisierung. Mit Hand ans Werk!</p></div>
       <div><h4>Empfingen</h4><span class="ic2"><svg><use href="#i-pin"/></svg><span>Zollernring 12<br>72186 Empfingen</span></span><a class="ic2" href="tel:+4974852830609"><svg><use href="#i-tel"/></svg>07485 2830 609</a></div>
       <div><h4>Lehrensteinsfeld</h4><span class="ic2"><svg><use href="#i-pin"/></svg><span>Starenweg 3<br>74251 Lehrensteinsfeld</span></span><a class="ic2" href="tel:+4971349069440"><svg><use href="#i-tel"/></svg>07134 9069 440</a></div>
       <div><h4>Kontakt</h4><a class="ic2" href="mailto:info@kw-homedesign.de"><svg><use href="#i-mail"/></svg>info@kw-homedesign.de</a><p style="margin-top:6px">Malerarbeiten · Spachtelarbeiten<br>Trockenbau · Türeneinbau<br>Bodenbeläge · Fliesenarbeiten<br>Spanndecken · Fenstermontage</p></div>
@@ -815,8 +818,7 @@ addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEv
   ['Double Vision','img_0642','Zwei Optiken in einer Fläche – Decken mit Wow-Effekt.',['Zweifarbig','Individuell']],
   ['Perforiert','spanndecke-schwarz','Feine Perforation – eindrucksvoll in Kombination mit Licht.',['Perforation','Lichteffekte']],
   ['Leuchtdecke','img_20191220_124021','Licht direkt aus der Decke – mit LED-Lichtbändern und Leuchtflächen.',['LED','Stimmungslicht']],
-  ['Digital bedruckt','img_0668','Ihr Motiv auf der Decke – von Marmoroptik bis Himmel.',['Motivdruck','Marmor']],
-  ['Holzdecke','img_0632','Natürliche Wärme und Charakter über Kopf.',['Natürlich','Warm']]];
+  ['Digital bedruckt','img_0668','Ihr Motiv auf der Decke – von Marmoroptik bis Himmel.',['Motivdruck','Marmor']]];
  const tr=$('#sfTr'),bar=$('#sfBar'),sec=$('#oberflaechen');
  tr.innerHTML=T.map((t,i)=>`<article class="tc"><div class="im"><img src="${IMG(t[1])}" alt="Spanndecke ${t[0]}" loading="lazy" draggable="false"><span class="no">${String(i+1).padStart(2,'0')}</span><h3 class="ttl">${t[0]}</h3></div><p>${t[2]}</p><div class="chips">${t[3].map(c=>`<span>${c}</span>`).join('')}</div></article>`).join('');
  const max=()=>Math.max(0,tr.scrollWidth-tr.parentElement.clientWidth);

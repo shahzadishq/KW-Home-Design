@@ -524,6 +524,10 @@ html{overflow-x:clip}
   .stack{height:min(46svh,440px)!important}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* CI: Logo digital mind. 120 px breit (Brand Book S. 14) */
+.logo img{height:67px!important;width:auto!important}
+.f-cols .logo img{height:78px!important}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 </head>
@@ -707,7 +711,7 @@ html{overflow-x:clip}
         <h2 class="serif h2 split" style="margin-top:20px">Wir gestalten <em id="stword">Decken.</em></h2>
       </div>
       <div class="st-tabs" role="tablist" aria-label="Bereiche">
-        <button class="st-tab on" data-c="0" role="tab">Decke <sup>09</sup></button>
+        <button class="st-tab on" data-c="0" role="tab">Decke <sup>08</sup></button>
         <button class="st-tab" data-c="1" role="tab">Boden <sup>02</sup></button>
         <button class="st-tab" data-c="2" role="tab">Wand <sup>02</sup></button>
       </div>
@@ -1092,14 +1096,13 @@ ScrollTrigger.matchMedia({
       ['Double Vision','img_0642','Zwei Optiken in einer Fläche – für Decken mit echtem Wow-Effekt.',['Zweifarbig','Individuell','Wow-Effekt']],
       ['Perforierte Spanndecke','spanndecke-schwarz','Feine Perforation – besonders eindrucksvoll in Kombination mit Licht.',['Perforation','Lichteffekte','Modern']],
       ['Leuchtdecke','img_20191220_124021','Licht direkt aus der Decke – mit LED-Lichtbändern und Leuchtflächen.',['LED','Stimmungslicht','Blickfang']],
-      ['Digital bedruckt','img_0668','Ihr Motiv auf der Decke – von Marmoroptik bis Himmel.',['Motivdruck','Marmor','Individuell']],
-      ['Holzdecke','img_0632','Natürliche Wärme und Charakter über Kopf – handwerklich sauber montiert.',['Natürlich','Warm','Langlebig']]]},
+      ['Digital bedruckt','img_0668','Ihr Motiv auf der Decke – von Marmoroptik bis Himmel.',['Motivdruck','Marmor','Individuell']]]},
     {name:'Boden',word:'Böden.',items:[
-      ['Laminatboden','k-bathroom-1336167_1920','Nahezu jede Optik möglich, robust gegen Stöße und leicht zu reinigen – ideal auch für Allergiker.',['Viele Dekore','Robust','Pflegeleicht']],
-      ['Vinylboden','k-interior-2685518_1920','Sehr widerstandsfähig, rutschhemmend und lichtecht – dank Beschichtung auch für Küche und Bad geeignet.',['Rutschhemmend','Strapazierfähig','Küche & Bad']]]},
+      ['Laminat &amp; Vinyl','k-bathroom-1336167_1920','Böden, die gut aussehen und viel aushalten – sauber verlegt bis zur Sockelleiste.',['Laminat','Vinyl','Sockelleisten']],
+      ['Parkett','k-interior-2685518_1920','Natürliche Wärme unter den Füßen – verlegt auf einem ebenen, tragfähigen Untergrund.',['Parkett','Übergänge','Langlebig']]]},
     {name:'Wand',word:'Wände.',items:[
-      ['Tapetengestaltung','k-interior-3012218_1920','Tapete ist alles andere als langweilig – heute in unzähligen Farben und Mustern erhältlich.',['Farben','Muster','Individuell']],
-      ['Wandklinker','k-room-3051846_1920','Als Akzent in einer Ecke, rund um den Kamin oder über die ganze Wand – Klinker gibt Räumen Charakter.',['Akzentwand','Kamin','Ganze Wand']]]}
+      ['Malerarbeiten','k-interior-3012218_1920','Wände, Decken und Fassaden in sauber gezogener Linie – Anstriche, Lackierarbeiten, Tapezieren und Wandgestaltung.',['Anstriche','Lackierarbeiten','Tapezieren']],
+      ['Spachtelarbeiten','k-room-3051846_1920','Die Basis jeder guten Oberfläche: ebene Untergründe, glatte Übergänge, auch als dekorative Struktur.',['Glätten','Untergrund','Dekorativ']]]}
   ];
   const stage=$('#ststage'),list=$('#stlist'),btnBox=$('#stbtns'),num=$('#stn'),prog=$('#stp'),word=$('#stword'),tabs=$$('.st-tab');
   // alle Bilder einmal anlegen

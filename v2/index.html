@@ -454,7 +454,12 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
-  </style>
+  
+/* CI: Logo digital mind. 120 px breit (Brand Book S. 14) */
+.brand,.site-header.scrolled .brand{width:121px!important}
+.brand img{width:121px!important;height:auto!important;max-height:none!important}
+.footer-logo{width:190px;padding:0!important;background:none!important}
+</style>
 <link rel="stylesheet" href="../assets/fonts.css">
 </head>
 <body>
@@ -643,15 +648,16 @@
     <section class="process" id="ablauf">
       <div class="container process-layout">
         <div class="process-intro reveal">
-          <span class="eyebrow">Einfach zum neuen Raumgefühl</span>
-          <h2 class="section-title">Von der Idee<br />bis zum <em>Wow.</em></h2>
-          <p class="section-intro">Ein gutes Projekt beginnt mit einem Gespräch. Wir hören zu, schauen uns Ihre Wünsche an und finden gemeinsam die passende Lösung.</p>
+          <span class="eyebrow">So arbeiten wir</span>
+          <h2 class="section-title">Ein Projekt.<br />Kein <em>Stückwerk.</em></h2>
+          <p class="section-intro">Die Leistungen greifen ineinander: Wer spachtelt, bereitet das Streichen vor. Wer Trockenbau stellt, schafft Raum für Decke, Tür und Boden. Deshalb denken wir jedes Projekt als Ganzes.</p>
           <a class="button button-dark" href="#kontakt" style="margin-top:30px">Jetzt Projekt starten <span class="arrow">↗</span></a>
         </div>
         <div class="process-steps">
-          <div class="process-step reveal"><span class="process-number">01</span><div><h3>Sie erzählen uns von Ihrer Idee</h3><p>Was möchten Sie verändern? Welche Räume sollen neu gestaltet werden? Teilen Sie uns Ihre Wünsche ganz unkompliziert mit.</p></div><span class="step-arrow">↗</span></div>
-          <div class="process-step reveal delay-1"><span class="process-number">02</span><div><h3>Wir finden die passende Lösung</h3><p>Gemeinsam sprechen wir über Materialien, Oberflächen und Gestaltungsmöglichkeiten – abgestimmt auf Ihr Zuhause.</p></div><span class="step-arrow">↗</span></div>
-          <div class="process-step reveal delay-2"><span class="process-number">03</span><div><h3>Aus Planung wird Realität</h3><p>Nach der Abstimmung setzen wir Ihr Vorhaben fachgerecht um und achten auf einen sauberen, reibungslosen Ablauf.</p></div><span class="step-arrow">↗</span></div>
+          <div class="process-step reveal"><span class="process-number">01</span><div><h3>Beratung</h3><p>Wir hören zu, sehen uns den Raum an und klären Wünsche und Budget.</p></div><span class="step-arrow">↗</span></div>
+          <div class="process-step reveal delay-1"><span class="process-number">02</span><div><h3>Planung</h3><p>Reihenfolge der Gewerke, Material und Termine werden aufeinander abgestimmt.</p></div><span class="step-arrow">↗</span></div>
+          <div class="process-step reveal delay-2"><span class="process-number">03</span><div><h3>Ausführung</h3><p>Unser Team arbeitet sauber, präzise und ohne unnötige Leerlaufzeiten.</p></div><span class="step-arrow">↗</span></div>
+          <div class="process-step reveal delay-3"><span class="process-number">04</span><div><h3>Übergabe</h3><p>Gemeinsame Abnahme. Sie erhalten ein Ergebnis, kein Stückwerk.</p></div><span class="step-arrow">↗</span></div>
         </div>
       </div>
     </section>
@@ -694,7 +700,7 @@
                 <h3>Was möchten Sie verändern?</h3>
                 <p class="wizard-note">Wählen Sie die Leistung, für die Sie sich interessieren.</p>
                 <div class="choice-grid">
-                  <div class="choice"><input type="radio" name="service" id="service-1" value="Malerarbeiten" /><label for="service-1"><span class="choice-icon">🖌</span><span class="choice-copy"><strong>Malerarbeiten</strong><small>Anstriche, Lack, Tapete</small></span></label></div>
+                  <div class="choice"><input type="radio" name="service" id="service-1" value="Malerarbeiten" /><label for="service-1"><span class="choice-icon">🖌</span><span class="choice-copy"><strong>Malerarbeiten</strong><small>Anstriche, Lack, Tapezieren</small></span></label></div>
                   <div class="choice"><input type="radio" name="service" id="service-2" value="Spachtelarbeiten" /><label for="service-2"><span class="choice-icon">◢</span><span class="choice-copy"><strong>Spachtelarbeiten</strong><small>Glätten &amp; Strukturen</small></span></label></div>
                   <div class="choice"><input type="radio" name="service" id="service-3" value="Trockenbau" /><label for="service-3"><span class="choice-icon">▦</span><span class="choice-copy"><strong>Trockenbau</strong><small>Wände, Decken, Vouten</small></span></label></div>
                   <div class="choice"><input type="radio" name="service" id="service-4" value="Türeneinbau" /><label for="service-4"><span class="choice-icon">🚪</span><span class="choice-copy"><strong>Türeneinbau</strong><small>Zargen &amp; Türblätter</small></span></label></div>
@@ -750,7 +756,7 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-top">
-        <div class="footer-brand"><a href="#start"><img class="footer-logo" src="../design2/img/kw-logo-farbig.svg" alt="KW Home Design Logo" loading="lazy" /></a><p>Ihr Partner für Renovierung, Innenausbau und Modernisierung. Acht Gewerke, ein Ansprechpartner. Mit Hand ans Werk!</p></div>
+        <div class="footer-brand"><a href="#start"><img class="footer-logo" src="../design2/img/kw-logo-negativ.svg" alt="KW Home Design Logo" loading="lazy" /></a><p>Ihr Partner für Renovierung, Innenausbau und Modernisierung. Acht Gewerke, ein Ansprechpartner. Mit Hand ans Werk!</p></div>
         <div><h4>Entdecken</h4><div class="footer-links"><a href="#leistungen">Leistungen</a><a href="#vorteile">Ihre Vorteile</a><a href="#referenzen">Einblicke</a><a href="#ablauf">So arbeiten wir</a><a href="#kontakt">Kontakt</a></div></div>
         <div><h4>Leistungen</h4><div class="footer-links"><a href="#leistungen">Malerarbeiten</a><a href="#leistungen">Spachtelarbeiten</a><a href="#leistungen">Trockenbau</a><a href="#leistungen">Türeneinbau</a><a href="#leistungen">Bodenbeläge</a><a href="#leistungen">Fliesenarbeiten</a><a href="#leistungen">Spanndecken</a><a href="#leistungen">Fenstermontage</a></div></div>
         <div class="footer-address"><h4>Kontakt</h4><p class="f-row"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><strong>KW Home Design GmbH & Co. KG</strong>Zollernring 12<br />72186 Empfingen</span></p><p class="f-row"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-6-6 19.5 19.5 0 0 1-3-8.5A2 2 0 0 1 3.3 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7.3 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><a href="tel:+4974852830609">+49 (0) 7485 2830 609</a></span></p><p class="f-row f-gap"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Starenweg 3<br />74251 Lehrensteinsfeld</span></p><p class="f-row"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-6-6 19.5 19.5 0 0 1-3-8.5A2 2 0 0 1 3.3 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7.3 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><a href="tel:+4971349069440">+49 (0) 7134 9069 440</a></span></p><p class="f-row f-gap"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span><span><a href="mailto:info@kw-homedesign.de">info@kw-homedesign.de</a></span></p></div>
