@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KW Home Design – Spanndecken, die Räume verwandeln</title>
-<meta name="description" content="KW Home Design – Spanndecken und Raumausstattung aus Empfingen und Lehrensteinsfeld. Konfigurieren Sie Ihre neue Decke live. 15 Jahre Herstellergarantie, Einbau meist an einem Tag.">
+<title>KW Home Design – Renovierung, Innenausbau &amp; Modernisierung</title>
+<meta name="description" content="KW Home Design – Renovierung, Innenausbau und Modernisierung aus Empfingen und Lehrensteinsfeld: Malerarbeiten, Spachtelarbeiten, Trockenbau, Türeneinbau, Bodenbeläge, Fliesenarbeiten, Spanndecken und Fenstermontage aus einer Hand.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
@@ -222,9 +222,9 @@ header nav a:hover{background:#fff;color:var(--ink)}
 .tile .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .6s}
 .tile:hover .tags{max-height:80px;opacity:1}
 .tile .tags span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14)}
-.t1{grid-column:span 4;grid-row:span 2}.t2{grid-column:span 2;grid-row:span 2}.t3{grid-column:span 2}.t4{grid-column:span 2}.t5{grid-column:span 2}.t6{grid-column:span 6;grid-row:span 1}
+.t1{grid-column:span 4;grid-row:span 2}.t2{grid-column:span 2;grid-row:span 2}.t3,.t4,.t5,.t6,.t7,.t8{grid-column:span 2}
 .t6 img{object-position:50% 60%}
-@media(max-width:900px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:240px}.t1,.t2,.t3,.t4,.t5,.t6{grid-column:span 2;grid-row:span 1}}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:240px}.t1,.t2,.t3,.t4,.t5,.t6,.t7,.t8{grid-column:span 1;grid-row:span 1}.t1{grid-column:span 2}}
 
 /* REFERENCES SHOWCASE */
 .refs{background:linear-gradient(180deg,var(--ink),#1A1613);padding:150px 0 130px}
@@ -348,6 +348,8 @@ form.mf{padding:44px 48px;display:flex;flex-direction:column;min-height:620px}
 .fs legend{font-size:clamp(26px,2.4vw,34px);margin-bottom:22px;line-height:1.15;color:var(--dark)}
 .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .ro{cursor:pointer;position:relative}
+.rooms-sm{margin-bottom:22px}.rooms-sm .ro span{padding:14px 16px;gap:10px;font-size:14px}.rooms-sm .ro svg{width:26px;height:26px}
+.ob-wrap{margin-top:24px}.ob-wrap[hidden]{display:none}.ob-h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 .ro input,.osw input{position:absolute;opacity:0}
 .ro span{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:20px;border-radius:18px;border:2px solid #EDE7E0;font-weight:700;font-size:15px;transition:border-color .3s,background .3s,transform .3s,box-shadow .3s}
 .ro svg{width:34px;height:34px;color:var(--muted);transition:color .3s}
@@ -444,14 +446,14 @@ footer{background:#0A0908;padding:110px 0 36px;color:#8C827A;font-size:14px}
     <div class="htop">
       <h1 class="serif" aria-label="Gespannt. Glatt. Perfekt."><span class="w"><span class="chs">Gespannt.</span></span><span class="w"><span class="chs">Glatt.</span></span><span class="w"><span class="chs rd">Perfekt.</span></span></h1>
       <div class="hside h-in">
-        <div class="eyebrow">Spanndecken &amp; Raumausstattung</div>
-        <p>Wir spannen Ihre neue Decke einfach unter die alte – faltenfrei, in jeder Farbe und Oberfläche. Ohne Abriss, ohne Schmutz, meist an einem Tag.</p>
-        <div class="ctas"><a class="btn b-red mag" href="#konfigurator">Decke konfigurieren <span class="ar">→</span></a><a class="btn b-ghost mag" href="#anfrage">Beratung anfragen</a></div>
+        <div class="eyebrow">Renovierung · Innenausbau · Modernisierung</div>
+        <p>Acht Gewerke aus einer Hand: Maler- und Spachtelarbeiten, Trockenbau, Türen, Bodenbeläge, Fliesen, Spanndecken und Fenstermontage – präzise, sauber und zuverlässig ausgeführt.</p>
+        <div class="ctas"><a class="btn b-red mag" href="#leistungen">Unsere Leistungen <span class="ar">→</span></a><a class="btn b-ghost mag" href="#anfrage">Beratung anfragen</a></div>
       </div>
     </div>
     <div class="hbar h-in">
-      <span><b>15</b>Jahre Herstellergarantie</span>
-      <span><b>1</b>Tag Einbauzeit</span>
+      <span><b>8</b>Leistungen aus einer Hand</span>
+      <span><b>1</b>Ansprechpartner pro Projekt</span>
       <span><b>2</b>Standorte in Baden-Württemberg</span>
       <span class="tension" aria-hidden="true">Spannung <span class="meter"><i id="tm"></i></span></span>
       <div class="thumbs" role="group" aria-label="Bilder wechseln">
@@ -464,9 +466,9 @@ footer{background:#0A0908;padding:110px 0 36px;color:#8C827A;font-size:14px}
   </div>
 </section>
 
-<div class="mq" aria-label="Oberflächen"><div class="tr" id="mq">
-  <span>Satin</span><span class="s">✦</span><span class="o">Lack</span><span class="s">✦</span><span>Matt</span><span class="s">✦</span><span class="o">Akustik</span><span class="s">✦</span><span>Double Vision</span><span class="s">✦</span><span class="o">Perforiert</span><span class="s">✦</span><span>Leuchtdecken</span><span class="s">✦</span><span class="o">Digitaldruck</span><span class="s">✦</span>
-  <span>Satin</span><span class="s">✦</span><span class="o">Lack</span><span class="s">✦</span><span>Matt</span><span class="s">✦</span><span class="o">Akustik</span><span class="s">✦</span><span>Double Vision</span><span class="s">✦</span><span class="o">Perforiert</span><span class="s">✦</span><span>Leuchtdecken</span><span class="s">✦</span><span class="o">Digitaldruck</span><span class="s">✦</span>
+<div class="mq" aria-label="Unsere Leistungen"><div class="tr" id="mq">
+  <span>Malerarbeiten</span><span class="s">✦</span><span class="o">Spachtelarbeiten</span><span class="s">✦</span><span>Trockenbau</span><span class="s">✦</span><span class="o">Türeneinbau</span><span class="s">✦</span><span>Bodenbeläge</span><span class="s">✦</span><span class="o">Fliesenarbeiten</span><span class="s">✦</span><span>Spanndecken</span><span class="s">✦</span><span class="o">Fenstermontage</span><span class="s">✦</span>
+  <span>Malerarbeiten</span><span class="s">✦</span><span class="o">Spachtelarbeiten</span><span class="s">✦</span><span>Trockenbau</span><span class="s">✦</span><span class="o">Türeneinbau</span><span class="s">✦</span><span>Bodenbeläge</span><span class="s">✦</span><span class="o">Fliesenarbeiten</span><span class="s">✦</span><span>Spanndecken</span><span class="s">✦</span><span class="o">Fenstermontage</span><span class="s">✦</span>
 </div></div>
 
 <!-- CONFIGURATOR -->
@@ -540,16 +542,18 @@ footer{background:#0A0908;padding:110px 0 36px;color:#8C827A;font-size:14px}
 <section class="svc" id="leistungen">
   <div class="wrap">
     <div class="head">
-      <div style="display:flex;flex-direction:column;gap:22px"><div class="eyebrow rv">Leistungen</div><h2 class="serif h2 split"><span class="line"><span>Decke. Boden.</span></span><span class="line"><span>Wand. <span style="color:var(--red2)">Alles aus einer Hand.</span></span></span></h2></div>
-      <p class="rv">Vom ersten Gespräch bis zum fertigen Raum – jede Fläche mit derselben Sorgfalt.</p>
+      <div style="display:flex;flex-direction:column;gap:22px"><div class="eyebrow rv">Leistungen</div><h2 class="serif h2 split"><span class="line"><span>Acht Gewerke.</span></span><span class="line"><span><span style="color:var(--red2)">Alles aus einer Hand.</span></span></span></h2></div>
+      <p class="rv">Vom Spachteln bis zum Fenster: Unsere Leistungen greifen ineinander – präzise, sauber, zuverlässig.</p>
     </div>
     <div class="bento">
-      <a class="tile t1 rv" href="#konfigurator" data-cursor="view"><img src="../design2/img/img_0642.webp" alt="Glänzende Spanndecke" loading="lazy"><div class="in"><div><small>Deckendesign</small><h3>Spanndecken</h3><div class="tags"><span>Satin</span><span>Lack</span><span>Matt</span><span>Akustik</span><span>Leuchtdecken</span><span>Digitaldruck</span></div></div><span class="pl" aria-hidden="true">↗</span></div></a>
-      <a class="tile t2 rv" href="#anfrage" data-cursor="view"><img src="../design2/img/img_0632.webp" alt="Holzdecke" loading="lazy"><div class="in"><div><small>Deckendesign</small><h3>Holzdecken</h3><div class="tags"><span>Natürlich</span><span>Warm</span></div></div><span class="pl" aria-hidden="true">↗</span></div></a>
-      <a class="tile t3 rv" href="#anfrage" data-cursor="view"><img src="../design2/img/k-bathroom-1336167_1920.webp" alt="Laminatboden" loading="lazy"><div class="in"><div><small>Bodendesign</small><h3>Laminat</h3></div><span class="pl" aria-hidden="true">↗</span></div></a>
-      <a class="tile t4 rv" href="#anfrage" data-cursor="view"><img src="../design2/img/k-interior-2685518_1920.webp" alt="Vinylboden" loading="lazy"><div class="in"><div><small>Bodendesign</small><h3>Vinylboden</h3></div><span class="pl" aria-hidden="true">↗</span></div></a>
-      <a class="tile t5 rv" href="#anfrage" data-cursor="view"><img src="../design2/img/k-interior-3012218_1920.webp" alt="Tapetengestaltung" loading="lazy"><div class="in"><div><small>Wanddesign</small><h3>Tapeten</h3></div><span class="pl" aria-hidden="true">↗</span></div></a>
-      <a class="tile t6 rv" href="#anfrage" data-cursor="view"><img src="../design2/img/k-room-3051846_1920.webp" alt="Wandverklinkung" loading="lazy"><div class="in"><div><small>Wanddesign</small><h3>Wandverklinkung – der echte Klinker-Look, modern umgesetzt.</h3></div><span class="pl" aria-hidden="true">↗</span></div></a>
+      <a class="tile t1 rv" href="#konfigurator" data-svc="Spanndecken" data-cursor="view"><img src="../design2/img/img_0642.webp" alt="Glänzende Spanndecke" loading="lazy"><div class="in"><div><small>Decke &amp; Öffnung</small><h3>Spanndecken</h3><div class="tags"><span>Satin</span><span>Lack</span><span>Matt</span><span>Akustik</span><span>Beleuchtung</span><span>Einbau in 1 Tag</span></div></div><span class="pl" aria-hidden="true">↗</span></div></a>
+      <a class="tile t2 rv" href="#anfrage" data-svc="Malerarbeiten" data-cursor="view"><img src="../design2/img/k-interior-2685518_1920.webp" alt="Treppenhaus mit frisch gestrichenen Wänden" loading="lazy"><div class="in"><div><small>Fläche &amp; Oberfläche</small><h3>Malerarbeiten</h3><div class="tags"><span>Innen- &amp; Außenanstriche</span><span>Lackierarbeiten</span><span>Tapezieren</span></div></div><span class="pl" aria-hidden="true">↗</span></div></a>
+      <a class="tile t3 rv" href="#anfrage" data-svc="Spachtelarbeiten" data-cursor="view"><img src="../design2/img/img_0645.webp" alt="Glatte Wand- und Deckenflächen" loading="lazy"><div class="in"><div><small>Fläche &amp; Oberfläche</small><h3>Spachtelarbeiten</h3><div class="tags"><span>Glätten</span><span>Untergrund</span><span>Dekorativ</span></div></div><span class="pl" aria-hidden="true">↗</span></div></a>
+      <a class="tile t4 rv" href="#anfrage" data-svc="Trockenbau" data-cursor="view"><img src="../design2/img/img_20191220_124021.webp" alt="Abgehängte Decke mit Lichtvoute" loading="lazy"><div class="in"><div><small>Fläche &amp; Oberfläche</small><h3>Trockenbau</h3><div class="tags"><span>Wände</span><span>Abgehängte Decken</span><span>Lichtvouten</span></div></div><span class="pl" aria-hidden="true">↗</span></div></a>
+      <a class="tile t5 rv" href="#anfrage" data-svc="Türeneinbau" data-cursor="view"><img src="../design2/img/kw-homedesign-gw8_7332.webp" alt="Moderner Wohnbereich" loading="lazy"><div class="in"><div><small>Ausbau &amp; Belag</small><h3>Türeneinbau</h3><div class="tags"><span>Innentüren &amp; Zargen</span><span>Schiebetüren</span></div></div><span class="pl" aria-hidden="true">↗</span></div></a>
+      <a class="tile t6 rv" href="#anfrage" data-svc="Bodenbeläge" data-cursor="view"><img src="../design2/img/k-room-3051846_1920.webp" alt="Wohnraum mit neuem Bodenbelag" loading="lazy"><div class="in"><div><small>Ausbau &amp; Belag</small><h3>Bodenbeläge</h3><div class="tags"><span>Laminat &amp; Vinyl</span><span>Parkett</span><span>Sockelleisten</span></div></div><span class="pl" aria-hidden="true">↗</span></div></a>
+      <a class="tile t7 rv" href="#anfrage" data-svc="Fliesenarbeiten" data-cursor="view"><img src="../design2/img/k-bathroom-1336167_1920.webp" alt="Helles Bad mit Fliesen" loading="lazy"><div class="in"><div><small>Ausbau &amp; Belag</small><h3>Fliesenarbeiten</h3><div class="tags"><span>Wand- &amp; Bodenfliesen</span><span>Bad &amp; Küche</span><span>Abdichten</span></div></div><span class="pl" aria-hidden="true">↗</span></div></a>
+      <a class="tile t8 rv" href="#anfrage" data-svc="Fenstermontage" data-cursor="view"><img src="../design2/img/ref-img-20190113-wa0020.webp" alt="Wohnraum mit neuen Fenstern" loading="lazy"><div class="in"><div><small>Decke &amp; Öffnung</small><h3>Fenstermontage</h3><div class="tags"><span>Einbau &amp; Austausch</span><span>Abdichtung</span></div></div><span class="pl" aria-hidden="true">↗</span></div></a>
     </div>
   </div>
 </section>
@@ -559,7 +563,7 @@ footer{background:#0A0908;padding:110px 0 36px;color:#8C827A;font-size:14px}
   <div class="wrap">
     <div class="rhead">
       <div style="display:flex;flex-direction:column;gap:22px"><div class="eyebrow rv">Referenzen</div><h2 class="serif h2 split"><span class="line"><span>Räume, die wir</span></span><span class="line"><span style="color:var(--red2)">verwandelt haben.</span></span></h2></div>
-      <div class="rcount rv" aria-hidden="true"><span id="rcN">01</span><i></i><span>12</span></div>
+      <div class="rcount rv" aria-hidden="true"><span id="rcN">01</span><i></i><span>16</span></div>
     </div>
     <div class="rshow rv">
       <div class="rstage" id="rstage" data-cursor="view">
@@ -575,16 +579,20 @@ footer{background:#0A0908;padding:110px 0 36px;color:#8C827A;font-size:14px}
       <div class="rrail" id="rrail" role="group" aria-label="Projekte">
         <button class="rt on" data-i="0" aria-label="Gastraum: Hochglanz-Spanndecke"><img src="../design2/img/img_0678.webp" alt="" loading="lazy"><span><b>01</b>Gastraum</span></button>
         <button class="rt" data-i="1" aria-label="Wohnraum: Schwarz mit Spots"><img src="../design2/img/spanndecke-schwarz.webp" alt="" loading="lazy"><span><b>02</b>Wohnraum</span></button>
-        <button class="rt" data-i="2" aria-label="Showroom: Marmor-Digitaldruck"><img src="../design2/img/img_0668.webp" alt="" loading="lazy"><span><b>03</b>Showroom</span></button>
-        <button class="rt" data-i="3" aria-label="Bar: Schwarz-Rot mit Spots"><img src="../design2/img/1.webp" alt="" loading="lazy"><span><b>04</b>Bar</span></button>
-        <button class="rt" data-i="4" aria-label="Wohnzimmer: Weiß mit Einbauspots"><img src="../design2/img/img_20191216_203021.webp" alt="" loading="lazy"><span><b>05</b>Wohnzimmer</span></button>
-        <button class="rt" data-i="5" aria-label="Flur: LED-Linie in Rot"><img src="../design2/img/7.webp" alt="" loading="lazy"><span><b>06</b>Flur</span></button>
-        <button class="rt" data-i="6" aria-label="Wohnküche: Weiß Hochglanz"><img src="../design2/img/ref-gw8_7328.webp" alt="" loading="lazy"><span><b>07</b>Wohnküche</span></button>
-        <button class="rt" data-i="7" aria-label="Showroom: Hochglanz mit Logo-Wand"><img src="../design2/img/img_0673.webp" alt="" loading="lazy"><span><b>08</b>Showroom</span></button>
-        <button class="rt" data-i="8" aria-label="Wohnraum: Glanz mit Leuchten"><img src="../design2/img/ref-gw8_7331.webp" alt="" loading="lazy"><span><b>09</b>Wohnraum</span></button>
-        <button class="rt" data-i="9" aria-label="Büro: Weiß matt"><img src="../design2/img/img_0664.webp" alt="" loading="lazy"><span><b>10</b>Büro</span></button>
-        <button class="rt" data-i="10" aria-label="Leuchtdecke: Indirekte LED-Linie"><img src="../design2/img/img_20191220_124021.webp" alt="" loading="lazy"><span><b>11</b>Leuchtdecke</span></button>
-        <button class="rt" data-i="11" aria-label="Detail: Leuchten in der Spanndecke"><img src="../design2/img/leuchten.webp" alt="" loading="lazy"><span><b>12</b>Detail</span></button>
+        <button class="rt" data-i="2" aria-label="Bad: Fliesen &amp; Renovierung"><img src="../design2/img/k-bathroom-1336167_1920.webp" alt="" loading="lazy"><span><b>03</b>Bad</span></button>
+        <button class="rt" data-i="3" aria-label="Showroom: Marmor-Digitaldruck"><img src="../design2/img/img_0668.webp" alt="" loading="lazy"><span><b>04</b>Showroom</span></button>
+        <button class="rt" data-i="4" aria-label="Bar: Schwarz-Rot mit Spots"><img src="../design2/img/1.webp" alt="" loading="lazy"><span><b>05</b>Bar</span></button>
+        <button class="rt" data-i="5" aria-label="Treppenhaus: Malerarbeiten"><img src="../design2/img/k-interior-2685518_1920.webp" alt="" loading="lazy"><span><b>06</b>Treppenhaus</span></button>
+        <button class="rt" data-i="6" aria-label="Wohnzimmer: Weiß mit Einbauspots"><img src="../design2/img/img_20191216_203021.webp" alt="" loading="lazy"><span><b>07</b>Wohnzimmer</span></button>
+        <button class="rt" data-i="7" aria-label="Flur: LED-Linie in Rot"><img src="../design2/img/7.webp" alt="" loading="lazy"><span><b>08</b>Flur</span></button>
+        <button class="rt" data-i="8" aria-label="Wohnraum: Bodenbelag &amp; Anstrich"><img src="../design2/img/k-room-3051846_1920.webp" alt="" loading="lazy"><span><b>09</b>Wohnraum</span></button>
+        <button class="rt" data-i="9" aria-label="Wohnküche: Weiß Hochglanz"><img src="../design2/img/ref-gw8_7328.webp" alt="" loading="lazy"><span><b>10</b>Wohnküche</span></button>
+        <button class="rt" data-i="10" aria-label="Showroom: Hochglanz mit Logo-Wand"><img src="../design2/img/img_0673.webp" alt="" loading="lazy"><span><b>11</b>Showroom</span></button>
+        <button class="rt" data-i="11" aria-label="Wohnraum: Trockenbau mit Lichtvoute"><img src="../design2/img/k-interior-3012218_1920.webp" alt="" loading="lazy"><span><b>12</b>Wohnraum</span></button>
+        <button class="rt" data-i="12" aria-label="Wohnraum: Glanz mit Leuchten"><img src="../design2/img/ref-gw8_7331.webp" alt="" loading="lazy"><span><b>13</b>Wohnraum</span></button>
+        <button class="rt" data-i="13" aria-label="Büro: Weiß matt"><img src="../design2/img/img_0664.webp" alt="" loading="lazy"><span><b>14</b>Büro</span></button>
+        <button class="rt" data-i="14" aria-label="Leuchtdecke: Indirekte LED-Linie"><img src="../design2/img/img_20191220_124021.webp" alt="" loading="lazy"><span><b>15</b>Leuchtdecke</span></button>
+        <button class="rt" data-i="15" aria-label="Detail: Leuchten in der Spanndecke"><img src="../design2/img/leuchten.webp" alt="" loading="lazy"><span><b>16</b>Detail</span></button>
       </div>
     </div>
     <div style="display:flex;justify-content:center;margin-top:46px" class="rv"><a class="btn b-ghost mag" href="https://www.kw-homedesign.de/referenzen.html">Alle Referenzen ansehen <span class="ar">→</span></a></div>
@@ -641,27 +649,41 @@ footer{background:#0A0908;padding:110px 0 36px;color:#8C827A;font-size:14px}
 <section class="ask" id="anfrage">
   <div class="glow1" aria-hidden="true"></div><div class="glow2" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="ahead"><div class="eyebrow rv">Kostenlose Anfrage</div><h2 class="serif h2 split"><span class="line"><span>In 60 Sekunden zur</span></span><span class="line"><span style="color:var(--red2)">neuen Decke.</span></span></h2><p class="rv">Drei kurze Schritte – wir melden uns mit einem unverbindlichen Angebot.</p></div>
+    <div class="ahead"><div class="eyebrow rv">Kostenlose Anfrage</div><h2 class="serif h2 split"><span class="line"><span>In 60 Sekunden zu</span></span><span class="line"><span style="color:var(--red2)">Ihrem Angebot.</span></span></h2><p class="rv">Drei kurze Schritte – wir melden uns mit einem unverbindlichen Angebot.</p></div>
     <div class="fcard rv">
       <aside class="fsum">
         <img src="../design2/img/ref-gw8_7328.webp" alt="" class="fbg" loading="lazy">
         <div class="fsum-in">
           <div class="eyebrow" style="color:#fff">Ihre Anfrage</div>
           <ul class="sumlist">
+            <li><small>Leistung</small><b id="sL">–</b></li>
             <li><small>Raum</small><b id="sR">Wohnzimmer</b></li>
             <li><small>Fläche</small><b id="sQ">25 m²</b></li>
             <li><small>Oberfläche</small><b id="sO">Hochglanz</b></li>
             <li><small>Kontakt</small><b id="sK">–</b></li>
           </ul>
-          <div class="trust"><span>✓ Kostenlos &amp; unverbindlich</span><span>✓ 15 Jahre Herstellergarantie</span><span>✓ Einbau meist an einem Tag</span></div>
+          <div class="trust"><span>✓ Kostenlos &amp; unverbindlich</span><span>✓ 8 Leistungen aus einer Hand</span><span>✓ Ein Ansprechpartner pro Projekt</span></div>
           <div class="fcontact"><a class="ln" href="tel:+4974852830609"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Empfingen · 07485 2830 609</a><a class="ln" href="tel:+4971349069440"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Lehrensteinsfeld · 07134 9069 440</a><a class="ln" href="mailto:info@kw-homedesign.de"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>info@kw-homedesign.de</a></div>
         </div>
       </aside>
       <form class="mf" id="mf" novalidate>
-        <ol class="steps2" aria-hidden="true"><li class="on"><b>1</b>Raum</li><li><b>2</b>Decke</li><li><b>3</b>Kontakt</li></ol>
+        <ol class="steps2" aria-hidden="true"><li class="on"><b>1</b>Leistung</li><li><b>2</b>Raum</li><li><b>3</b>Kontakt</li></ol>
         <input type="hidden" id="ob" name="ob" value="Hochglanz">
-        <fieldset class="fs on" data-s="0"><legend class="serif">Welcher Raum bekommt die neue Decke?</legend>
+        <fieldset class="fs on" data-s="0"><legend class="serif">Was dürfen wir für Sie tun?</legend>
           <div class="rooms">
+          <label class="ro"><input type="radio" name="leistung" value="Malerarbeiten"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="13" height="6" rx="1.5"/><path d="M17 6h3v5h-8v3"/><rect x="10.5" y="14" width="3" height="7" rx="1"/></svg>Malerarbeiten</span></label>
+          <label class="ro"><input type="radio" name="leistung" value="Spachtelarbeiten"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16l-2 5H6z"/><path d="M12 11v4"/><rect x="10.5" y="15" width="3" height="6" rx="1"/></svg>Spachtelarbeiten</span></label>
+          <label class="ro"><input type="radio" name="leistung" value="Trockenbau"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M9 4v16M15 4v16M3 12h18"/></svg>Trockenbau</span></label>
+          <label class="ro"><input type="radio" name="leistung" value="Türeneinbau"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M15 12h.01"/><path d="M3 21h18"/></svg>Türeneinbau</span></label>
+          <label class="ro"><input type="radio" name="leistung" value="Bodenbeläge"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12"/><path d="M3 10h18M3 14h18M9 6v4M15 10v4M7 14v4M17 14v4"/></svg>Bodenbeläge</span></label>
+          <label class="ro"><input type="radio" name="leistung" value="Fliesenarbeiten"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Fliesenarbeiten</span></label>
+          <label class="ro"><input type="radio" name="leistung" value="Spanndecken"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18"/><path d="M5 7c2 3 12 3 14 0"/><circle cx="8" cy="14" r="1.4"/><circle cx="16" cy="14" r="1.4"/></svg>Spanndecken</span></label>
+          <label class="ro"><input type="radio" name="leistung" value="Fenstermontage"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>Fenstermontage</span></label>
+          <label class="ro"><input type="radio" name="leistung" value="Mehrere Gewerke"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>Mehrere Gewerke</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="fs" data-s="1"><legend class="serif">Welcher Raum – und wie groß?</legend>
+          <div class="rooms rooms-sm">
           <label class="ro"><input type="radio" name="raum" value="Wohnzimmer" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5"/><path d="M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 18h18M5 18v2M19 18v2"/></svg>Wohnzimmer</span></label>
           <label class="ro"><input type="radio" name="raum" value="Küche"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="1"/><path d="M3 14h18M8 10V4h8v6M10 7h4"/></svg>Küche</span></label>
           <label class="ro"><input type="radio" name="raum" value="Bad"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0"/><path d="M7 20l-1 2M17 20l1 2"/></svg>Bad</span></label>
@@ -669,13 +691,12 @@ footer{background:#0A0908;padding:110px 0 36px;color:#8C827A;font-size:14px}
           <label class="ro"><input type="radio" name="raum" value="Büro / Gewerbe"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>Büro / Gewerbe</span></label>
           <label class="ro"><input type="radio" name="raum" value="Mehrere Räume"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Mehrere Räume</span></label>
           </div>
-        </fieldset>
-        <fieldset class="fs" data-s="1"><legend class="serif">Wie groß – und welche Oberfläche?</legend>
           <div class="qm">
             <div class="qmv"><output id="qmo">25</output><span>m²</span></div>
             <label class="sr" for="qm">Fläche in Quadratmetern</label><input type="range" id="qm" name="qm" min="5" max="150" value="25">
             <div class="qchips"><button type="button" data-q="12">≈ Bad</button><button type="button" data-q="18">≈ Schlafzimmer</button><button type="button" data-q="30">≈ Wohnzimmer</button><button type="button" data-q="80">Ganze Etage</button></div>
           </div>
+          <div class="ob-wrap" id="obWrap"><p class="ob-h">Oberfläche Ihrer Spanndecke</p>
           <div class="sws">
           <label class="osw"><input type="radio" name="obr" value="Matt"><span><i class="sq m-matt"></i>Matt</span></label>
           <label class="osw"><input type="radio" name="obr" value="Satin"><span><i class="sq m-satin"></i>Satin</span></label>
@@ -685,7 +706,7 @@ footer{background:#0A0908;padding:110px 0 36px;color:#8C827A;font-size:14px}
           <label class="osw"><input type="radio" name="obr" value="Leuchtdecke"><span><i class="sq m-licht"></i>Leuchtdecke</span></label>
           <label class="osw"><input type="radio" name="obr" value="Digitaldruck"><span><i class="sq m-druck"></i>Digitaldruck</span></label>
           <label class="osw"><input type="radio" name="obr" value="Akustik"><span><i class="sq m-akustik"></i>Akustik</span></label>
-          </div>
+          </div></div>
         </fieldset>
         <fieldset class="fs" data-s="2"><legend class="serif">Wie erreichen wir Sie?</legend>
           <div class="flds">
@@ -708,12 +729,12 @@ footer{background:#0A0908;padding:110px 0 36px;color:#8C827A;font-size:14px}
 
 <footer>
   <div class="wrap">
-    <div class="ftop"><a href="#top" aria-label="Nach oben"><img src="../design2/img/logo-light.webp" alt="KW Home Design – Mit Hand ans Werk!"></a><div class="big">Ihr starker Partner für Spanndecken <span>und Raumausstattung.</span></div></div>
+    <div class="ftop"><a href="#top" aria-label="Nach oben"><img src="../design2/img/logo-light.webp" alt="KW Home Design – Mit Hand ans Werk!"></a><div class="big">Ihr Partner für Renovierung, <span>Innenausbau und Modernisierung.</span></div></div>
     <div class="fcols">
       <div><h4>Unternehmen</h4><span class="ln"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>KW Home Design GmbH &amp; Co. KG</span><a class="ln" href="mailto:info@kw-homedesign.de"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>info@kw-homedesign.de</a></div>
       <div><h4>Empfingen</h4><span class="ln"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Zollernring 12<br>72186 Empfingen</span></span><a class="ln" href="tel:+4974852830609"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>07485 2830 609</a></div>
       <div><h4>Lehrensteinsfeld</h4><span class="ln"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Starenweg 3<br>74251 Lehrensteinsfeld</span></span><a class="ln" href="tel:+4971349069440"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>07134 9069 440</a></div>
-      <div><h4>Leistungen</h4>Spanndecken · Holzdecken<br>Laminat · Vinylboden<br>Tapeten · Wandverklinkung</div>
+      <div><h4>Leistungen</h4>Malerarbeiten · Spachtelarbeiten<br>Trockenbau · Türeneinbau<br>Bodenbeläge · Fliesenarbeiten<br>Spanndecken · Fenstermontage</div>
     </div>
     <div class="fbot"><span>© KW Home Design</span><span style="display:flex;gap:22px"><a href="https://www.kw-homedesign.de/impressum.html">Impressum</a><a href="https://www.kw-homedesign.de/datenschutz.html">Datenschutz</a><a href="https://www.kw-homedesign.de/agb.html">AGB</a></span></div>
   </div>
@@ -777,31 +798,35 @@ $('#cGo').addEventListener('click',function(){if(window.syncOb)syncOb(MATS[cur][
 
 /* ---------- form ---------- */
 var fs=$$('.fs'),fstep=0,sl=$$('.steps2 li'),qm=$('#qm'),qmo=$('#qmo'),mf=$('#mf');
-function sumUpd(){var f=new FormData(mf);$('#sR').textContent=f.get('raum')||'–';$('#sQ').textContent=qm.value+' m²';$('#sO').textContent=$('#ob').value||'–';var k=[f.get('nm'),f.get('tel')||f.get('em')].filter(Boolean).join(' · ');$('#sK').textContent=k||'–'}
+function sumUpd(){var f=new FormData(mf);var L=f.get('leistung');$('#sL').textContent=L||'–';var sp=!L||L==='Spanndecken'||L==='Mehrere Gewerke';$('#obWrap').hidden=!sp;$('#sO').closest('li').style.display=sp?'':'none';$('#sR').textContent=f.get('raum')||'–';$('#sQ').textContent=qm.value+' m²';$('#sO').textContent=$('#ob').value||'–';var k=[f.get('nm'),f.get('tel')||f.get('em')].filter(Boolean).join(' · ');$('#sK').textContent=k||'–'}
 function setQ(v){qm.value=v;qmo.textContent=v;sumUpd()}
 qm.addEventListener('input',function(){qmo.textContent=qm.value;sumUpd()});
 $$('.qchips button').forEach(function(b){b.addEventListener('click',function(){var from=+qm.value,to=+b.dataset.q;if(window.gsap){var o={v:from};gsap.to(o,{v:to,duration:.6,ease:'power2.out',onUpdate:function(){setQ(Math.round(o.v))}})}else setQ(to)})});
 $$('input[name=obr]').forEach(function(r){r.addEventListener('change',function(){$('#ob').value=r.value;sumUpd()})});
-window.syncOb=function(v){$('#ob').value=v;var base=v.split(' + ')[0];$$('input[name=obr]').forEach(function(r){r.checked=r.value===base});sumUpd()};
+window.syncOb=function(v){$('#ob').value=v;var sl=$('input[name=leistung][value="Spanndecken"]');if(sl&&!$('input[name=leistung]:checked'))sl.checked=true;var base=v.split(' + ')[0];$$('input[name=obr]').forEach(function(r){r.checked=r.value===base});sumUpd()};
 mf.addEventListener('input',sumUpd);mf.addEventListener('change',sumUpd);
 function show(n){fs.forEach(function(f,i){f.classList.toggle('on',i===n)});sl.forEach(function(l,i){l.classList.toggle('on',i===n);l.classList.toggle('ok',i<n)});
 $('#fBack').style.visibility=n?'visible':'hidden';$('#fNt').textContent=n===2?'Anfrage senden':'Weiter';fstep=n;
 if(window.gsap)gsap.fromTo(fs[n].children,{y:24,opacity:0},{y:0,opacity:1,duration:.6,stagger:.06,ease:'expo.out'})}
+function alert0(){var fsx=fs[0];var e=fsx.querySelector('.ferr0');if(!e){e=document.createElement('p');e.className='ferr ferr0';fsx.appendChild(e)}e.textContent='Bitte wählen Sie eine Leistung aus.'}
+$$('input[name=leistung]').forEach(function(r){r.addEventListener('click',function(){var e=fs[0].querySelector('.ferr0');if(e)e.textContent='';sumUpd();setTimeout(function(){if(fstep===0&&r.checked)show(1)},280)})});
+$$('[data-svc]').forEach(function(a){a.addEventListener('click',function(){var r=$('input[name=leistung][value="'+a.dataset.svc+'"]');if(r){r.checked=true;sumUpd()}})});
 show(0);sumUpd();
 $('#fBack').addEventListener('click',function(){if(fstep>0)show(fstep-1)});
 mf.addEventListener('submit',function(e){e.preventDefault();
+if(fstep===0&&!$('input[name=leistung]:checked')){$('#ferr').textContent='';alert0();return}
 if(fstep<2){show(fstep+1);return}
 var err=$('#ferr'),nm=$('#nm');$$('.fl').forEach(function(x){x.classList.remove('bad')});err.textContent='';
 if(!nm.value.trim()){nm.parentNode.classList.add('bad');err.textContent='Bitte geben Sie Ihren Namen an.';nm.focus();return}
 if(!$('#tel').value.trim()&&!$('#em').value.trim()){$('#tel').parentNode.classList.add('bad');$('#em').parentNode.classList.add('bad');err.textContent='Bitte Telefon oder E-Mail angeben, damit wir Sie erreichen.';$('#tel').focus();return}
 if(!$('#cons').checked){err.textContent='Bitte stimmen Sie der Datenverarbeitung zu.';$('#cons').focus();return}
-var f=new FormData(mf),body='Raum: '+f.get('raum')+'\nFläche: '+qm.value+' m²\nOberfläche: '+$('#ob').value+'\n\nName: '+f.get('nm')+'\nTelefon: '+(f.get('tel')||'-')+'\nE-Mail: '+(f.get('em')||'-')+'\nPLZ/Ort: '+(f.get('ort')||'-')+'\n\n'+(f.get('msg')||'');
-location.href='mailto:info@kw-homedesign.de?subject='+encodeURIComponent('Anfrage Spanndecke – '+f.get('raum')+', '+qm.value+' m²')+'&body='+encodeURIComponent(body);
+var f=new FormData(mf),L=f.get('leistung')||'-',sp=L==='Spanndecken'||L==='Mehrere Gewerke',body='Leistung: '+L+'\nRaum: '+f.get('raum')+'\nFläche: '+qm.value+' m²'+(sp?'\nOberfläche Spanndecke: '+$('#ob').value:'')+'\n\nName: '+f.get('nm')+'\nTelefon: '+(f.get('tel')||'-')+'\nE-Mail: '+(f.get('em')||'-')+'\nPLZ/Ort: '+(f.get('ort')||'-')+'\n\n'+(f.get('msg')||'');
+location.href='mailto:info@kw-homedesign.de?subject='+encodeURIComponent('Anfrage '+L+' – '+f.get('raum')+', '+qm.value+' m²')+'&body='+encodeURIComponent(body);
 fs.forEach(function(x){x.classList.remove('on')});$('#fnav').style.display='none';$('.steps2').style.display='none';$('#done').classList.add('on');
 if(window.gsap){var c=$('#dc'),pth=$('#dp'),lc=c.getTotalLength(),lp=pth.getTotalLength();gsap.fromTo(c,{strokeDasharray:lc,strokeDashoffset:lc},{strokeDashoffset:0,duration:.8,ease:'power2.out'});gsap.fromTo(pth,{strokeDasharray:lp,strokeDashoffset:lp},{strokeDashoffset:0,duration:.5,delay:.6,ease:'power2.out'});gsap.fromTo('#done h3,#done p',{y:20,opacity:0},{y:0,opacity:1,stagger:.1,delay:.7,duration:.6})}});
 
 /* ---------- references showcase ---------- */
-var R=[["img_0678", "Gastraum", "Hochglanz-Spanndecke"], ["spanndecke-schwarz", "Wohnraum", "Schwarz mit Spots"], ["img_0668", "Showroom", "Marmor-Digitaldruck"], ["1", "Bar", "Schwarz-Rot mit Spots"], ["img_20191216_203021", "Wohnzimmer", "Weiß mit Einbauspots"], ["7", "Flur", "LED-Linie in Rot"], ["ref-gw8_7328", "Wohnküche", "Weiß Hochglanz"], ["img_0673", "Showroom", "Hochglanz mit Logo-Wand"], ["ref-gw8_7331", "Wohnraum", "Glanz mit Leuchten"], ["img_0664", "Büro", "Weiß matt"], ["img_20191220_124021", "Leuchtdecke", "Indirekte LED-Linie"], ["leuchten", "Detail", "Leuchten in der Spanndecke"]];
+var R=[["img_0678", "Gastraum", "Hochglanz-Spanndecke"], ["spanndecke-schwarz", "Wohnraum", "Schwarz mit Spots"], ["k-bathroom-1336167_1920", "Bad", "Fliesen & Renovierung"], ["img_0668", "Showroom", "Marmor-Digitaldruck"], ["1", "Bar", "Schwarz-Rot mit Spots"], ["k-interior-2685518_1920", "Treppenhaus", "Malerarbeiten"], ["img_20191216_203021", "Wohnzimmer", "Weiß mit Einbauspots"], ["7", "Flur", "LED-Linie in Rot"], ["k-room-3051846_1920", "Wohnraum", "Bodenbelag & Anstrich"], ["ref-gw8_7328", "Wohnküche", "Weiß Hochglanz"], ["img_0673", "Showroom", "Hochglanz mit Logo-Wand"], ["k-interior-3012218_1920", "Wohnraum", "Trockenbau mit Lichtvoute"], ["ref-gw8_7331", "Wohnraum", "Glanz mit Leuchten"], ["img_0664", "Büro", "Weiß matt"], ["img_20191220_124021", "Leuchtdecke", "Indirekte LED-Linie"], ["leuchten", "Detail", "Leuchten in der Spanndecke"]];
 var rimgs=$('#rimgs'),rts=$$('.rt'),ri=0,rT=null,rpI=$('#rpI');
 R.forEach(function(r,i){var d=document.createElement('div');d.className='ri'+(i===0?' on':'');d.innerHTML='<img src="../design2/img/'+r[0]+'.webp" alt="'+r[1]+': '+r[2]+'"'+(i>1?' loading="lazy"':'')+' draggable="false">';rimgs.appendChild(d)});
 var ris=$$('.ri',rimgs);
