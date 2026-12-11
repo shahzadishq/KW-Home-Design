@@ -1047,13 +1047,14 @@ HQ.forEach(function(h){L.circle(h.ll,{radius:100000,color:'#DA1522',weight:1.5,d
 CITIES.forEach(function(c){L.marker([c[1],c[2]],{icon:L.divIcon({className:'',html:'<div class="kw-city"></div>',iconSize:[12,12],iconAnchor:[6,6]})}).bindTooltip(c[0],{className:'ct',direction:'top',offset:[0,-8]}).addTo(m)});
 var mk=HQ.map(function(h,i){return L.marker(h.ll,{zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="kw-pin"><span class="pulse"></span><span class="b"></span><span class="t">0'+(i+1)+'</span></div>',iconSize:[46,58],iconAnchor:[23,58],popupAnchor:[0,-54]})}).bindPopup('<div class="pop"><b>'+h.n+'</b>'+h.adr+'<br><a href="'+h.route+'" target="_blank" rel="noopener">'+(h.lbl||'Route planen →')+'</a></div>').addTo(m)});
 function wide(){return innerWidth>760}
-function all(){$$('.ga-card').forEach(function(c){c.classList.remove('on')});if(wide())m.flyToBounds(BOUNDS,{paddingTopLeft:[420,30],paddingBottomRight:[30,30],duration:reduce?0:1.4});else m.flyToBounds(BOUNDS,{padding:[20,20],duration:reduce?0:1.4})}
+function all(){$$('.ga-card').forEach(function(c){c.classList.remove('on')});if(wide())m.flyToBounds(BOUNDS,{paddingTopLeft:[420,30],paddingBottomRight:[30,30],duration:reduce?0:1.4});else m.flyToBounds(BOUNDS,{padding:[14,14],duration:reduce?0:1.4})}
 $$('.ga-card').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a'))return;var i=+c.dataset.i;$$('.ga-card').forEach(function(x){x.classList.toggle('on',x===c)});
  var z=HQ[i].z||14,p=m.project(HQ[i].ll,z).add(L.point(wide()?[-200,0]:[0,0])),t=m.unproject(p,z);if(reduce)m.setView(t,z);else m.flyTo(t,z,{duration:1.6});setTimeout(function(){mk[i].openPopup()},reduce?0:1700)});
  c.addEventListener('keydown',function(e){if(e.key==='Enter')c.click()})});
 document.getElementById('gaAll').addEventListener('click',all);
 m.fitBounds(BOUNDS,{padding:[20,20]});
-setTimeout(function(){m.invalidateSize();if(wide())m.fitBounds(BOUNDS,{paddingTopLeft:[420,30],paddingBottomRight:[30,30]})},150);
+function refit(){m.invalidateSize();if(wide())m.fitBounds(BOUNDS,{paddingTopLeft:[420,30],paddingBottomRight:[30,30]});else m.fitBounds(BOUNDS,{padding:[14,14]})}
+setTimeout(refit,150);addEventListener('load',refit);var rzT;addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(refit,250)});
 if('ResizeObserver' in window)new ResizeObserver(function(){m.invalidateSize()}).observe(box);
 })();
 </script>

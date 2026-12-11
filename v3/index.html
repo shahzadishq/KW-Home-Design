@@ -400,15 +400,20 @@ footer .fc:hover .fci{background:var(--red);color:#fff}
 .flogo{background:none!important;padding:0!important;border-radius:0!important}
 .flogo img{height:78px!important}
 
-/* Sticky-Header: kompakte Pill (Logo + CTA) beim Scrollen */
-header.nav .container{transition:max-width .55s var(--ease),height .4s var(--ease),margin .55s var(--ease),padding .55s var(--ease),background-color .4s,box-shadow .4s,border-radius .4s}
-header.nav .menu{transition:opacity .3s var(--ease),visibility .3s}
-header.nav.scrolled{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:transparent!important;box-shadow:none!important;pointer-events:none}
-header.nav.scrolled .container{pointer-events:auto;max-width:430px;height:72px;margin:12px 0 0 max(20px,calc((100vw - var(--max))/2 + 32px));padding:0 10px 0 22px;gap:22px;background:#F4F1EC;border-radius:18px;box-shadow:0 14px 34px -14px rgba(10,10,10,.35),0 0 0 1px rgba(10,10,10,.06)}
-header.nav.scrolled .logo img{height:52px!important}
-header.nav.scrolled .menu{opacity:0;visibility:hidden;position:absolute;pointer-events:none}
-header.nav.scrolled + main{margin-top:0}
-@media (max-width:1100px){header.nav.scrolled .container{max-width:none;width:auto;margin:10px 16px 0;padding:0 10px 0 18px}header.nav.scrolled .menu.open{opacity:1;visibility:visible;position:fixed;pointer-events:auto}}
+
+/* Sticky-Header: schrumpft beim Scrollen fließend zur Pill (wie Referenz) */
+header.nav.kw-scrub,header.nav.kw-scrub.scrolled{transition:none;border-color:transparent!important;box-shadow:none!important}
+header.nav.kw-scrub .container{transition:none;will-change:max-width,margin,height}
+header.nav.kw-scrub .menu{transition:none}
+header.nav.kw-scrub .logo img{transition:none}
+header.nav.kw-scrub .nav-cta{white-space:nowrap;flex-shrink:0}
+header.nav.kw-scrub .logo{flex-shrink:0}
+header.nav.kw-pill{pointer-events:none}
+header.nav.kw-pill .container{pointer-events:auto}
+/* Hero bewegt sich mit */
+.hero .roof-line{transform-origin:right center}
+.float-card{translate:0 var(--fy,0px)}
+@media (max-width:1100px){header.nav.kw-pill .menu.open{opacity:1!important;visibility:visible!important;pointer-events:auto}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 </head>
@@ -1087,6 +1092,32 @@ header.nav.scrolled + main{margin-top:0}
     window.location.href='mailto:info@kw-homedesign.de?subject='+encodeURIComponent('Projektanfrage über die Website')+'&body='+encodeURIComponent(body);
   }
   show(1);
+})();
+
+/* Sticky-Header-Scrub + Hero-Bewegung */
+(()=>{const nav=document.getElementById('nav');if(!nav)return;const box=nav.querySelector('.container'),menu=nav.querySelector('.menu'),logo=nav.querySelector('.logo img'),cta=nav.querySelector('.nav-cta');
+ const hero=document.querySelector('.hero'),line=hero&&hero.querySelector('.roof-line'),vis=hero&&hero.querySelector('.hv-main'),cards=hero?[...hero.querySelectorAll('.float-card')]:[];
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;nav.classList.add('kw-scrub');
+ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,lerp=(a,b,t)=>a+(b-a)*t;let raf=0;
+ function draw(){raf=0;const y=scrollY,W=innerWidth,mob=W<=1100,p=Math.min(1,Math.max(0,y/(mob?160:280))),e=RM?(p>0?1:0):ease(p);
+  const full=Math.min(W,1320),pillW=mob?W-24:Math.max(390,(logo?logo.offsetWidth:121)+(cta?cta.offsetWidth:200)+70);
+  const w=lerp(full,pillW,e),l0=(W-full)/2,l1=mob?12:Math.max(16,l0+18);
+  box.style.maxWidth=w+'px';box.style.width=w+'px';box.style.marginLeft=lerp(l0,l1,e)+'px';box.style.marginRight='0';
+  box.style.marginTop=lerp(0,mob?8:12,e)+'px';box.style.height=lerp(mob?84:92,mob?68:74,e)+'px';
+  box.style.paddingLeft=lerp(32,mob?16:22,e)+'px';box.style.paddingRight=lerp(32,10,e)+'px';
+  box.style.background='rgba(244,241,236,'+(e*.97).toFixed(3)+')';box.style.borderRadius=(18*e)+'px';
+  box.style.boxShadow=e>0?'0 14px 34px -14px rgba(10,10,10,'+(.35*e).toFixed(3)+'), 0 0 0 1px rgba(10,10,10,'+(.06*e).toFixed(3)+')':'none';
+  box.style.backdropFilter=box.style.webkitBackdropFilter=e>0?'blur(12px)':'';
+  nav.style.background='rgba(244,241,236,'+(.85*(1-e)).toFixed(3)+')';nav.style.backdropFilter=nav.style.webkitBackdropFilter=e<1?'blur(14px)':'none';
+  if(logo)logo.style.setProperty('height',lerp(67,mob?50:54,e)+'px','important');
+  if(menu&&!mob){const o=Math.max(0,1-e*6);menu.style.opacity=o;menu.style.visibility=o<.05?'hidden':'visible';menu.style.position=o<.05?'absolute':'';menu.style.pointerEvents=o<.05?'none':''}
+  else if(menu){menu.style.opacity='';menu.style.visibility='';menu.style.position='';menu.style.pointerEvents=''}
+  nav.classList.toggle('kw-pill',e>.98);
+  if(hero&&!RM){const h=hero.offsetHeight,q=Math.min(1,y/h);
+   if(line)line.style.transform='rotate('+(-28+10*q)+'deg) translateX('+(-120*q)+'px) scaleX('+(1+.35*q)+')';
+   if(vis)vis.style.transform='translateY('+(-40*q)+'px) scale('+(1-.06*q)+')';
+   cards.forEach((c,i)=>c.style.setProperty('--fy',(-(i%2?90:150)*q)+'px'))}}
+ const req=()=>{if(!raf)raf=requestAnimationFrame(draw)};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);draw();
 })();
 </script>
 </body>
