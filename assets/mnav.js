@@ -90,6 +90,7 @@ html.kwm-lock,html.kwm-lock body{overflow:hidden!important}
     var last = null;
     function open() { last = document.activeElement; m.classList.add('on'); m.setAttribute('aria-hidden', 'false'); btn.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('kwm-lock'); if (window.lenis && window.lenis.stop) window.lenis.stop(); setTimeout(function () { var x = m.querySelector('.kwm-x'); x && x.focus({ preventScroll: true }); }, 60); }
     function close() { m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); btn.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('kwm-lock'); if (window.lenis && window.lenis.start) window.lenis.start(); if (last && last.focus) last.focus({ preventScroll: true }); }
+    window.KWM = { open: open, close: close };
     btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); m.classList.contains('on') ? close() : open(); });
     m.addEventListener('click', function (e) {
       var c = e.target.closest('[data-close]'); if (!c) return;

@@ -401,29 +401,49 @@ footer .fc:hover .fci{background:var(--red);color:#fff}
 .flogo img{height:78px!important}
 
 
-/* Sticky-Header: schrumpft beim Scrollen fließend zur Pill (wie Referenz) */
-header.nav.kw-scrub,header.nav.kw-scrub.scrolled{transition:none;border-color:transparent!important;box-shadow:none!important}
-header.nav.kw-scrub .container{transition:none;will-change:max-width,margin,height}
-header.nav.kw-scrub .menu{transition:none}
-header.nav.kw-scrub .logo img{transition:none}
-header.nav.kw-scrub .nav-cta{white-space:nowrap;flex-shrink:0}
-header.nav.kw-scrub .logo{flex-shrink:0}
-header.nav.kw-pill{pointer-events:none}
-header.nav.kw-pill .container{pointer-events:auto}
-/* Hero bewegt sich mit */
-.hero .roof-line{transform-origin:right center}
-.float-card{translate:0 var(--fy,0px)}
-@media (max-width:1100px){header.nav.kw-pill .menu.open{opacity:1!important;visibility:visible!important;pointer-events:auto}}
 
-/* Wanderndes Haus-Icon beim Einklappen (wie die Schildkröte der Referenz) */
-header.nav .container{position:relative}
-.kw-house{position:absolute;left:0;top:50%;width:34px;height:34px;margin-top:-17px;opacity:0;pointer-events:none;will-change:transform,opacity}
-.kw-house svg{width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-.kw-house .r,.kw-house .c{stroke:#DA1522;stroke-width:2.6}
-.kw-house .b,.kw-house .d{stroke:#0A0A0A;stroke-width:2.2}
-header.nav.kw-pill .kw-house svg{animation:kwBob 2.6s ease-in-out infinite}
-@keyframes kwBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){header.nav.kw-pill .kw-house svg{animation:none}}
+/* ===== Sticky-Header wie Referenz: schwebende Karte -> kompakte Pill, Menü-Icon wird zum Haus ===== */
+header.nav{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;box-shadow:none!important;padding-top:10px;pointer-events:none}
+header.nav .container{pointer-events:auto;position:relative;max-width:none;width:var(--hw,auto);margin:0 0 0 var(--hl,30px);height:78px!important;padding:0 12px 0 24px;gap:24px;background:#FBFAF7;border-radius:18px;box-shadow:0 12px 32px -14px rgba(10,10,10,.28),0 0 0 1px rgba(10,10,10,.05);transition:width .65s cubic-bezier(.65,0,.25,1),margin .65s cubic-bezier(.65,0,.25,1),height .4s,box-shadow .4s}
+header.nav.no-anim .container{transition:none}
+header.nav .logo img,header.nav.scrolled .logo img{height:62px!important;transition:height .4s}
+header.nav .menu{transition:opacity .25s,visibility .25s}
+header.nav.compact .menu{opacity:0;visibility:hidden;position:absolute;pointer-events:none}
+header.nav .nav-cta{white-space:nowrap;flex-shrink:0}
+header.nav .logo{flex-shrink:0}
+header.nav.compact .container{box-shadow:0 16px 36px -14px rgba(10,10,10,.38),0 0 0 1px rgba(10,10,10,.06)}
+/* Haus-Button (statt Burger), schwimmt beim Einklappen herein */
+.kw-hbtn{flex:none;width:0;height:52px;padding:0;margin-left:-24px;border:0;background:none;cursor:pointer;opacity:0;overflow:visible;display:grid;place-items:center;transform:translateX(70px) rotate(14deg);transition:width .5s cubic-bezier(.65,0,.25,1),margin .5s cubic-bezier(.65,0,.25,1),opacity .3s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.kw-hbtn svg{width:44px;height:44px;overflow:visible}
+.kw-hbtn .roof,.kw-hbtn .chim{fill:none;stroke:#DA1522;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.kw-hbtn .wall,.kw-hbtn .door{fill:none;stroke:#0A0A0A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.kw-hbtn .win{fill:#DA1522}
+.kw-hbtn .smoke circle{fill:#B9B1A6;opacity:0}
+header.nav.compact .kw-hbtn{width:52px;margin-left:0;opacity:1;transform:none;transition-delay:.2s,.2s,.25s,.25s}
+header.nav.compact .kw-hbtn .hb{animation:kwSwim .9s .25s ease-out both,kwBob 3s 1.2s ease-in-out infinite}
+header.nav.compact .kw-hbtn .smoke circle{animation:kwSmoke 2.4s 1.2s ease-out infinite}
+header.nav.compact .kw-hbtn .smoke circle+circle{animation-delay:1.6s}
+.kw-hbtn:hover .hb{animation:kwHop .5s ease!important}
+@keyframes kwSwim{0%{transform:translateX(40px) rotate(16deg)}35%{transform:translateX(-6px) translateY(-6px) rotate(-10deg)}60%{transform:translateX(3px) rotate(6deg)}80%{transform:translateY(-2px) rotate(-3deg)}100%{transform:none}}
+@keyframes kwBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-3deg)}}
+@keyframes kwHop{0%,100%{transform:none}40%{transform:translateY(-7px) rotate(-6deg)}70%{transform:translateY(1px)}}
+@keyframes kwSmoke{0%{opacity:0;transform:translateY(4px)}30%{opacity:.8}100%{opacity:0;transform:translate(3px,-8px) scale(1.6)}}
+.kw-hbtn .hb,.kw-hbtn .smoke circle{transform-box:fill-box;transform-origin:center bottom}
+/* Burger (mobil) weicht dem Haus */
+header.nav .burger{transition:opacity .3s,transform .4s,width .4s,margin .4s}
+@media (max-width:1100px){
+ header.nav .container{width:auto!important;margin:0 12px!important;padding:0 8px 0 16px;gap:10px;height:76px!important}
+ header.nav .nav-cta{display:inline-flex!important;padding:11px 16px;font-size:12px;margin-left:auto}
+ header.nav .nav-cta .arr{display:none}
+ header.nav.compact .burger{opacity:0;transform:translateX(-20px) scale(.6);width:0;margin-left:-10px;pointer-events:none}
+ header.nav .logo img,header.nav.scrolled .logo img{height:62px!important}
+}
+@media (max-width:380px){header.nav .nav-cta{padding:10px 12px;letter-spacing:.08em!important}}
+@media (prefers-reduced-motion:reduce){header.nav .container,.kw-hbtn{transition:none}.kw-hbtn .hb,.kw-hbtn .smoke circle{animation:none!important}}
+/* Hero bewegt sich mit */
+.float-card{translate:0 var(--fy,0px)}
+
+@media (max-width:1100px){header.nav .nav-cta .cta-l{display:none}header.nav .burger{margin-left:4px}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 <script src="../assets/mnav.js" defer data-links="#menu a" data-burger="#burger" data-cta="#anfrage" data-bp="1100"></script>
@@ -449,7 +469,6 @@ header.nav.kw-pill .kw-house svg{animation:kwBob 2.6s ease-in-out infinite}
     <a href="#top" class="logo" aria-label="KW Home Design – Startseite">
       <img src="../design2/img/kw-logo-farbig.svg" alt="KW Home Design – Mit Hand ans Werk!">
     </a>
-    <span class="kw-house" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="r" d="M3 15.5 16 4.5l13 11"/><path class="c" d="M22.5 9.2V5.5h3v6.3"/><path class="b" d="M7 13.5V27h18V13.5"/><path class="d" d="M13.5 27v-7h5v7"/></svg></span>
     <nav class="menu" id="menu">
       <a href="#top" class="active">Startseite</a>
       <a href="#leistungen">Leistungen</a>
@@ -458,7 +477,8 @@ header.nav.kw-pill .kw-house svg{animation:kwBob 2.6s ease-in-out infinite}
       <a href="#referenzen">Referenzen</a>
       <a href="#anfrage">Kontakt</a>
     </nav>
-    <a href="#anfrage" class="btn btn-red nav-cta">Projekt anfragen <span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+    <a href="#anfrage" class="btn btn-red nav-cta"><span class="cta-l">Projekt </span>anfragen <span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+    <button class="kw-hbtn" type="button" aria-label="Menü öffnen"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="hb"><path class="wall" d="M10 18.5V32h20V18.5"/><path class="door" d="M17.5 32v-7.5h5V32"/><path class="win" d="M24.5 21.5h2.5v2.5h-2.5z"/><path class="roof" d="M5.5 20 20 8l14.5 12"/><path class="chim" d="M27 12.5V8.5h3.2v6.6"/></g><g class="smoke"><circle cx="28.6" cy="5" r="1.2"/><circle cx="30.2" cy="2" r=".9"/></g></svg></button>
     <button class="burger" id="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -1106,32 +1126,28 @@ header.nav.kw-pill .kw-house svg{animation:kwBob 2.6s ease-in-out infinite}
   show(1);
 })();
 
-/* Sticky-Header-Scrub + Hero-Bewegung */
-(()=>{const nav=document.getElementById('nav');if(!nav)return;const house=nav.querySelector('.kw-house'),box=nav.querySelector('.container'),menu=nav.querySelector('.menu'),logo=nav.querySelector('.logo img'),cta=nav.querySelector('.nav-cta');
- const hero=document.querySelector('.hero'),line=hero&&hero.querySelector('.roof-line'),vis=hero&&hero.querySelector('.hv-main'),cards=hero?[...hero.querySelectorAll('.float-card')]:[];
- const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;nav.classList.add('kw-scrub');
- const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,lerp=(a,b,t)=>a+(b-a)*t;let raf=0;
- function draw(){raf=0;const y=scrollY,W=innerWidth,mob=W<=1100,p=Math.min(1,Math.max(0,y/(mob?160:280))),e=RM?(p>0?1:0):ease(p);
-  const full=Math.min(W,1320),pillW=mob?W-24:Math.max(430,(logo?logo.offsetWidth:121)+(cta?cta.offsetWidth:200)+130);
-  const w=lerp(full,pillW,e),l0=(W-full)/2,l1=mob?12:Math.max(16,l0+18);
-  box.style.maxWidth=w+'px';box.style.width=w+'px';box.style.marginLeft=lerp(l0,l1,e)+'px';box.style.marginRight='0';
-  box.style.marginTop=lerp(0,mob?8:12,e)+'px';box.style.height=lerp(mob?84:92,mob?68:74,e)+'px';
-  box.style.paddingLeft=lerp(32,mob?16:22,e)+'px';box.style.paddingRight=lerp(32,10,e)+'px';
-  box.style.background='rgba(244,241,236,'+(e*.97).toFixed(3)+')';box.style.borderRadius=(18*e)+'px';
-  box.style.boxShadow=e>0?'0 14px 34px -14px rgba(10,10,10,'+(.35*e).toFixed(3)+'), 0 0 0 1px rgba(10,10,10,'+(.06*e).toFixed(3)+')':'none';
-  box.style.backdropFilter=box.style.webkitBackdropFilter=e>0?'blur(12px)':'';
-  nav.style.background='rgba(244,241,236,'+(.85*(1-e)).toFixed(3)+')';nav.style.backdropFilter=nav.style.webkitBackdropFilter=e<1?'blur(14px)':'none';
-  if(logo)logo.style.setProperty('height',lerp(67,mob?50:54,e)+'px','important');
-  if(menu&&!mob){const o=Math.max(0,1-e*6);menu.style.opacity=o;menu.style.visibility=o<.05?'hidden':'visible';menu.style.position=o<.05?'absolute':'';menu.style.pointerEvents=o<.05?'none':''}
-  else if(menu){menu.style.opacity='';menu.style.visibility='';menu.style.position='';menu.style.pointerEvents=''}
-  nav.classList.toggle('kw-pill',e>.98);
-  if(house){const lw=logo?logo.offsetWidth:121,pl=parseFloat(box.style.paddingLeft)||22,endX=mob?Math.max(pl+lw+18,(w-34)/2):pl+lw+26,startX=w*.62,x=lerp(startX,endX,e),wob=RM?0:Math.sin(e*Math.PI*3);
-   house.style.opacity=Math.min(1,Math.max(0,(e-.04)*3)).toFixed(3);house.style.transform='translate('+x.toFixed(1)+'px,'+(RM?0:(-Math.abs(Math.sin(e*Math.PI*4))*7)).toFixed(1)+'px) rotate('+(wob*12).toFixed(1)+'deg) scale('+(.7+.3*e).toFixed(3)+')'}
-  if(hero&&!RM){const h=hero.offsetHeight,q=Math.min(1,y/h);
-   if(line)line.style.transform='rotate('+(-28+10*q)+'deg) translateX('+(-120*q)+'px) scaleX('+(1+.35*q)+')';
-   if(vis)vis.style.transform='translateY('+(-40*q)+'px) scale('+(1-.06*q)+')';
-   cards.forEach((c,i)=>c.style.setProperty('--fy',(-(i%2?90:150)*q)+'px'))}}
- const req=()=>{if(!raf)raf=requestAnimationFrame(draw)};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);draw();
+
+
+/* Sticky-Header (Referenz-Stil) + Hero-Bewegung */
+(()=>{const nav=document.getElementById('nav');if(!nav)return;const box=nav.querySelector('.container'),logo=nav.querySelector('.logo'),cta=nav.querySelector('.nav-cta'),hb=nav.querySelector('.kw-hbtn');
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let compact=null;
+ function layout(anim){const W=document.documentElement.clientWidth,mob=W<=1100;
+  if(!anim)nav.classList.add('no-anim');
+  if(mob){box.style.removeProperty('--hw');box.style.removeProperty('--hl')}
+  else{const full=Math.min(W-60,1320),fl=(W-full)/2;
+   const cw=24+logo.offsetWidth+24+cta.offsetWidth+24+52+12;
+   box.style.setProperty('--hw',(compact?cw:full)+'px');box.style.setProperty('--hl',(compact?30:fl)+'px')}
+  if(!anim)requestAnimationFrame(()=>requestAnimationFrame(()=>nav.classList.remove('no-anim')))}
+ function check(){const c=scrollY>(innerWidth<=1100?60:120);if(c!==compact){compact=c;nav.classList.toggle('compact',c);layout(true)}}
+ hb&&hb.addEventListener('click',()=>{window.KWM&&window.KWM.open()});
+ addEventListener('scroll',check,{passive:true});addEventListener('resize',()=>layout(false));
+ compact=scrollY>(innerWidth<=1100?60:120);nav.classList.toggle('compact',compact);layout(false);
+ const hero=document.querySelector('.hero'),line=hero&&hero.querySelector('.roof-line'),vis=hero&&hero.querySelector('.hv-main'),cards=hero?[...hero.querySelectorAll('.float-card')]:[];let raf=0;
+ function hm(){raf=0;if(!hero||RM)return;const q=Math.min(1,scrollY/hero.offsetHeight);
+  if(line)line.style.transform='rotate('+(-28+10*q)+'deg) translateX('+(-120*q)+'px) scaleX('+(1+.35*q)+')';
+  if(vis)vis.style.transform='translateY('+(-40*q)+'px) scale('+(1-.06*q)+')';
+  cards.forEach((c,i)=>c.style.setProperty('--fy',(-(i%2?90:150)*q)+'px'))}
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(hm)},{passive:true});hm();
 })();
 </script>
 </body>
