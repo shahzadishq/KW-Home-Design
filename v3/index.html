@@ -444,6 +444,11 @@ header.nav .burger{transition:opacity .3s,transform .4s,width .4s,margin .4s}
 .float-card{translate:0 var(--fy,0px)}
 
 @media (max-width:1100px){header.nav .nav-cta .cta-l{display:none}header.nav .burger{margin-left:4px}}
+
+html{overflow-x:clip}
+
+/* Mobil: Footer-Leistungen ohne Lücke, Dachlinie nicht durch die Headline */
+@media (max-width:640px){.fgrid{grid-template-columns:1fr!important;gap:30px}.fgrid>div:nth-child(3){margin-top:-19px}.fgrid>div:nth-child(3) h5{display:none}.hero .roof-line{display:none}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 <script src="../assets/mnav.js" defer data-links="#menu a" data-burger="#burger" data-cta="#anfrage" data-bp="1100"></script>

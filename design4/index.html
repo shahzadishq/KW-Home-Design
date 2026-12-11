@@ -460,6 +460,10 @@ header .logo img{height:67px!important;width:auto!important}
  .vb-it.done h3{color:#CFC6BE}
  .vb-it p{font-size:14.5px}
 }
+
+/* Mobile-Feinschliff: Leistungs-Kacheln + Anfrage-Zusammenfassung */
+@media(max-width:1000px){.fcard{grid-template-columns:minmax(0,1fr)}.fcard>*{min-width:0}.fsum-in{padding:28px 22px}.sumlist b{font-size:17px;overflow-wrap:anywhere}}
+@media(max-width:600px){.tile .in{left:16px;right:16px;bottom:16px;gap:8px}.tile h3{font-size:clamp(17px,5.2vw,22px);line-height:1.1;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.tile small{font-size:9.5px;letter-spacing:.12em;margin-bottom:6px}.tile .pl{display:none}.t1 h3{font-size:26px}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 <script src="../assets/mnav.js" defer data-links="#hdr nav a" data-create="#hdr .wrap" data-cta="#anfrage" data-bp="1060"></script>
