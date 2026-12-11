@@ -538,6 +538,10 @@ html{overflow-x:clip}
 
 /* Mobile-Header: ruhige Pill statt Kapsel */
 @media(max-width:760px){header .bar{margin:10px 12px;padding:8px 8px 8px 16px;border-radius:22px;min-height:84px}header .logo{padding:0}header .logo img{height:67px!important}.burger{width:46px;height:46px}}
+
+/* Kontrast: Labels auf hellen Fotos immer lesbar */
+.card .cat{background:rgba(10,10,10,.55)!important;color:#fff}
+.card .num{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:rgba(10,10,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:13px}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 <script src="../assets/mnav.js" defer data-links="#hdr nav a" data-burger=".burger" data-cta="#kontakt" data-bp="760"></script>

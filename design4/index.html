@@ -464,6 +464,11 @@ header .logo img{height:67px!important;width:auto!important}
 /* Mobile-Feinschliff: Leistungs-Kacheln + Anfrage-Zusammenfassung */
 @media(max-width:1000px){.fcard{grid-template-columns:minmax(0,1fr)}.fcard>*{min-width:0}.fsum-in{padding:28px 22px}.sumlist b{font-size:17px;overflow-wrap:anywhere}}
 @media(max-width:600px){.tile .in{left:16px;right:16px;bottom:16px;gap:8px}.tile h3{font-size:clamp(17px,5.2vw,22px);line-height:1.1;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.tile small{font-size:9.5px;letter-spacing:.12em;margin-bottom:6px}.tile .pl{display:none}.t1 h3{font-size:26px}}
+
+/* Kontrast: Kachel-Labels auf hellen Fotos */
+.tile::after{background:linear-gradient(180deg,rgba(14,14,14,0) 25%,rgba(14,14,14,.55) 55%,rgba(14,14,14,.94))!important}
+.tile small{color:#fff!important;opacity:.85}
+.tile small::before{content:"";display:inline-block;width:14px;height:2px;background:var(--red);vertical-align:middle;margin-right:8px;transform:translateY(-1px)}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 <script src="../assets/mnav.js" defer data-links="#hdr nav a" data-create="#hdr .wrap" data-cta="#anfrage" data-bp="1060"></script>

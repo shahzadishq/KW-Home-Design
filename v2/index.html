@@ -469,6 +469,10 @@
 @media (max-width:1000px){.header-inner,.site-header.scrolled .header-inner{min-height:92px!important}}
 
 html{overflow-x:clip}
+
+/* Kontrast: Galerie-Beschriftung auf hellen Fotos */
+.gallery-item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(180deg,rgba(10,10,10,0),rgba(10,10,10,.7));pointer-events:none;z-index:1}
+.gallery-caption{z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 </head>
