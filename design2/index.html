@@ -528,6 +528,13 @@ html{overflow-x:clip}
 /* CI: Logo digital mind. 120 px breit (Brand Book S. 14) */
 .logo img{height:67px!important;width:auto!important}
 .f-cols .logo img{height:78px!important}
+
+/* Mobile-Hero: Inhalt nie unter dem Header */
+@media(max-width:760px){.hero{height:auto;min-height:100svh}.hero-c{position:relative;inset:auto;min-height:100svh;padding-top:120px!important}}
+
+/* Mobile: Spanndecken-Animation unter dem (größeren) Header, ohne Überlappung */
+@media(max-width:900px){#ablauf .ab-pin{padding-top:112px}#ablauf .stack{height:min(40svh,330px)}#ablauf .layers{margin-top:13svh}#ablauf .legend{gap:6px}#ablauf .legend span{padding:5px 9px;font-size:10.5px}#ablauf .ab-head .eyebrow{font-size:10.5px;letter-spacing:.16em;margin-top:8px}}
+@media(max-width:900px) and (max-height:760px){#ablauf .ab-head .h2{display:none}#ablauf .steps{min-height:130px}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 </head>

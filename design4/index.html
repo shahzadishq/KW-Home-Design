@@ -433,6 +433,12 @@ header .logo img{height:67px!important;width:auto!important}
 .ga-card .acts a{padding:8px 13px;white-space:nowrap}
 .ga-all{margin-top:2px;flex-shrink:0}
 @media(max-width:760px){.ga-box{min-height:0}.ga-panel{overflow:visible}.ga-card .acts{flex-wrap:wrap}}
+
+/* Mobile-Hero: Überschrift nie unter dem Logo */
+@media(max-width:900px){.hero{height:auto;min-height:100svh}.hc{height:auto;min-height:100svh;padding-top:130px;padding-bottom:40px}.hero h1{font-size:clamp(52px,15vw,84px)}}
+
+/* Mobile: Ablauf-Uhr passt komplett unter den Header */
+@media(max-width:900px){.vb-pin{height:100svh;min-height:0}.vb-in{padding-top:108px;padding-bottom:22px;gap:12px;align-content:center}.clock{width:min(190px,46vw,calc(100svh - 470px));min-width:130px}.vb-h{font-size:clamp(26px,7.4vw,34px);margin-top:8px}.vb-list{margin-top:10px;gap:2px}.vb-it{padding:8px 12px}.vb-it .n{font-size:26px}.vb-it h3{font-size:19px}.vb-it p{font-size:14px}.vb-hint{display:none}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 </head>
@@ -765,7 +771,7 @@ header .logo img{height:67px!important;width:auto!important}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script>window.SRC=function(s){return /^\d+$/.test(s)?'https://images.pexels.com/photos/'+s+'/pexels-photo-'+s+'.jpeg?auto=compress&cs=tinysrgb&w=1920':'../design2/img/'+s+'.webp'}</script>
+<script>window.SRC=function(s){return /^\d{5,}$/.test(s)?'https://images.pexels.com/photos/'+s+'/pexels-photo-'+s+'.jpeg?auto=compress&cs=tinysrgb&w=1920':'../design2/img/'+s+'.webp'}</script>
 <script>
 (function(){
 var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
