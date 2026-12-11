@@ -535,8 +535,12 @@ html{overflow-x:clip}
 /* Mobile: Spanndecken-Animation unter dem (größeren) Header, ohne Überlappung */
 @media(max-width:900px){#ablauf .ab-pin{padding-top:112px}#ablauf .stack{height:min(40svh,330px)}#ablauf .layers{margin-top:13svh}#ablauf .legend{gap:6px}#ablauf .legend span{padding:5px 9px;font-size:10.5px}#ablauf .ab-head .eyebrow{font-size:10.5px;letter-spacing:.16em;margin-top:8px}}
 @media(max-width:900px) and (max-height:760px){#ablauf .ab-head .h2{display:none}#ablauf .steps{min-height:130px}}
+
+/* Mobile-Header: ruhige Pill statt Kapsel */
+@media(max-width:760px){header .bar{margin:10px 12px;padding:8px 8px 8px 16px;border-radius:22px;min-height:84px}header .logo{padding:0}header .logo img{height:67px!important}.burger{width:46px;height:46px}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/mnav.js" defer data-links="#hdr nav a" data-burger=".burger" data-cta="#kontakt" data-bp="760"></script>
 </head>
 <body class="loading">
 <script>setTimeout(function(){var l=document.getElementById("loader");if(l&&getComputedStyle(l).display!=="none"&&!window.gsap){l.remove();document.body.classList.remove("loading");}},7000);</script>

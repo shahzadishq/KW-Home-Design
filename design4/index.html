@@ -439,8 +439,30 @@ header .logo img{height:67px!important;width:auto!important}
 
 /* Mobile: Ablauf-Uhr passt komplett unter den Header */
 @media(max-width:900px){.vb-pin{height:100svh;min-height:0}.vb-in{padding-top:108px;padding-bottom:22px;gap:12px;align-content:center}.clock{width:min(190px,46vw,calc(100svh - 470px));min-width:130px}.vb-h{font-size:clamp(26px,7.4vw,34px);margin-top:8px}.vb-list{margin-top:10px;gap:2px}.vb-it{padding:8px 12px}.vb-it .n{font-size:26px}.vb-it h3{font-size:19px}.vb-it p{font-size:14px}.vb-hint{display:none}}
+
+/* Mobile-Menü-Button im Header */
+@media(max-width:1060px){header .wrap{gap:10px}header .wrap>.btn{margin-left:auto;padding:12px 18px!important;font-size:13px}}
+/* Mobile: Ablauf als Timeline statt Uhr */
+@media(max-width:900px){
+ .vb-pin{height:100svh;min-height:560px}
+ .vb-in{grid-template-columns:1fr;padding-top:118px;padding-bottom:30px;align-content:center;gap:0}
+ .clock{display:none!important}
+ .vb-h{font-size:clamp(30px,8.6vw,40px);margin-top:10px}
+ .vb-list{position:relative;margin-top:26px;gap:0;--vp:0}
+ .vb-list::before,.vb-list::after{content:"";position:absolute;left:21px;top:24px;width:2px;height:calc(100% - 48px);background:rgba(255,255,255,.12);border-radius:2px}
+ .vb-list::after{background:var(--red);transform-origin:top;transform:scaleY(var(--vp));transition:transform .6s cubic-bezier(.7,0,.2,1)}
+ .vb-it{grid-template-columns:44px 1fr;gap:16px;padding:10px 0;border:0!important;background:none!important;opacity:.5;position:relative;z-index:1}
+ .vb-it.on,.vb-it.done{opacity:1}
+ .vb-it .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:#fff;background:#151515;border:1.5px solid rgba(255,255,255,.22);transition:background .4s,border-color .4s,box-shadow .4s}
+ .vb-it.done .n{border-color:var(--red);color:#fff}
+ .vb-it.on .n{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(218,21,34,.18)}
+ .vb-it h3{font-size:22px!important;margin:10px 0 2px}
+ .vb-it.done h3{color:#CFC6BE}
+ .vb-it p{font-size:14.5px}
+}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/mnav.js" defer data-links="#hdr nav a" data-create="#hdr .wrap" data-cta="#anfrage" data-bp="1060"></script>
 </head>
 <body>
 
@@ -978,7 +1000,7 @@ var C={h:7.2},RA=R-42;
 function arc(h0,h1){if(h1<=h0+.01)return'';var a=pt(h0%12,RA),b=pt(h1%12,RA),large=(h1-h0)>6?1:0;return'M'+a[0]+' '+a[1]+' A'+RA+' '+RA+' 0 '+large+' 1 '+b[0]+' '+b[1]}
 function draw(){$('#bHand').setAttribute('transform','rotate('+((C.h%12)/12*360)+')');$('#bFill').setAttribute('d',arc(7,C.h))}
 function show(i,first){gsap.to(C,{h:hours[i],duration:first?.8:1,ease:'power3.inOut',onUpdate:draw});
-items.forEach(function(it,k){it.classList.toggle('on',k===i)});hours.forEach(function(h,k){$('#bm'+k).classList.toggle('on',k<=i)});
+items.forEach(function(it,k){it.classList.toggle('on',k===i);it.classList.toggle('done',k<i)});var vl=$('.vb-list');if(vl)vl.style.setProperty('--vp',(i/(items.length-1)).toFixed(3));hours.forEach(function(h,k){$('#bm'+k).classList.toggle('on',k<=i)});
 gsap.timeline().to(['#bK','#bT'],{y:-12,opacity:0,duration:.2}).add(function(){$('#bK').textContent=labels[i];$('#bT').textContent=titles[i]}).to(['#bK','#bT'],{y:0,opacity:1,duration:.4,ease:'power3.out'})}
 draw();
 function jumpTo(y){window.scrollTo(0,y);if(lenis){lenis.animatedScroll=lenis.targetScroll=lenis.scroll=y}ScrollTrigger.update()}

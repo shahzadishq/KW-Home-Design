@@ -414,8 +414,19 @@ header.nav.kw-pill .container{pointer-events:auto}
 .hero .roof-line{transform-origin:right center}
 .float-card{translate:0 var(--fy,0px)}
 @media (max-width:1100px){header.nav.kw-pill .menu.open{opacity:1!important;visibility:visible!important;pointer-events:auto}}
+
+/* Wanderndes Haus-Icon beim Einklappen (wie die Schildkröte der Referenz) */
+header.nav .container{position:relative}
+.kw-house{position:absolute;left:0;top:50%;width:34px;height:34px;margin-top:-17px;opacity:0;pointer-events:none;will-change:transform,opacity}
+.kw-house svg{width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.kw-house .r,.kw-house .c{stroke:#DA1522;stroke-width:2.6}
+.kw-house .b,.kw-house .d{stroke:#0A0A0A;stroke-width:2.2}
+header.nav.kw-pill .kw-house svg{animation:kwBob 2.6s ease-in-out infinite}
+@keyframes kwBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){header.nav.kw-pill .kw-house svg{animation:none}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
+<script src="../assets/mnav.js" defer data-links="#menu a" data-burger="#burger" data-cta="#anfrage" data-bp="1100"></script>
 </head>
 <body>
 
@@ -438,6 +449,7 @@ header.nav.kw-pill .container{pointer-events:auto}
     <a href="#top" class="logo" aria-label="KW Home Design – Startseite">
       <img src="../design2/img/kw-logo-farbig.svg" alt="KW Home Design – Mit Hand ans Werk!">
     </a>
+    <span class="kw-house" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="r" d="M3 15.5 16 4.5l13 11"/><path class="c" d="M22.5 9.2V5.5h3v6.3"/><path class="b" d="M7 13.5V27h18V13.5"/><path class="d" d="M13.5 27v-7h5v7"/></svg></span>
     <nav class="menu" id="menu">
       <a href="#top" class="active">Startseite</a>
       <a href="#leistungen">Leistungen</a>
@@ -1095,12 +1107,12 @@ header.nav.kw-pill .container{pointer-events:auto}
 })();
 
 /* Sticky-Header-Scrub + Hero-Bewegung */
-(()=>{const nav=document.getElementById('nav');if(!nav)return;const box=nav.querySelector('.container'),menu=nav.querySelector('.menu'),logo=nav.querySelector('.logo img'),cta=nav.querySelector('.nav-cta');
+(()=>{const nav=document.getElementById('nav');if(!nav)return;const house=nav.querySelector('.kw-house'),box=nav.querySelector('.container'),menu=nav.querySelector('.menu'),logo=nav.querySelector('.logo img'),cta=nav.querySelector('.nav-cta');
  const hero=document.querySelector('.hero'),line=hero&&hero.querySelector('.roof-line'),vis=hero&&hero.querySelector('.hv-main'),cards=hero?[...hero.querySelectorAll('.float-card')]:[];
  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;nav.classList.add('kw-scrub');
  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,lerp=(a,b,t)=>a+(b-a)*t;let raf=0;
  function draw(){raf=0;const y=scrollY,W=innerWidth,mob=W<=1100,p=Math.min(1,Math.max(0,y/(mob?160:280))),e=RM?(p>0?1:0):ease(p);
-  const full=Math.min(W,1320),pillW=mob?W-24:Math.max(390,(logo?logo.offsetWidth:121)+(cta?cta.offsetWidth:200)+70);
+  const full=Math.min(W,1320),pillW=mob?W-24:Math.max(430,(logo?logo.offsetWidth:121)+(cta?cta.offsetWidth:200)+130);
   const w=lerp(full,pillW,e),l0=(W-full)/2,l1=mob?12:Math.max(16,l0+18);
   box.style.maxWidth=w+'px';box.style.width=w+'px';box.style.marginLeft=lerp(l0,l1,e)+'px';box.style.marginRight='0';
   box.style.marginTop=lerp(0,mob?8:12,e)+'px';box.style.height=lerp(mob?84:92,mob?68:74,e)+'px';
@@ -1113,6 +1125,8 @@ header.nav.kw-pill .container{pointer-events:auto}
   if(menu&&!mob){const o=Math.max(0,1-e*6);menu.style.opacity=o;menu.style.visibility=o<.05?'hidden':'visible';menu.style.position=o<.05?'absolute':'';menu.style.pointerEvents=o<.05?'none':''}
   else if(menu){menu.style.opacity='';menu.style.visibility='';menu.style.position='';menu.style.pointerEvents=''}
   nav.classList.toggle('kw-pill',e>.98);
+  if(house){const lw=logo?logo.offsetWidth:121,pl=parseFloat(box.style.paddingLeft)||22,endX=mob?Math.max(pl+lw+18,(w-34)/2):pl+lw+26,startX=w*.62,x=lerp(startX,endX,e),wob=RM?0:Math.sin(e*Math.PI*3);
+   house.style.opacity=Math.min(1,Math.max(0,(e-.04)*3)).toFixed(3);house.style.transform='translate('+x.toFixed(1)+'px,'+(RM?0:(-Math.abs(Math.sin(e*Math.PI*4))*7)).toFixed(1)+'px) rotate('+(wob*12).toFixed(1)+'deg) scale('+(.7+.3*e).toFixed(3)+')'}
   if(hero&&!RM){const h=hero.offsetHeight,q=Math.min(1,y/h);
    if(line)line.style.transform='rotate('+(-28+10*q)+'deg) translateX('+(-120*q)+'px) scaleX('+(1+.35*q)+')';
    if(vis)vis.style.transform='translateY('+(-40*q)+'px) scale('+(1-.06*q)+')';
