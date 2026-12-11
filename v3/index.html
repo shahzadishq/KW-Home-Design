@@ -399,6 +399,16 @@ footer .fc:hover .fci{background:var(--red);color:#fff}
 .logo img,header.nav.scrolled .logo img{height:67px!important;width:auto!important}
 .flogo{background:none!important;padding:0!important;border-radius:0!important}
 .flogo img{height:78px!important}
+
+/* Sticky-Header: kompakte Pill (Logo + CTA) beim Scrollen */
+header.nav .container{transition:max-width .55s var(--ease),height .4s var(--ease),margin .55s var(--ease),padding .55s var(--ease),background-color .4s,box-shadow .4s,border-radius .4s}
+header.nav .menu{transition:opacity .3s var(--ease),visibility .3s}
+header.nav.scrolled{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:transparent!important;box-shadow:none!important;pointer-events:none}
+header.nav.scrolled .container{pointer-events:auto;max-width:430px;height:72px;margin:12px 0 0 max(20px,calc((100vw - var(--max))/2 + 32px));padding:0 10px 0 22px;gap:22px;background:#F4F1EC;border-radius:18px;box-shadow:0 14px 34px -14px rgba(10,10,10,.35),0 0 0 1px rgba(10,10,10,.06)}
+header.nav.scrolled .logo img{height:52px!important}
+header.nav.scrolled .menu{opacity:0;visibility:hidden;position:absolute;pointer-events:none}
+header.nav.scrolled + main{margin-top:0}
+@media (max-width:1100px){header.nav.scrolled .container{max-width:none;width:auto;margin:10px 16px 0;padding:0 10px 0 18px}header.nav.scrolled .menu.open{opacity:1;visibility:visible;position:fixed;pointer-events:auto}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 </head>

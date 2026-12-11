@@ -421,6 +421,18 @@ footer{background:#0A0A0A;padding:110px 0 36px;color:#8C827A;font-size:14px}
 
 /* CI: Logo digital mind. 120 px breit (Brand Book S. 14) */
 header .logo img{height:67px!important;width:auto!important}
+
+/* 3 Standorte: kompaktere Karten, alles passt in die Karte */
+.ga-box{min-height:620px}
+.ga-panel{gap:10px;overflow-y:auto;scrollbar-width:none}
+.ga-panel::-webkit-scrollbar{display:none}
+.ga-card{padding:18px 20px;border-radius:20px}
+.ga-card h3{font-size:21px;margin:4px 0 2px}
+.ga-card p{font-size:13.5px}
+.ga-card .acts{margin-top:12px;flex-wrap:nowrap}
+.ga-card .acts a{padding:8px 13px;white-space:nowrap}
+.ga-all{margin-top:2px;flex-shrink:0}
+@media(max-width:760px){.ga-box{min-height:0}.ga-panel{overflow:visible}.ga-card .acts{flex-wrap:wrap}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 </head>
@@ -647,7 +659,7 @@ header .logo img{height:67px!important;width:auto!important}
           <span class="no">STANDORT 03 · BAYERN</span>
           <h3>München</h3>
           <p>Ihr Ansprechpartner in Bayern</p>
-          <div class="acts"><a class="r" href="mailto:info@kw-homedesign.de">E-Mail schreiben</a><a href="mailto:info@kw-homedesign.de">info@kw-homedesign.de</a></div>
+          <div class="acts"><a class="r" href="mailto:info@kw-homedesign.de">E-Mail schreiben</a><a href="#anfrage">Anfrage senden</a></div>
         </div>
         <button class="ga-all" id="gaAll" type="button">↺ Ganzes Einsatzgebiet</button>
       </div>
@@ -1014,7 +1026,7 @@ var HQ=[{n:'Empfingen',ll:[48.3925,8.7098],adr:'Zollernring 12, 72186 Empfingen'
         {n:'Lehrensteinsfeld',ll:[49.1318,9.3285],adr:'Starenweg 3, 74251 Lehrensteinsfeld',route:'https://www.google.com/maps/dir/?api=1&destination=Starenweg+3,+74251+Lehrensteinsfeld'},
         {n:'München',ll:[48.1372,11.5756],z:11,adr:'Ihr Ansprechpartner in Bayern',route:'mailto:info@kw-homedesign.de',lbl:'E-Mail schreiben →'}];
 var CITIES=[['Mannheim',49.4875,8.466],['Heidelberg',49.3988,8.6724],['Sinsheim',49.2526,8.8776],['Heilbronn',49.1427,9.2109],['Neckarsulm',49.1912,9.2245],['Öhringen',49.2001,9.5025],['Schwäbisch Hall',49.1123,9.7372],['Bad Mergentheim',49.4925,9.7735],['Ludwigsburg',48.8975,9.1922],['Stuttgart',48.7758,9.1829],['Sindelfingen',48.7133,9.0028],['Böblingen',48.6856,9.0153],['Herrenberg',48.5963,8.8698],['Tübingen',48.5216,9.0576],['Reutlingen',48.4914,9.2043],['Metzingen',48.5365,9.2852],['Rottenburg',48.4772,8.9344],['Horb am Neckar',48.4447,8.6914],['Oberndorf',48.2906,8.5792],['Rottweil',48.1682,8.6283],['Villingen-Schwenningen',48.0623,8.4933],['Konstanz',47.6603,9.1758],['Karlsruhe',49.0069,8.4037],['Pforzheim',48.8922,8.6946],['Freudenstadt',48.4635,8.4111]];
-var BOUNDS=L.latLngBounds([[47.55,7.6],[49.75,11.9]]);
+var BOUNDS=L.latLngBounds([[47.55,7.6],[49.75,12.9]]);
 var m=L.map(box,{zoomControl:false,scrollWheelZoom:false,zoomSnap:.25});
 L.control.zoom({position:'bottomright'}).addTo(m);
 var E='https://server.arcgisonline.com/ArcGIS/rest/services/';
