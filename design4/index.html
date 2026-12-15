@@ -641,7 +641,7 @@ header .logo img{height:67px!important;width:auto!important}
         <button class="rt" data-i="8" aria-label="Wohnraum: Bodenbelag &amp; Anstrich"><img src="../design2/img/k-room-3051846_1920.webp" alt="" loading="lazy"><span><b>09</b>Wohnraum</span></button>
         <button class="rt" data-i="9" aria-label="Wohnküche: Weiß Hochglanz"><img src="../design2/img/ref-gw8_7328.webp" alt="" loading="lazy"><span><b>10</b>Wohnküche</span></button>
         <button class="rt" data-i="10" aria-label="Showroom: Hochglanz mit Logo-Wand"><img src="../design2/img/img_0673.webp" alt="" loading="lazy"><span><b>11</b>Showroom</span></button>
-        <button class="rt" data-i="11" aria-label="Wohnraum: Trockenbau mit Lichtvoute"><img src="../design2/img/k-interior-3012218_1920.webp" alt="" loading="lazy"><span><b>12</b>Wohnraum</span></button>
+        <button class="rt" data-i="11" aria-label="Wohnraum: Renovierung mit Lichtkonzept"><img src="../design2/img/ref-gw8_7329.webp" alt="" loading="lazy"><span><b>12</b>Wohnraum</span></button>
         <button class="rt" data-i="12" aria-label="Wohnraum: Glanz mit Leuchten"><img src="../design2/img/ref-gw8_7331.webp" alt="" loading="lazy"><span><b>13</b>Wohnraum</span></button>
         <button class="rt" data-i="13" aria-label="Büro: Weiß matt"><img src="../design2/img/img_0664.webp" alt="" loading="lazy"><span><b>14</b>Büro</span></button>
         <button class="rt" data-i="14" aria-label="Leuchtdecke: Indirekte LED-Linie"><img src="../design2/img/img_20191220_124021.webp" alt="" loading="lazy"><span><b>15</b>Leuchtdecke</span></button>
@@ -886,7 +886,7 @@ fs.forEach(function(x){x.classList.remove('on')});$('#fnav').style.display='none
 if(window.gsap){var c=$('#dc'),pth=$('#dp'),lc=c.getTotalLength(),lp=pth.getTotalLength();gsap.fromTo(c,{strokeDasharray:lc,strokeDashoffset:lc},{strokeDashoffset:0,duration:.8,ease:'power2.out'});gsap.fromTo(pth,{strokeDasharray:lp,strokeDashoffset:lp},{strokeDashoffset:0,duration:.5,delay:.6,ease:'power2.out'});gsap.fromTo('#done h3,#done p',{y:20,opacity:0},{y:0,opacity:1,stagger:.1,delay:.7,duration:.6})}});
 
 /* ---------- references showcase ---------- */
-var R=[["img_0678", "Gastraum", "Hochglanz-Spanndecke"], ["spanndecke-schwarz", "Wohnraum", "Schwarz mit Spots"], ["k-bathroom-1336167_1920", "Bad", "Fliesen & Renovierung"], ["img_0668", "Showroom", "Marmor-Digitaldruck"], ["1", "Bar", "Schwarz-Rot mit Spots"], ["k-interior-2685518_1920", "Treppenhaus", "Malerarbeiten"], ["img_20191216_203021", "Wohnzimmer", "Weiß mit Einbauspots"], ["7", "Flur", "LED-Linie in Rot"], ["k-room-3051846_1920", "Wohnraum", "Bodenbelag & Anstrich"], ["ref-gw8_7328", "Wohnküche", "Weiß Hochglanz"], ["img_0673", "Showroom", "Hochglanz mit Logo-Wand"], ["k-interior-3012218_1920", "Wohnraum", "Trockenbau mit Lichtvoute"], ["ref-gw8_7331", "Wohnraum", "Glanz mit Leuchten"], ["img_0664", "Büro", "Weiß matt"], ["img_20191220_124021", "Leuchtdecke", "Indirekte LED-Linie"], ["leuchten", "Detail", "Leuchten in der Spanndecke"]];
+var R=[["img_0678", "Gastraum", "Hochglanz-Spanndecke"], ["spanndecke-schwarz", "Wohnraum", "Schwarz mit Spots"], ["k-bathroom-1336167_1920", "Bad", "Fliesen & Renovierung"], ["img_0668", "Showroom", "Marmor-Digitaldruck"], ["1", "Bar", "Schwarz-Rot mit Spots"], ["k-interior-2685518_1920", "Treppenhaus", "Malerarbeiten"], ["img_20191216_203021", "Wohnzimmer", "Weiß mit Einbauspots"], ["7", "Flur", "LED-Linie in Rot"], ["k-room-3051846_1920", "Wohnraum", "Bodenbelag & Anstrich"], ["ref-gw8_7328", "Wohnküche", "Weiß Hochglanz"], ["img_0673", "Showroom", "Hochglanz mit Logo-Wand"], ["ref-gw8_7329", "Wohnraum", "Renovierung mit Lichtkonzept"], ["ref-gw8_7331", "Wohnraum", "Glanz mit Leuchten"], ["img_0664", "Büro", "Weiß matt"], ["img_20191220_124021", "Leuchtdecke", "Indirekte LED-Linie"], ["leuchten", "Detail", "Leuchten in der Spanndecke"]];
 var rimgs=$('#rimgs'),rts=$$('.rt'),ri=0,rT=null,rpI=$('#rpI');
 R.forEach(function(r,i){var d=document.createElement('div');d.className='ri'+(i===0?' on':'');d.innerHTML='<img src="../design2/img/'+r[0]+'.webp" alt="'+r[1]+': '+r[2]+'"'+(i>1?' loading="lazy"':'')+' draggable="false">';rimgs.appendChild(d)});
 var ris=$$('.ri',rimgs);
@@ -1012,23 +1012,8 @@ function show(i,first){gsap.to(C,{h:hours[i],duration:first?.8:1,ease:'power3.in
 items.forEach(function(it,k){it.classList.toggle('on',k===i);it.classList.toggle('done',k<i)});var vl=$('.vb-list');if(vl)vl.style.setProperty('--vp',(i/(items.length-1)).toFixed(3));hours.forEach(function(h,k){$('#bm'+k).classList.toggle('on',k<=i)});
 gsap.timeline().to(['#bK','#bT'],{y:-12,opacity:0,duration:.2}).add(function(){$('#bK').textContent=labels[i];$('#bT').textContent=titles[i]}).to(['#bK','#bT'],{y:0,opacity:1,duration:.4,ease:'power3.out'})}
 draw();
-function jumpTo(y){window.scrollTo(0,y);if(lenis){lenis.animatedScroll=lenis.targetScroll=lenis.scroll=y}ScrollTrigger.update()}
-var idx=0,locked=false,busy=false,releasedAt=0,stv=null;
-function yAt(n){return stv.start+2+(stv.end-stv.start-4)*(n/3)}
-function goStep(n,first){busy=true;idx=n;show(n,first);jumpTo(yAt(n));setTimeout(function(){busy=false},first?700:1050)}
-function lock(fromBelow){if(locked||window.navScroll||Date.now()-releasedAt<900)return;var cy=window.scrollY;if(cy<stv.start-8||cy>stv.end+8)return;
-locked=true;if(lenis)lenis.stop();$('#hdr').classList.add('hd');goStep(fromBelow?3:0,true)}
-function release(dir){locked=false;releasedAt=Date.now();if(dir<0)$('#hdr').classList.remove('hd');if(lenis)lenis.start();
-var y=dir>0?stv.end+3:stv.start-3;jumpTo(y);if(lenis)lenis.scrollTo(y+dir*innerHeight*.55,{duration:1.1});else window.scrollTo({top:y+dir*innerHeight*.55,behavior:'smooth'})}
-function step(dir){if(!locked||busy)return;var n=idx+dir;if(n>3)return release(1);if(n<0)return release(-1);goStep(n)}
-stv=ScrollTrigger.create({trigger:'.vb',start:'top top',end:'+=150%',pin:'.vb-pin',onEnter:function(){lock(false)},onEnterBack:function(){lock(true)}});
-var acc=0,accT=0;
-addEventListener('wheel',function(e){if(!locked)return;e.preventDefault();var now=Date.now();if(now-accT>220)acc=0;accT=now;acc+=e.deltaY;if(Math.abs(acc)>30&&!busy){step(acc>0?1:-1);acc=0}},{passive:false});
-var ty=null;
-addEventListener('touchstart',function(e){if(locked)ty=e.touches[0].clientY},{passive:true});
-addEventListener('touchmove',function(e){if(locked)e.preventDefault()},{passive:false});
-addEventListener('touchend',function(e){if(!locked||ty===null)return;var dy=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(dy)>40)step(dy>0?1:-1)},{passive:true});
-addEventListener('keydown',function(e){if(!locked)return;if(['ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();step(1)}if(['ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();step(-1)}});
+var cur=0;show(0,true);
+var stv=ScrollTrigger.create({trigger:".vb",start:"top top",end:"+=220%",pin:'.vb-pin',anticipatePin:1,onUpdate:function(st){var n=Math.min(3,Math.floor(st.progress*4.001));if(n!==cur){cur=n;show(n)}}});
 })();
 
 // bento reveal

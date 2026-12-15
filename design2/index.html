@@ -542,6 +542,17 @@ html{overflow-x:clip}
 /* Kontrast: Labels auf hellen Fotos immer lesbar */
 .card .cat{background:rgba(10,10,10,.55)!important;color:#fff}
 .card .num{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:rgba(10,10,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:13px}
+
+/* Kunde: Leistungs-Band gerade in einer Linie */
+.marquee{transform:none!important;margin-top:0!important}
+/* Hero: Wisch-Übergang zwischen den Bildern */
+.slide{opacity:1!important;clip-path:inset(0 0 0 100%);transition:clip-path 0s 1.5s}
+.slide.on{clip-path:inset(0 0 0 0);z-index:2;transition:clip-path 1.4s cubic-bezier(.77,0,.18,1)}
+.slide::after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--red);opacity:0;z-index:3}
+.slide.on::after{animation:kwEdge 1.4s cubic-bezier(.77,0,.18,1)}
+@keyframes kwEdge{0%{opacity:1;left:100%}90%{opacity:1}100%{opacity:0;left:0}}
+.slide:first-child.on{transition:none}
+@media(prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}.slide.on::after{animation:none}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 <script src="../assets/mnav.js" defer data-links="#hdr nav a" data-burger=".burger" data-cta="#kontakt" data-bp="760"></script>
@@ -651,7 +662,7 @@ html{overflow-x:clip}
         <svg viewBox="0 0 140 140"><defs><path id="circ" d="M70,70 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0"/></defs><text font-size="10.5" font-weight="700" letter-spacing="3" fill="#fff" font-family="Montserrat"><textPath href="#circ">HERSTELLERGARANTIE · SPANNDECKEN · </textPath></text></svg>
         <div class="c"><div>15<small>JAHRE</small></div></div>
       </div>
-      <div class="pic a" data-cursor="view"><img src="img/k-interior-3012218_1920.webp" alt="Moderner Wohnraum mit Holzwand und Lichtvoute"><div class="cap"><b>Ein Anruf genügt.</b>Vom Spachteln bis zum Fenster.</div></div>
+      <div class="pic a" data-cursor="view"><img src="https://images.pexels.com/photos/6238684/pexels-photo-6238684.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Modernisierte Wohnküche mit Klinkerwand"><div class="cap"><b>Ein Anruf genügt.</b>Vom Spachteln bis zum Fenster.</div></div>
       <div class="pic b" data-cursor="view"><img src="img/k-interior-2685518_1920.webp" alt="Helles Treppenhaus mit frisch gestrichenen Wänden"></div>
     </div>
   </div>
@@ -1115,16 +1126,16 @@ ScrollTrigger.matchMedia({
       ['Leuchtdecke','img_20191220_124021','Licht direkt aus der Decke – mit LED-Lichtbändern und Leuchtflächen.',['LED','Stimmungslicht','Blickfang']],
       ['Digital bedruckt','img_0668','Ihr Motiv auf der Decke – von Marmoroptik bis Himmel.',['Motivdruck','Marmor','Individuell']]]},
     {name:'Boden',word:'Böden.',items:[
-      ['Laminat &amp; Vinyl','k-bathroom-1336167_1920','Böden, die gut aussehen und viel aushalten – sauber verlegt bis zur Sockelleiste.',['Laminat','Vinyl','Sockelleisten']],
-      ['Parkett','k-interior-2685518_1920','Natürliche Wärme unter den Füßen – verlegt auf einem ebenen, tragfähigen Untergrund.',['Parkett','Übergänge','Langlebig']]]},
+      ['Laminat &amp; Vinyl','https://images.pexels.com/photos/4263067/pexels-photo-4263067.jpeg?auto=compress&cs=tinysrgb&w=1400','Böden, die gut aussehen und viel aushalten – sauber verlegt bis zur Sockelleiste.',['Laminat','Vinyl','Sockelleisten']],
+      ['Parkett','https://images.pexels.com/photos/7031621/pexels-photo-7031621.jpeg?auto=compress&cs=tinysrgb&w=1400','Natürliche Wärme unter den Füßen – verlegt auf einem ebenen, tragfähigen Untergrund.',['Parkett','Übergänge','Langlebig']]]},
     {name:'Wand',word:'Wände.',items:[
-      ['Malerarbeiten','k-interior-3012218_1920','Wände, Decken und Fassaden in sauber gezogener Linie – Anstriche, Lackierarbeiten, Tapezieren und Wandgestaltung.',['Anstriche','Lackierarbeiten','Tapezieren']],
-      ['Spachtelarbeiten','k-room-3051846_1920','Die Basis jeder guten Oberfläche: ebene Untergründe, glatte Übergänge, auch als dekorative Struktur.',['Glätten','Untergrund','Dekorativ']]]}
+      ['Malerarbeiten','https://images.pexels.com/photos/7218683/pexels-photo-7218683.jpeg?auto=compress&cs=tinysrgb&w=1400','Wände, Decken und Fassaden in sauber gezogener Linie – Anstriche, Lackierarbeiten, Tapezieren und Wandgestaltung.',['Anstriche','Lackierarbeiten','Tapezieren']],
+      ['Spachtelarbeiten','https://images.pexels.com/photos/6473982/pexels-photo-6473982.jpeg?auto=compress&cs=tinysrgb&w=1400','Die Basis jeder guten Oberfläche: ebene Untergründe, glatte Übergänge, auch als dekorative Struktur.',['Glätten','Untergrund','Dekorativ']]]}
   ];
   const stage=$('#ststage'),list=$('#stlist'),btnBox=$('#stbtns'),num=$('#stn'),prog=$('#stp'),word=$('#stword'),tabs=$$('.st-tab');
   // alle Bilder einmal anlegen
   const imgEl={};
-  CATS.forEach((c,ci)=>c.items.forEach((it,ii)=>{const d=document.createElement('div');d.className='st-img';d.innerHTML=`<img src="img/${it[1]}.webp" alt="${it[0]}" loading="${ci===0&&ii===0?'eager':'lazy'}">`;stage.insertBefore(d,stage.firstChild);imgEl[ci+'-'+ii]=d;gsap.set(d,{clipPath:'inset(100% 0 0 0)'});}));
+  CATS.forEach((c,ci)=>c.items.forEach((it,ii)=>{const d=document.createElement('div');d.className='st-img';d.innerHTML=`<img src="${/^https?:/.test(it[1])?it[1]:'img/'+it[1]+'.webp'}" alt="${it[0]}" loading="${ci===0&&ii===0?'eager':'lazy'}">`;stage.insertBefore(d,stage.firstChild);imgEl[ci+'-'+ii]=d;gsap.set(d,{clipPath:'inset(100% 0 0 0)'});}));
   let cat=0,idx=0,timer=null,busy=false,shownImg=null;
   const pad=n=>String(n).padStart(2,'0');
   function renderCat(){
@@ -1184,7 +1195,7 @@ if(!RM)gsap.from('.vbox',{y:80,opacity:0,duration:1,stagger:.12,ease:'power3.out
 
 /* referenzen */
 (()=>{const W=f=>'img/'+f+'.webp';
-  const list=['ref-gw8_7328','k-bathroom-1336167_1920','ref-20180915_184712','img_0635','k-interior-2685518_1920','ref-20181110_110153','ref-gw8_7333','k-room-3051846_1920','ref-img-20190113-wa0020','img_0645','k-interior-3012218_1920','ref-20190202_111207','img_20191216_203021','ref-20190202_150039'];
+  const list=['ref-gw8_7328','k-bathroom-1336167_1920','ref-20180915_184712','img_0635','k-interior-2685518_1920','ref-20181110_110153','ref-gw8_7333','k-room-3051846_1920','ref-img-20190113-wa0020','img_0645','ref-gw8_7329','ref-20190202_111207','img_20191216_203021','ref-20190202_150039'];
   const st=$('#strip');const html=list.map(f=>`<figure data-cursor="view"><img src="${W(f)}" alt="Referenz KW Home Design" loading="lazy"></figure>`).join('');st.innerHTML=html+html;})();
 $$('.rimg').forEach((f,i)=>{if(RM){f.style.clipPath='none';return;}
   gsap.to(f,{clipPath:'inset(0% 0 0 0 round 20px)',duration:1.3,ease:'expo.inOut',delay:(i%3)*.1,scrollTrigger:{trigger:f,start:'top 90%'}});

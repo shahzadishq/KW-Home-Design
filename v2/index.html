@@ -473,6 +473,9 @@ html{overflow-x:clip}
 /* Kontrast: Galerie-Beschriftung auf hellen Fotos */
 .gallery-item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(180deg,rgba(10,10,10,0),rgba(10,10,10,.7));pointer-events:none;z-index:1}
 .gallery-caption{z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+
+/* Kunde: Hero-Headline in einer Zeile (Desktop) */
+@media (min-width:1001px){.hero h1{max-width:none!important;font-size:clamp(44px,5.5vw,84px)!important;white-space:nowrap}.hero h1 br{display:none}.hero h1 .line-two{display:inline!important}}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
 </head>
@@ -504,13 +507,13 @@ html{overflow-x:clip}
     <section class="hero" id="start" aria-label="KW Home Design – Raumgestaltung">
       <div class="hero-slides" aria-hidden="true">
         <div class="hero-slide active" style="background-image:url('https://images.pexels.com/photos/7512031/pexels-photo-7512031.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div>
-        <div class="hero-slide" style="background-image:url('https://kw-homedesign.de/files/kwhomedesign/layout/lizenzfreie/k-interior-3012218_1920.png')"></div>
+        <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/28456461/pexels-photo-28456461.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div>
         <div class="hero-slide" style="background-image:url('https://kw-homedesign.de/files/kwhomedesign/layout/lizenzfreie/k-interior-2685518_1920.jpg')"></div>
       </div>
       <div class="container hero-content">
         <div class="hero-copy">
           <div class="hero-kicker">KW Home Design · Raumgestaltung mit Anspruch</div>
-          <h1>Räume, die<br /><span class="line-two">mehr <span class="accent-word" id="rotatingWord">ausstrahlen.</span></span></h1>
+          <h1>Räume, die <br /><span class="line-two">mehr <span class="accent-word" id="rotatingWord">ausstrahlen.</span></span></h1>
           <p class="hero-description">Ihr Partner für Renovierung, Innenausbau und Modernisierung. Acht Gewerke aus einer Hand – von Maler- und Spachtelarbeiten bis zu Fliesen, Spanndecken und Fenstermontage.</p>
           <div class="hero-actions">
             <a class="button" href="#kontakt">Projekt gemeinsam starten <span class="arrow">↗</span></a>
@@ -596,7 +599,7 @@ html{overflow-x:clip}
             <div class="service-card-content"><span class="service-index">04 / TÜRENEINBAU</span><h3>Türeneinbau</h3><p>Innentüren, Zargen, Schiebe- und Funktionstüren – passgenau montiert.</p></div>
           </a>
           <a class="service-card reveal" href="#kontakt" aria-label="Bodenbeläge anfragen">
-            <img src="https://kw-homedesign.de/files/kwhomedesign/layout/lizenzfreie/k-interior-3012218_1920.png" alt="Wohnraum mit neuem Bodenbelag" loading="lazy" />
+            <img src="https://images.pexels.com/photos/7031621/pexels-photo-7031621.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Wohnraum mit neuem Parkettboden" loading="lazy" />
             <span class="service-arrow">↗</span>
             <div class="service-card-content"><span class="service-index">05 / BODENBELÄGE</span><h3>Bodenbeläge</h3><p>Laminat, Vinyl und Parkett – sauber verlegt bis zur Sockelleiste.</p></div>
           </a>
@@ -650,7 +653,7 @@ html{overflow-x:clip}
           <div class="reveal delay-1"><p class="section-intro">Jeder Raum erzählt eine eigene Geschichte. Lassen Sie sich von unterschiedlichen Oberflächen, Lichtstimmungen und Gestaltungsideen inspirieren.</p></div>
         </div>
         <div class="gallery-grid">
-          <div class="gallery-item reveal"><img src="https://kw-homedesign.de/files/kwhomedesign/layout/lizenzfreie/k-interior-3012218_1920.png" alt="Modernes Wohnzimmer mit warmer Holz- und Lichtgestaltung" loading="lazy" /><div class="gallery-caption"><span>Wohnen mit Atmosphäre</span><span>↗</span></div></div>
+          <div class="gallery-item reveal"><img src="../design2/img/ref-gw8_7329.webp" alt="Renovierter Wohnraum mit Lichtkonzept" loading="lazy" /><div class="gallery-caption"><span>Wohnen mit Atmosphäre</span><span>↗</span></div></div>
           <div class="gallery-item reveal delay-1"><img src="https://kw-homedesign.de/files/kwhomedesign/layout/eigenebilder/IMG_0632.JPG" alt="Spanndecke und Holzbalken in einem Wohnbereich" loading="lazy" /><div class="gallery-caption"><span>Decke im Detail</span><span>↗</span></div></div>
           <div class="gallery-item reveal delay-2"><img src="https://kw-homedesign.de/files/kwhomedesign/layout/lizenzfreie/k-bathroom-1336167_1920.jpg" alt="Helles Badezimmer mit hochwertiger Ausstattung" loading="lazy" /><div class="gallery-caption"><span>Klare Linien</span><span>↗</span></div></div>
           <div class="gallery-item reveal delay-1"><img src="https://kw-homedesign.de/files/kwhomedesign/layout/lizenzfreie/k-room-3051846_1920.jpg" alt="Wohnraum mit heller Decke und eleganter Einrichtung" loading="lazy" /><div class="gallery-caption"><span>Helle Raumwirkung</span><span>↗</span></div></div>

@@ -23,3 +23,6 @@ html[data-kw] :is(.btn,.button,.floating-contact){font-family:"Inter",system-ui,
 /* Navigation laut CI: Inter SemiBold, Versalien */
 html[data-kw^="design"] #hdr nav a{font-weight:600!important;text-transform:uppercase!important;letter-spacing:.08em!important}
 @media (min-width:1001px){html[data-kw="v2"] .main-nav a:not(.nav-cta){font-weight:600!important;text-transform:uppercase!important;letter-spacing:.08em!important}}
+
+/* Kunde: keine kursiven (Times-artigen) Akzentwörter – CI-Schrift aufrecht */
+html[data-kw] :is(h1,h2,h3,h4) :is(em,i,span,b),html[data-kw] :is(h1,h2,h3,h4),html[data-kw] .accent-word,html[data-kw] .serif{font-style:normal!important}
