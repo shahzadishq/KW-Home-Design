@@ -751,7 +751,7 @@ const IMG=n=>/^\d{5,}$/.test(n)?'https://images.pexels.com/photos/'+n+'/pexels-p
   bar.style.transform=`scaleX(${v/100})`;num.textContent=Math.round(v)+'%';
   if((v>99.4&&el>900)||el>5000)finish();else requestAnimationFrame(tick)})(t0)}
 /* hero: room photos cross-fade every few seconds (slow zoom), dots to pick one */
-const HX=[['28456461','Wohnraum · Innenausbau'],['6238684','Küche · Innenausbau'],['k-bathroom-1336167_1920','Bad · Fliesenarbeiten'],['k-room-3051846_1920','Wohnraum · Bodenbeläge'],['k-interior-2685518_1920','Treppenhaus · Malerarbeiten'],['7512031','Wohnraum · Renovierung']];
+const HX=[['28054895','Wohnraum · Innenausbau'],['6238684','Küche · Innenausbau'],['k-bathroom-1336167_1920','Bad · Fliesenarbeiten'],['k-room-3051846_1920','Wohnraum · Bodenbeläge'],['k-interior-2685518_1920','Treppenhaus · Malerarbeiten'],['7512031','Wohnraum · Renovierung']];
 const hxP=$('#hxPics'),hxD=$('#hxDots'),hxC=$('#hxCap');
 hxP.innerHTML=HX.map((h,k)=>`<img src="${IMG(h[0])}" alt="" ${k?'loading="lazy"':'fetchpriority="high"'} decoding="async">`).join('');
 hxD.innerHTML=HX.map((h,k)=>`<button aria-label="Bild ${k+1}: ${h[1]}"><i></i></button>`).join('');
