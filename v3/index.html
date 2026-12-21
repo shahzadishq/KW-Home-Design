@@ -902,7 +902,7 @@ html{overflow-x:clip}
         <span class="eyebrow reveal">Standorte &amp; Einsatzgebiet</span>
         <h2 class="split" style="margin-top:20px">Drei Standorte. <em>Ganz nah bei Ihnen.</em></h2>
       </div>
-      <p class="lead reveal">Für unsere Kunden sind wir in ganz Süddeutschland unterwegs – von Stuttgart und Heilbronn über München bis Konstanz und in die Schweiz.</p>
+      <p class="lead reveal">Für unsere Kunden sind wir in ganz Süddeutschland unterwegs – von Stuttgart und Heilbronn über den Bodensee bis nach München.</p>
     </div>
     <div class="loc-grid">
       <div class="loc reveal"><small>Standort 01</small><h3>Empfingen</h3><p>Zollernring 12<br>72186 Empfingen</p><a href="tel:+4974852830609">07485 2830 609</a></div>
@@ -1005,7 +1005,7 @@ html{overflow-x:clip}
 
   /* --- Duplicate marquee content for seamless loop --- */
   ['#mq1','#mq2'].forEach(id=>{const t=$(id); t.innerHTML+=t.innerHTML;});
-  const cities=['Böblingen','Sindelfingen','Stuttgart','Rottenburg am Neckar','Herrenberg','Tübingen','Reutlingen','Metzingen','Horb am Neckar','Rottweil','Sulz am Neckar','Oberndorf am Neckar','Trossingen','Villingen-Schwenningen','Konstanz','Schweiz','München','Heilbronn','Neckarsulm','Lauffen','Ilsfeld','Abstatt','Mundelsheim','Brackenheim','Fellbach','Ludwigsburg','Heidelberg','Sinsheim','Hoffenheim','Mannheim','Bad Rappenau','Bad Friedrichshall','Gundelsheim','Mosbach','Tauberbischofsheim','Boxberg','Bad Mergentheim','Künzelsau','Kupferzell','Crailsheim','Schwäbisch Hall','Öhringen'];
+  const cities=['Böblingen','Sindelfingen','Stuttgart','Rottenburg am Neckar','Herrenberg','Tübingen','Reutlingen','Metzingen','Horb am Neckar','Rottweil','Sulz am Neckar','Oberndorf am Neckar','Trossingen','Villingen-Schwenningen','Konstanz','München','Heilbronn','Neckarsulm','Lauffen','Ilsfeld','Abstatt','Mundelsheim','Brackenheim','Fellbach','Ludwigsburg','Heidelberg','Sinsheim','Hoffenheim','Bad Rappenau','Bad Friedrichshall','Gundelsheim','Mosbach','Tauberbischofsheim','Boxberg','Bad Mergentheim','Künzelsau','Kupferzell','Crailsheim','Schwäbisch Hall','Öhringen'];
   const mq3=$('#mq3'); const html=cities.map(c=>`<div class="marquee-item">${c} <i class="dot"></i></div>`).join('');
   mq3.innerHTML=html+html;
 

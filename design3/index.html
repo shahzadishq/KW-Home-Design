@@ -720,8 +720,8 @@ a.fc:hover .fi{background:var(--red);color:#fff}
   <div class="wrap area-grid">
     <div>
       <span class="kicker"><i></i>Einsatzgebiet</span>
-      <h2 class="serif h-l split">Von Mannheim <em class="r">bis in die Schweiz.</em></h2>
-      <p class="lead">Von unseren zwei Standorten sind wir in ganz Baden-Württemberg für Sie im Einsatz – und darüber hinaus.</p>
+      <h2 class="serif h-l split">Zwischen Neckar <em class="r">und Bodensee zu Hause.</em></h2>
+      <p class="lead">Von unseren zwei Standorten sind wir in ganz Baden-Württemberg für Sie im Einsatz – schnell vor Ort und mit festen Ansprechpartnern.</p>
     </div>
     <div class="locs">
       <a class="loc" href="tel:+4974852830609"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Standort 01</small><h4>Empfingen</h4><span class="ad">Zollernring 12, 72186 Empfingen</span></span><span class="tel"><svg><use href="#i-phone"/></svg>07485 2830 609</span></a>
@@ -1071,7 +1071,7 @@ $$('.cnt').forEach(el=>{const to=+el.dataset.to,from=el.dataset.from?+el.dataset
 })();
 
 /* ---------- area: city rows ---------- */
-(()=>{const A=['Empfingen','Böblingen','Stuttgart','Tübingen','Reutlingen','Heilbronn'],B=['Lehrensteinsfeld','Heidelberg','Mannheim','Schwäbisch Hall','Konstanz','Schweiz'];
+(()=>{const A=['Empfingen','Böblingen','Stuttgart','Tübingen','Reutlingen','Heilbronn'],B=['Lehrensteinsfeld','Heidelberg','Ludwigsburg','Schwäbisch Hall','Konstanz','Neckarsulm'];
   const mk=(arr)=>{const h=arr.map((c,i)=>`<span class="${i===0?'hq':(i%2?'o':'')}">${c}</span>`).join('');return h+h;};
   $('#crow1').innerHTML=mk(A);$('#crow2').innerHTML=mk(B);
   marquee($('#crow1'),.6,1);marquee($('#crow2'),.6,-1);
