@@ -303,7 +303,9 @@ header .btn{padding:12px 20px;font-size:13px}
 .st-arr:hover{background:var(--red);color:#fff;box-shadow:none;transform:scale(1.06)}
 @media(max-width:1100px){.st-btns{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.st-grid{grid-template-columns:1fr}.st-stage{height:min(62vw,420px);min-height:280px}.st-item h3{font-size:clamp(36px,9vw,52px)}}
-@media(max-width:480px){.st-btn{font-size:12.5px;padding:10px 12px;min-height:54px}.st-foot .btn{flex:1;justify-content:center}}
+@media(max-width:480px){.st-btn{font-size:12.5px;padding:10px 12px;min-height:54px}}
+/* Oberflächen: Button + Pfeile mobil sauber – Button volle Breite, Pfeile darunter */
+@media(max-width:600px){.st-foot{flex-direction:column;align-items:stretch;gap:12px}.st-foot .btn{width:100%;justify-content:space-between;padding:14px 14px 14px 24px;font-size:13px;min-width:0}html[data-kw] .st-foot .btn{letter-spacing:.1em!important}.st-foot .btn .ar{flex:none}.st-arrows{justify-content:flex-end}}
 
 /* ---------- vorteile (photo bg) ---------- */
 .vort{position:relative;padding:clamp(110px,16vh,190px) 0;color:#fff;overflow:hidden}
@@ -594,18 +596,7 @@ html{overflow-x:clip}
     </div>
   </div>
 </header>
-<div class="mnav">
-  <a class="l" href="#ablauf"><span>01</span>Ablauf</a>
-  <a class="l" href="#leistungen"><span>02</span>Leistungen</a>
-  <a class="l" href="#spanndecken"><span>03</span>Spanndecken</a>
-  <a class="l" href="#referenzen"><span>04</span>Referenzen</a>
-  <a class="l" href="#kontakt"><span>05</span>Kontakt</a>
-  <div class="meta">
-    <a href="tel:+4974852830609"><svg><use href="#i-phone"/></svg>+49 (0) 7485 2830 609</a>
-    <a href="tel:+4971349069440"><svg><use href="#i-phone"/></svg>+49 (0) 7134 9069 440</a>
-    <a href="mailto:info@kw-homedesign.de"><svg><use href="#i-mail"/></svg>info@kw-homedesign.de</a>
-  </div>
-</div>
+
 
 <main>
 <!-- HERO -->
@@ -940,6 +931,8 @@ const FINE=matchMedia('(hover:hover) and (min-width:901px)').matches;
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 $('#yr').textContent=new Date().getFullYear();
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ignoreMobileResize:true}); // Mobil: Adressleiste ein/aus löst kein Neu-Berechnen (Ruckeln) aus
+const TOUCH=matchMedia('(hover:none),(pointer:coarse)').matches;
 const body=document.body,hdr=$('#hdr');
 
 /* smooth scroll */
@@ -950,7 +943,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();body.classList.remove('menu-open');
   lenis?lenis.scrollTo(t,{duration:1.5}):(t===0?scrollTo({top:0,behavior:'smooth'}):t.scrollIntoView({behavior:'smooth'}));
 }));
-$('.burger').addEventListener('click',()=>body.classList.toggle('menu-open'));
+/* Mobile-Menü: kommt aus ../assets/mnav.js (altes Menü entfernt) */
 
 function splitWords(el){
   const walk=node=>{[...node.childNodes].forEach(n=>{
@@ -1066,6 +1059,9 @@ $$('.split,.ab-head .h2,.hz-intro .h2').forEach(el=>{const ws=splitWords(el);if(
 
   /* Schritt-Einrasten: Scrollen wird NIE blockiert. Erst wenn das Scrollen im Abschnitt stoppt,
      gleitet die Seite zum nächsten Schritt in Scrollrichtung. 1 Raste ≈ 1 Schritt, Dauerscrollen läuft frei durch. */
+  gsap.ticker.add(()=>{const d=target-cur;if(Math.abs(d)<.0005){if(cur!==target){cur=target;apply(cur);}return;}cur+=d*(TOUCH?.22:.14);apply(cur);});
+  // Touch-Geräte: kein automatisches Einrasten – es kämpfte gegen den Finger/Schwung und wirkte wie "hängen"
+  if(TOUCH)return;
   const STOPS=[.9,1.9,2.9,3.9].map(x=>x/4.4);
   const pos=i=>ST.start+(ST.end-ST.start)*STOPS[i];
   const PT=()=>Math.max(0,ST.start-innerHeight);
@@ -1090,8 +1086,7 @@ $$('.split,.ab-head .h2,.hz-intro .h2').forEach(el=>{const ws=splitWords(el);if(
     clearTimeout(timer);timer=setTimeout(settle,snapping?250:160);};
   if(lenis)lenis.on('scroll',onScroll);else addEventListener('scroll',onScroll,{passive:true});
   // jede neue Nutzereingabe beendet ein laufendes Einrasten sofort (nie blockieren)
-  ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{snapping=false;},{passive:true}));
-  gsap.ticker.add(()=>{const d=target-cur;if(Math.abs(d)<.0005){if(cur!==target){cur=target;apply(cur);}return;}cur+=d*.14;apply(cur);});
+  ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(snapping&&lenis)lenis.scrollTo(lenis.scroll,{immediate:true});snapping=false;clearTimeout(timer);},{passive:true}));
 })();
 
 /* ---------- leistungen horizontal ---------- */
