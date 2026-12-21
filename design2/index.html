@@ -546,25 +546,22 @@ html{overflow-x:clip}
   .cta-row .fact{flex:1 1 0;min-width:0;max-width:220px}
 }
 
-/* ===== Ablauf mobil/Tablet: eigener Stil ohne Pin (Karten + selbstlaufende Schichten) ===== */
-#ablauf.ab-m .ab-pin{height:auto!important;display:block;padding:96px 0 70px!important}
-#ablauf.ab-m .ab-grid{display:flex;flex-direction:column;gap:0}
-#ablauf.ab-m .ab-head{display:contents}
-#ablauf.ab-m .ab-head .eyebrow{order:1}
-#ablauf.ab-m .ab-head .h2{order:2;display:block!important;font-size:clamp(32px,8.6vw,44px);margin:14px 0 6px}
-#ablauf.ab-m .stack{order:3;height:330px!important;margin:0 -10px}
-#ablauf.ab-m .layers{width:min(56vw,230px)!important;margin-top:40px!important}
-#ablauf.ab-m .legend{bottom:0}
-#ablauf.ab-m .steps{order:4;min-height:0!important;display:flex;flex-direction:column;gap:10px;margin-top:22px}
-#ablauf.ab-m .step{position:relative;inset:auto;opacity:1;transform:none;pointer-events:auto;cursor:pointer;padding:16px 16px 16px 64px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:background .4s,border-color .4s}
-#ablauf.ab-m .step .n{position:absolute;left:14px;top:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);justify-content:center;color:#fff;font-size:13px;margin:0;transition:background .4s}
+/* ===== Ablauf mobil/Tablet: einfache Schritt-Karten, keine Schichten, kein Pin ===== */
+#ablauf.ab-m .ab-pin{height:auto!important;display:block;padding:96px 0 80px!important}
+#ablauf.ab-m .ab-grid{display:block}
+#ablauf.ab-m .stack,#ablauf.ab-m .dots{display:none!important}
+#ablauf.ab-m .ab-head .h2{display:block!important;font-size:clamp(32px,8.6vw,44px);margin:14px 0 28px}
+#ablauf.ab-m .steps{min-height:0!important;display:flex;flex-direction:column;gap:14px;position:relative}
+#ablauf.ab-m .steps::before{content:"";position:absolute;left:35px;top:30px;bottom:30px;width:2px;background:linear-gradient(180deg,rgba(218,21,34,.7),rgba(218,21,34,.1))}
+#ablauf.ab-m .step{position:relative;inset:auto;pointer-events:auto;display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:20px 18px 20px 12px;border-radius:20px;background:#161414;border:1px solid rgba(255,255,255,.08);opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1),border-color .6s}
+#ablauf.ab-m .step.in{opacity:1;transform:none;border-color:rgba(218,21,34,.35)}
+#ablauf.ab-m .step .n{grid-row:1/3;position:relative;z-index:1;width:48px;height:48px;border-radius:14px;background:var(--red);display:flex;align-items:center;justify-content:center;margin:0;box-shadow:0 10px 24px -10px rgba(218,21,34,.8);transform:scale(.6);transition:transform .7s cubic-bezier(.3,1.6,.5,1) .15s}
+#ablauf.ab-m .step.in .n{transform:none}
 #ablauf.ab-m .step .n::after{display:none}
-#ablauf.ab-m .step h3{font-size:19px;margin-bottom:4px}
-#ablauf.ab-m .step p{font-size:14.5px;line-height:1.6}
-#ablauf.ab-m .step.on{background:rgba(218,21,34,.12);border-color:rgba(218,21,34,.55)}
-#ablauf.ab-m .step.on .n{background:var(--red)}
-#ablauf.ab-m .dots{display:none}
-#ablauf.ab-m .chip-day{top:6px;right:6px}
+#ablauf.ab-m .step .n svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#ablauf.ab-m .step .n b{position:absolute;right:-6px;top:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#fff;color:var(--red);font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#ablauf.ab-m .step h3{font-size:19px;margin:2px 0 6px}
+#ablauf.ab-m .step p{font-size:14.5px;line-height:1.6;max-width:none}
 html.ab-lock,html.ab-lock body{overflow:hidden!important;overscroll-behavior:none}
 /* Mobile-Hero: Inhalt nie unter dem Header */
 @media(max-width:760px){.hero{height:auto;min-height:100svh}.hero-c{position:relative;inset:auto;min-height:100svh;padding-top:120px!important}}
@@ -1093,15 +1090,16 @@ $$('.split,.ab-head .h2,.hz-intro .h2').forEach(el=>{const ws=splitWords(el);if(
   /* Mobil/Tablet: kein Pin, kein Scroll-Stopp. Normale Seite; die Schichten-Animation läuft
      von selbst in einer Schleife (nur wenn sichtbar), die Schritte stehen als Karten untereinander. */
   if(matchMedia('(max-width:900px)').matches){
+    /* Mobil/Tablet: keine Schichten, kein Pin – 4 Karten, die beim Scrollen nacheinander erscheinen */
     sec.classList.add('ab-m');
-    const PM=[.9,1.9,2.9,3.9].map(x=>x/4.4),o={v:0};
-    if(RM){apply(1);return;}
-    const tl=gsap.timeline({repeat:-1,repeatDelay:.4,paused:true});
-    PM.forEach(p=>{tl.to(o,{v:p,duration:1.1,ease:'power2.inOut',onUpdate:()=>apply(o.v)}).to({},{duration:1.7});});
-    tl.to(o,{v:1,duration:.6,onUpdate:()=>apply(o.v)}).to({},{duration:1.4}).to(o,{v:0,duration:.6,ease:'power2.inOut',onUpdate:()=>apply(o.v)});
-    new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?tl.play():tl.pause()),{threshold:.25}).observe(stackEl.parentNode);
-    // Karte antippen = diesen Schritt zeigen
-    let rt=null;steps.forEach((st,k)=>st.addEventListener('click',()=>{tl.pause();gsap.to(o,{v:PM[k],duration:.8,ease:'power2.inOut',onUpdate:()=>apply(o.v)});clearTimeout(rt);rt=setTimeout(()=>{tl.seek(tl.getChildren()[k*2].startTime()+1.1).play();},4000);}));
+    const IC=['<path d="M3 10l9-6 9 6"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>',
+      '<path d="M3 6h18"/><path d="M4 6v4M20 6v4"/><path d="M8 6v3M12 6v3M16 6v3"/><rect x="5" y="13" width="14" height="6" rx="1.5"/>',
+      '<path d="M4 8h16"/><path d="M7 14c1-1.6-1-2.6 0-4.4M12 14c1-1.6-1-2.6 0-4.4M17 14c1-1.6-1-2.6 0-4.4"/><path d="M4 19c4-2 12-2 16 0"/>',
+      '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'];
+    steps.forEach((st,k)=>{st.classList.remove('on');const n=st.querySelector('.n');n.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg><b>0'+(k+1)+'</b>';});
+    if(RM||!('IntersectionObserver' in window)){steps.forEach(st=>st.classList.add('in'));return;}
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.35,rootMargin:'0px 0px -8% 0px'});
+    steps.forEach(st=>io.observe(st));
     return;
   }
   if(RM)return;
